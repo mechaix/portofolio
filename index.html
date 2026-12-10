@@ -1513,11 +1513,10 @@
     renderVfxSlide(currentVfxIndex + step);
   }
 
-  function openCurrentVfxLightbox() {
+ function openCurrentVfxLightbox() {
     const item = niagaraVfxGallery[currentVfxIndex];
-    openLightbox(item.src, `${item.title} — ${item.desc}`);
+    openLightbox(item.src, item.desc ? `${item.title} — ${item.desc}` : item.title);
   }
-
   // Initialisation au chargement
   renderVfxSlide(0);
 </script>
