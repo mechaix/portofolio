@@ -569,7 +569,7 @@
               <span class="px-3 py-0.5 rounded-full bg-sage-soft text-forest text-xs font-mono font-semibold">Projet d'Équipe / Studio Indé</span>
             </div>
             <!-- 👉 MODIFIER ICI : Titre et sous-titre du projet 2 -->
-            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-forest">Declic'Mimic — Memory & </h3>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-forest">Declic'Mimic — Memory & Aventure </h3>
             <p class="text-charcoal-muted text-sm sm:text-base mt-1">
              Une équipe de décliqueurs de Mimics, où chaque carte est un défi de mémoire, une descente dans un donjon ou gérer ses finances est primordial.
             </p>
@@ -1491,7 +1491,7 @@
     videoEl.play().catch(() => {});
 
     titleEl.textContent = item.title;
-    descEl.textContent = item.desc;
+   descEl.textContent = item.desc || '';
     counterEl.textContent = `${String(currentVfxIndex + 1).padStart(2, '0')} / ${String(niagaraVfxGallery.length).padStart(2, '0')}`;
 
     // Met à jour les pastilles numérotées 01..16
