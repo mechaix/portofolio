@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- 👉 MODIFIER ICI : Titre de l'onglet du navigateur et description pour Google/LinkedIn -->
+  <title>Merlin Chaix — Portfolio</title>
+  <meta name="description" content="Portfolio de Merlin Chaix : Game Designer, Level Designer, Producer & Technical Artist (Unreal Engine 5). À la recherche d'un stage.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='18' fill='%23234236'/><path d='M26 48H54L50 68H30L26 48Z' fill='%23C97A53' stroke='%23F6F4EE' stroke-width='2.5' stroke-linejoin='round'/><rect x='23' y='43' width='34' height='6' rx='2' fill='%23D98A63' stroke='%23F6F4EE' stroke-width='2.5'/><path d='M40 43V20' stroke='%23CAD2C5' stroke-width='3' stroke-linecap='round'/><path d='M40 36C27 36 20 27 22 17C32 17 40 25 40 36Z' fill='%2352796F' stroke='%23F6F4EE' stroke-width='2'/><path d='M40 30C53 30 60 21 58 11C48 11 40 19 40 30Z' fill='%23749C90' stroke='%23F6F4EE' stroke-width='2'/><circle cx='40' cy='14' r='4' fill='%23C97A53'/></svg>">
+  <!-- Chargement de Tailwind CSS pour la mise en page responsive -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chargement des polices Google Fonts : Fraunces (Titres), Plus Jakarta Sans (Texte), JetBrains Mono (Code/Tags) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Configuration de la charte graphique Cozy & Végétale -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              DEFAULT: '#F6F4EE', // Fond principal papier chaud
+              dark: '#EAE6DF',    // Fond secondaire / cartes
+              border: '#D8D2C5'   // Bordures douces
+            },
+            forest: {
+              DEFAULT: '#234236', // Vert forêt profond (titres, accents forts)
+              light: '#2E5647',
+              dark: '#182E25'
+            },
+            sage: {
+              DEFAULT: '#52796F', // Vert sauge (éléments secondaires, tags)
+              light: '#CAD2C5',
+              soft: '#E3E9E2'
+            },
+            terracotta: {
+              DEFAULT: '#C97A53', // Accent bois chaud / terre cuite
+              light: '#F3E3DA',
+              dark: '#B0623B'
+            },
+            charcoal: {
+              DEFAULT: '#252926', // Texte principal anthracite doux
+              muted: '#575E58'    // Texte secondaire
+            }
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          boxShadow: {
+            'cozy': '0 10px 30px -10px rgba(35, 66, 54, 0.08), 0 4px 12px -2px rgba(35, 66, 54, 0.04)',
+            'cozy-hover': '0 18px 35px -10px rgba(35, 66, 54, 0.14), 0 6px 16px -3px rgba(35, 66, 54, 0.06)',
+            'card-inset': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.6)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Texture papier subtile et styles globaux */
+    body {
+      background-color: #F6F4EE;
+      color: #252926;
+      background-image: 
+        radial-gradient(at 15% 10%, rgba(82, 121, 111, 0.06) 0px, transparent 50%),
+        radial-gradient(at 85% 80%, rgba(201, 122, 83, 0.06) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    /* Grille de fond très discrète pour les placeholders techniques */
+    .bg-blueprint {
+      background-color: #EAE6DF;
+      background-image: 
+        linear-gradient(to right, rgba(35, 66, 54, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 66, 54, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Animation douce lors du changement d'onglet */
+    .tab-section {
+      display: none;
+      animation: fadeInCozy 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .tab-section.active {
+      display: block;
+    }
+    @keyframes fadeInCozy {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Style du bouton d'onglet actif */
+    .nav-tab.active {
+      background-color: #234236;
+      color: #F6F4EE;
+      box-shadow: 0 6px 16px -4px rgba(35, 66, 54, 0.25);
+    }
+    .nav-tab.active .tab-badge {
+      background-color: rgba(246, 244, 238, 0.18);
+      color: #F6F4EE;
+    }
+    .nav-tab.active svg {
+      color: #C97A53;
+    }
+
+    /* Conteneur 16:9 responsive pour Google Slides */
+    .slides-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* Ratio 16:9 */
+      height: 0;
+      overflow: hidden;
+      border-radius: 0.875rem;
+    }
+    .slides-container iframe,
+    .slides-container .slides-placeholder {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Scrollbar personnalisée */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F6F4EE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5C0B3;
+      border-radius: 5px;
+      border: 2px solid #F6F4EE;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #52796F;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-forest selection:text-cream min-h-screen flex flex-col">
+
+  <!-- =========================================================================
+       ORNEMENTS BOTANIQUES DE FOND (SVG INLINE DÉCORATIFS)
+       ========================================================================= -->
+  <div class="fixed top-0 right-0 pointer-events-none opacity-20 z-0 overflow-hidden w-72 h-72 hidden lg:block" aria-hidden="true">
+    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full text-forest">
+      <path d="M190 -10C150 30 120 80 110 150C135 125 165 105 210 95" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M145 45C115 45 90 60 80 85C105 85 130 70 145 45Z" fill="#52796F" fill-opacity="0.35" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M128 85C95 90 70 110 65 135C90 135 115 115 128 85Z" fill="#234236" fill-opacity="0.25" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M165 65C155 90 165 115 185 130C190 105 180 80 165 65Z" fill="#C97A53" fill-opacity="0.3" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <!-- =========================================================================
+       EN-TÊTE (HEADER) & PROFIL
+       ========================================================================= -->
+  <header class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6">
+    <div class="bg-cream-dark/80 backdrop-blur-sm border border-cream-border rounded-3xl p-6 sm:p-8 shadow-cozy relative overflow-hidden">
+      
+      <!-- Détail botanique dans le coin de la carte d'en-tête -->
+      <div class="absolute -bottom-6 -right-6 w-36 h-36 pointer-events-none opacity-15 text-forest" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none">
+          <path d="M60 110V40" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <path d="M60 85C40 85 25 70 25 50C45 50 60 65 60 85Z" fill="currentColor"/>
+          <path d="M60 65C80 65 95 50 95 30C75 30 60 45 60 65Z" fill="currentColor"/>
+          <path d="M60 45C45 35 45 15 60 5C75 15 75 35 60 45Z" fill="#C97A53"/>
+        </svg>
+      </div>
+
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+        
+        <!-- Identité & Pitch -->
+<div class="flex items-start sm:items-center gap-5">
+  <!-- Avatar / Photo de profil -->
+  <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-forest text-cream flex items-center justify-center shrink-0 shadow-md border-2 border-sage/30 relative group">
+    <img
+      src="images/photo-profil.png"
+      alt="Merlin Chaix"
+      class="w-full h-full object-cover object-center rounded-[14px] transition-transform duration-300 group-hover:scale-105"
+    >
+    <span class="absolute -bottom-1.5 -right-1.5 bg-terracotta text-cream text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full shadow z-10">olaf</span>
+  </div>
+
+          <div>
+            <!-- Badge de statut (Recherche de stage) -->
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage-soft border border-sage/30 text-forest text-xs font-medium mb-2">
+              <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+              <!-- 👉 MODIFIER ICI : Texte de disponibilité -->
+              <span>En recherche de stage • Game Design / Prod / Tech Art</span>
+            </div>
+
+            <!-- 👉 MODIFIER ICI : Ton nom et ton titre principal -->
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-forest tracking-tight">
+              Merlin Chaix
+            </h1>
+            <p class="text-charcoal-muted text-sm sm:text-base mt-1 max-w-2xl leading-relaxed">
+              Étudiant en Game Design. J'aime concevoir des mécaniques de jeu, structurer des pipelines d'équipe et créer des VFX/shaders qui font le pont entre l'Art et la Tech.
+            </p>
+          </div>
+        </div>
+
+        <!-- Boutons d'accès rapide -->
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
+        
+
+          <button onclick="switchTab('contact')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest text-cream font-medium text-sm hover:bg-forest-light transition-all shadow-sm">
+            <svg class="w-4 h-4 text-terracotta" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>Me contacter</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Barre d'outils / Logiciels maîtrisés (Iconographique) -->
+<div class="mt-6 pt-5 border-t border-cream-border/80 flex flex-wrap items-center gap-2 sm:gap-2.5">
+  <span class="text-xs font-mono uppercase tracking-wider text-charcoal-muted mr-1 flex items-center gap-1.5">
+    <svg class="w-3.5 h-3.5 text-sage shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"/></svg>
+    Écosystème :
+  </span>
+
+  <!-- Tech Art / Moteur -->
+  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cream text-charcoal text-xs font-medium border border-cream-border">
+    <svg class="w-3.5 h-3.5 text-forest shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M9 8v6a3 3 0 006 0V8"/>
+    </svg>
+    Unreal Engine 5 (Niagara Systems / Materials)
+  </span>
+
+  <!-- Production & Outils -->
+  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cream text-charcoal text-xs font-medium border border-cream-border">
+    <svg class="w-3.5 h-3.5 text-sage shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h6M9 14h6"/>
+    </svg>
+    Jira
+  </span>
+
+  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cream text-charcoal text-xs font-medium border border-cream-border">
+    <svg class="w-3.5 h-3.5 text-sage shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>
+    </svg>
+    Suite Google (Docs, Slides, Forms)
+  </span>
+
+  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cream text-charcoal text-xs font-medium border border-cream-border">
+    <svg class="w-3.5 h-3.5 text-sage shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z"/>
+    </svg>
+    Gemini
+  </span>
+
+  <!-- Design -->
+  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cream text-charcoal text-xs font-medium border border-cream-border">
+    <svg class="w-3.5 h-3.5 text-terracotta shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15" cy="11" r="1" fill="currentColor"/><circle cx="17" cy="13" r="1" fill="currentColor"/>
+    </svg>
+    Game Design
+  </span>
+
+  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cream text-charcoal text-xs font-medium border border-cream-border">
+    <svg class="w-3.5 h-3.5 text-terracotta shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+    </svg>
+    Level Design
+  </span>
+
+  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cream text-charcoal text-xs font-medium border border-cream-border">
+    <svg class="w-3.5 h-3.5 text-terracotta shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/>
+    </svg>
+    Narrative Design
+  </span>
+</div>
+    </div>
+
+    <!-- =========================================================================
+         BARRE DE NAVIGATION À 4 ONGLETS (ICONOGRAPHIQUE)
+         ========================================================================= -->
+    <nav class="mt-6" aria-label="Compétences et sections du portfolio">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 bg-cream-dark p-2 rounded-2xl border border-cream-border shadow-sm">
+        
+        <!-- Onglet 1 : GD / LD -->
+        <button onclick="switchTab('gd')" id="tab-btn-gd" class="nav-tab active flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl font-medium text-sm sm:text-base text-charcoal hover:bg-cream/60 transition-all text-left group">
+          <div class="flex items-center gap-3 min-w-0">
+            <svg class="w-5 h-5 text-forest shrink-0 transition-transform group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+            </svg>
+            <div class="truncate">
+              <span class="block font-semibold leading-tight">GD / LD</span>
+              <span class="block text-[11px] opacity-75 truncate">Design & Level Design</span>
+            </div>
+          </div>
+          <span class="tab-badge hidden sm:inline-block text-[11px] font-mono px-2 py-0.5 rounded-md bg-cream-border/60 text-charcoal">01</span>
+        </button>
+
+        <!-- Onglet 2 : Gestion de Production -->
+        <button onclick="switchTab('prod')" id="tab-btn-prod" class="nav-tab flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl font-medium text-sm sm:text-base text-charcoal hover:bg-cream/60 transition-all text-left group">
+          <div class="flex items-center gap-3 min-w-0">
+            <svg class="w-5 h-5 text-forest shrink-0 transition-transform group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+            <div class="truncate">
+              <span class="block font-semibold leading-tight">Production</span>
+              <span class="block text-[11px] opacity-75 truncate">Gestion & Management</span>
+            </div>
+          </div>
+          <span class="tab-badge hidden sm:inline-block text-[11px] font-mono px-2 py-0.5 rounded-md bg-cream-border/60 text-charcoal">02</span>
+        </button>
+
+        <!-- Onglet 3 : Technical Artist -->
+        <button onclick="switchTab('ta')" id="tab-btn-ta" class="nav-tab flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl font-medium text-sm sm:text-base text-charcoal hover:bg-cream/60 transition-all text-left group">
+          <div class="flex items-center gap-3 min-w-0">
+            <svg class="w-5 h-5 text-forest shrink-0 transition-transform group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+            </svg>
+            <div class="truncate">
+              <span class="block font-semibold leading-tight">Technical Artist</span>
+              <span class="block text-[11px] opacity-75 truncate">Shaders, Audio & Outils</span>
+            </div>
+          </div>
+          <span class="tab-badge hidden sm:inline-block text-[11px] font-mono px-2 py-0.5 rounded-md bg-cream-border/60 text-charcoal">03</span>
+        </button>
+
+        <!-- Onglet 4 : Contact -->
+        <button onclick="switchTab('contact')" id="tab-btn-contact" class="nav-tab flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl font-medium text-sm sm:text-base text-charcoal hover:bg-cream/60 transition-all text-left group">
+          <div class="flex items-center gap-3 min-w-0">
+            <svg class="w-5 h-5 text-forest shrink-0 transition-transform group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
+            <div class="truncate">
+              <span class="block font-semibold leading-tight">Contact</span>
+              <span class="block text-[11px] opacity-75 truncate">Liens & Disponibilités</span>
+            </div>
+          </div>
+          <span class="tab-badge hidden sm:inline-block text-[11px] font-mono px-2 py-0.5 rounded-md bg-cream-border/60 text-charcoal">04</span>
+        </button>
+
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================================
+       CONTENU PRINCIPAL DES 4 ONGLETS
+       ========================================================================= -->
+  <main class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-20 flex-1">
+
+    <!-- #######################################################################
+         ONGLET 1 : GAME DESIGN & LEVEL DESIGN (GD / LD)
+         ####################################################################### -->
+    <section id="tab-gd" class="tab-section active space-y-10">
+      
+      <!-- Introduction de l'onglet GD/LD -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-cream-border pb-5">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-terracotta font-semibold">Compétence 01 • Conception & Topologies</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest mt-1 flex items-center gap-3">
+            Game Design & Level Design
+          </h2>
+        </div>
+        <p class="text-sm text-charcoal-muted max-w-md">
+          Conception centrée sur le <strong class="text-forest">3C (Camera, Character, Control)</strong>, la lisibilité immédiate de l'espace de jeu et des systèmes émergents documentés via des présentations claires.
+        </p>
+      </div>
+
+      <!-- =====================================================================
+           PROJET GD 1 : FRICTION
+           ===================================================================== -->
+      <article class="bg-cream-dark/70 border border-cream-border rounded-3xl p-6 sm:p-8 shadow-cozy space-y-8">
+        
+        <!-- En-tête du projet -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-cream-border/80 pb-6">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-3 py-0.5 rounded-full bg-forest text-cream text-xs font-mono font-medium">Course Arcade • Split-screen 4 Joueurs</span>
+              <span class="px-3 py-0.5 rounded-full bg-terracotta-light text-terracotta-dark text-xs font-mono font-semibold">Unreal Engine 5</span>
+            </div>
+            <!-- 👉 MODIFIER ICI : Titre et sous-titre du projet 1 -->
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-forest">Friction — Course Arcade & Prise de Risque</h3>
+            <p class="text-charcoal-muted text-sm sm:text-base mt-1">
+              Jeu de course multijoueur local où frôler les obstacles et ses adversaires génère de la chaleur et du boost.
+            </p>
+          </div>
+
+          <!-- Piliers & Rôle -->
+          <div class="bg-cream p-4 rounded-2xl border border-cream-border shrink-0 lg:w-72">
+            <div class="text-xs font-mono uppercase text-sage font-semibold mb-1">Mon rôle sur le projet</div>
+            <!-- 👉 MODIFIER ICI : Ton rôle précis sur Friction -->
+            <div class="text-sm font-semibold text-forest">Producer, Game Designer, Level Designer & Tech Artist</div>
+            <div class="text-xs text-charcoal-muted mt-1">Équilibrage 3C, conception des niveaux, signes & feedbacks, documentation GDD.</div>
+          </div>
+        </div>
+
+        <!-- Résumé des intentions GD / LD (3 colonnes iconographiques) -->
+        <!-- 👉 MODIFIER ICI : Détails de tes tâches GD/LD sur ce projet -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-cream p-5 rounded-2xl border border-cream-border/80">
+            <div class="w-9 h-9 rounded-xl bg-sage-soft text-forest flex items-center justify-center mb-3">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h4 class="font-serif font-semibold text-forest text-base">Pitch de Friction</h4>
+            <p class="text-xs sm:text-sm text-charcoal-muted mt-1.5 leading-relaxed">
+              Friction est un party game où 4 joueurs enchaînent des mini-jeux avec focus sur la vitesse et le mouvement.
+            </p>
+          </div>
+
+          <div class="bg-cream p-5 rounded-2xl border border-cream-border/80">
+            <div class="w-9 h-9 rounded-xl bg-terracotta-light text-terracotta-dark flex items-center justify-center mb-3">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+            </div>
+            <h4 class="font-serif font-semibold text-forest text-base">Level Design & Flow Multijoueur</h4>
+            <p class="text-xs sm:text-sm text-charcoal-muted mt-1.5 leading-relaxed">
+              Création de tracés alternant zones de goulot (confrontation directe à 4 joueurs) et lignes larges à embranchements asymétriques.
+            </p>
+          </div>
+
+          <div class="bg-cream p-5 rounded-2xl border border-cream-border/80">
+            <div class="w-9 h-9 rounded-xl bg-sage-soft text-forest flex items-center justify-center mb-3">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </div>
+            <h4 class="font-serif font-semibold text-forest text-base">Lisibilité en Split-Screen</h4>
+            <p class="text-xs sm:text-sm text-charcoal-muted mt-1.5 leading-relaxed">
+              Hiérarchie visuelle forte et signaux diégétiques sur le véhicule pour éviter la surcharge d'UI sur un écran divisé en quatre.
+            </p>
+          </div>
+        </div>
+
+        
+
+        <!-- Intégration Google Slides (GDD / Level Design Document) -->
+        <div class="bg-cream p-4 sm:p-6 rounded-2xl border border-cream-border">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-terracotta text-cream flex items-center justify-center shrink-0">
+                <!-- Icône Google Slides -->
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h10v7H7z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-serif font-bold text-forest text-base leading-tight">Document de Conception (Google Slides) — Friction</h4>
+                <p class="text-xs text-charcoal-muted">Présentation interactive des mécaniques 3C, métriques de Level Design et itérations de playtests.</p>
+              </div>
+            </div>
+            <button onclick="openHelperModal('slide-friction')" class="text-xs font-mono px-3 py-1.5 rounded-lg bg-sage-soft text-forest hover:bg-forest hover:text-cream transition-colors shrink-0">
+              🔗 Tester / Intégrer un Google Slides
+            </button>
+          </div>
+
+          <!-- 👉 MODIFIER ICI (SLIDES FRICTION) : 
+               Pour afficher ton Google Slides dès le chargement :
+               1. Dans Google Slides : Fichier > Partager > Publier sur le web > Intégrer > Copier le lien src="...".
+               2. Colle l'URL dans l'attribut data-slide-url="" ci-dessous ! -->
+          <div class="slides-container border border-cream-border bg-cream-dark" id="slide-friction" data-slide-url="https://docs.google.com/presentation/d/1U1Figr7wuF06kLSbghNBuLvQAPy-qeYY5PvmZ3eXJNk/edit?usp=sharing">
+            <div class="slides-placeholder flex flex-col items-center justify-center p-6 text-center">
+              <div class="w-14 h-14 rounded-2xl bg-cream border border-cream-border flex items-center justify-center text-terracotta mb-3 shadow-sm">
+                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+                </svg>
+              </div>
+              <p class="font-serif font-semibold text-forest text-base sm:text-lg">Emplacement Google Slides — GDD & Level Design "Friction"</p>
+              <p class="text-xs sm:text-sm text-charcoal-muted max-w-md mt-1">
+                Remplace l'attribut <code class="font-mono text-terracotta-dark bg-cream px-1.5 py-0.5 rounded">data-slide-url=""</code> dans le code HTML ou clique sur le bouton ci-dessous pour générer le code automatiquement.
+              </p>
+              <button onclick="openHelperModal('slide-friction')" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-forest text-cream text-xs font-medium hover:bg-forest-light transition-all shadow-sm">
+                <span>Coller mon lien Google Slides ici</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </article>
+
+      <!-- =====================================================================
+           PROJET GD 2 : REST IN PIZZA (RIP)
+           ===================================================================== -->
+      <article class="bg-cream-dark/70 border border-cream-border rounded-3xl p-6 sm:p-8 shadow-cozy space-y-8">
+        
+        <!-- En-tête du projet -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-cream-border/80 pb-6">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-3 py-0.5 rounded-full bg-forest text-cream text-xs font-mono font-medium">Exploration Narrative & Livraison</span>
+              <span class="px-3 py-0.5 rounded-full bg-sage-soft text-forest text-xs font-mono font-semibold">Projet d'Équipe / Studio Indé</span>
+            </div>
+            <!-- 👉 MODIFIER ICI : Titre et sous-titre du projet 2 -->
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-forest">Rest In Pizza (RIP) — Rythme Narratif & Espaces</h3>
+            <p class="text-charcoal-muted text-sm sm:text-base mt-1">
+              Une aventure décalée où chaque livraison de pizza est une rencontre narrative et un défi d'orientation.
+            </p>
+          </div>
+
+          <div class="bg-cream p-4 rounded-2xl border border-cream-border shrink-0 lg:w-72">
+            <div class="text-xs font-mono uppercase text-sage font-semibold mb-1">Mon rôle sur le projet</div>
+            <!-- 👉 MODIFIER ICI : Ton rôle précis sur Rest In Pizza -->
+            <div class="text-sm font-semibold text-forest">Producer, Game Designer & VFX/SFX Artist</div>
+            <div class="text-xs text-charcoal-muted mt-1">Boucle de livraison, pacing narratif, VFX/SFX & coordination.</div>
+          </div>
+        </div>
+
+       <!-- Captures Rest In Pizza -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  <img
+    src="images/rip-gameplay.png"
+    alt="Capture In-Game : Exploration & Dialogues — Rest In Pizza"
+    onclick="openLightbox(this.src, this.alt)"
+    class="w-full h-auto rounded-2xl border border-cream-border cursor-zoom-in hover:opacity-95 transition-opacity"
+  >
+
+  <img
+    src="images/rip-game-loop.png"
+    alt="Schéma : Core Loop & Progression Narrative — Rest In Pizza"
+    onclick="openLightbox(this.src, this.alt)"
+    class="w-full h-auto rounded-2xl border border-cream-border cursor-zoom-in hover:opacity-95 transition-opacity"
+  >
+</div>
+
+
+        <!-- Intégration Google Slides (Rest In Pizza) -->
+        <div class="bg-cream p-4 sm:p-6 rounded-2xl border border-cream-border">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-forest text-cream flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h10v7H7z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-serif font-bold text-forest text-base leading-tight">One-Page / Pitch & Design Deck — Rest In Pizza</h4>
+                <p class="text-xs text-charcoal-muted">Document de vision, intentions d'écriture et structure des quartiers de livraison.</p>
+              </div>
+            </div>
+            <button onclick="openHelperModal('slide-rip-gd')" class="text-xs font-mono px-3 py-1.5 rounded-lg bg-sage-soft text-forest hover:bg-forest hover:text-cream transition-colors shrink-0">
+              🔗 Tester / Intégrer un Google Slides
+            </button>
+          </div>
+
+          <!-- 👉 MODIFIER ICI (SLIDES RIP GD) : Colle l'URL d'intégration Google Slides dans data-slide-url="" -->
+          <div class="slides-container border border-cream-border bg-cream-dark" id="slide-rip-gd" data-slide-url="https://docs.google.com/presentation/d/1gVT6kNmSUoSjmCv6ssEqTYb6tIhdb5Li536wzPQB0WQ/edit?usp=sharing">
+            <div class="slides-placeholder flex flex-col items-center justify-center p-6 text-center">
+              <p class="font-serif font-semibold text-forest text-base sm:text-lg">Emplacement Google Slides — Vision & Design "Rest In Pizza"</p>
+              <p class="text-xs sm:text-sm text-charcoal-muted max-w-md mt-1">
+                Colle ton lien dans <code class="font-mono text-terracotta-dark bg-cream px-1.5 py-0.5 rounded">data-slide-url="https://docs.google.com/presentation/d/1U1Figr7wuF06kLSbghNBuLvQAPy-qeYY5PvmZ3eXJNk/edit?usp=sharing"</code> (ID : <code class="font-mono">slide-rip-gd</code>).
+              </p>
+              <button onclick="openHelperModal('slide-rip-gd')" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-forest text-cream text-xs font-medium hover:bg-forest-light transition-all">
+                <span>Coller mon lien Google Slides ici</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        
+
+      </article>
+
+      <!-- =====================================================================
+           PROJET GD 3 : Declic'Mimic — Memory & Jeu de Rôle
+           ===================================================================== -->
+      <article class="bg-cream-dark/70 border border-cream-border rounded-3xl p-6 sm:p-8 shadow-cozy space-y-8">
+        
+        <!-- En-tête du projet -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-cream-border/80 pb-6">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-3 py-0.5 rounded-full bg-forest text-cream text-xs font-mono font-medium">Jeu de société, Memory & Jeu de rôle</span>
+              <span class="px-3 py-0.5 rounded-full bg-sage-soft text-forest text-xs font-mono font-semibold">Projet d'Équipe / Studio Indé</span>
+            </div>
+            <!-- 👉 MODIFIER ICI : Titre et sous-titre du projet 2 -->
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-forest">Declic'Mimic — Memory & </h3>
+            <p class="text-charcoal-muted text-sm sm:text-base mt-1">
+             Une équipe de décliqueurs de Mimics, où chaque carte est un défi de mémoire, une descente dans un donjon ou gérer ses finances est primordial.
+            </p>
+          </div>
+
+          <div class="bg-cream p-4 rounded-2xl border border-cream-border shrink-0 lg:w-72">
+            <div class="text-xs font-mono uppercase text-sage font-semibold mb-1">Mon rôle sur le projet</div>
+            <!-- 👉 MODIFIER ICI : Ton rôle précis sur Declic'Mimic -->
+            <div class="text-sm font-semibold text-forest">Producer, Game Designer, QA Testeur</div>
+            <div class="text-xs text-charcoal-muted mt-1">Boucle de livraison, pacing narratif, intégration audio procédurale & coordination.</div>
+          </div>
+        </div>
+        <!-- Conteneur pleine largeur -->
+<!-- Prototype physique du jeu -->
+<div class="w-full lg:w-5/6 mx-auto bg-cream p-4 sm:p-6 rounded-2xl border border-cream-border">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-forest text-cream flex items-center justify-center shrink-0">
+        <!-- Icône cartes / jeu de plateau -->
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="13" height="17" rx="2"/>
+          <path d="M16 7h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9"/>
+        </svg>
+      </div>
+      <div>
+        <h4 class="font-serif font-bold text-forest text-base leading-tight">Prototype du jeu — Matériel & Playtest</h4>
+        <p class="text-xs text-charcoal-muted">Maquette physique complète : boîte Mimic, cartes Capacité, Shop et dés de résolution.</p>
+      </div>
+    </div>
+    <span class="self-start sm:self-auto px-3 py-1 rounded-full bg-sage-soft text-forest text-xs font-mono font-semibold shrink-0">
+      Prototype du jeu
+    </span>
+  </div>
+
+  <img
+    src="images/declic-mimic-gameplay.png"
+    alt="Prototype physique du jeu de société Declic'Mimic"
+    onclick="openLightbox(this.src, this.alt)"
+    class="w-full h-auto rounded-xl border border-cream-border cursor-zoom-in hover:opacity-95 transition-opacity"
+  >
+</div>
+
+        
+
+        <!-- Intégration Google Slides (Declic'Mimic) -->
+        <div class="bg-cream p-4 sm:p-6 rounded-2xl border border-cream-border">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-forest text-cream flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h10v7H7z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-serif font-bold text-forest text-base leading-tight">One-Page / Pitch & Design Deck — Declic'Mimic</h4>
+                <p class="text-xs text-charcoal-muted">Document de vision, intentions d'écriture et structure des quartiers de livraison.</p>
+              </div>
+            </div>
+            <button onclick="openHelperModal('slide-rip-gd')" class="text-xs font-mono px-3 py-1.5 rounded-lg bg-sage-soft text-forest hover:bg-forest hover:text-cream transition-colors shrink-0">
+              🔗 Tester / Intégrer un Google Slides
+            </button>
+          </div>
+
+          <!-- 👉 MODIFIER ICI (SLIDES Declic'Mimic GD) : Colle l'URL d'intégration Google Slides dans data-slide-url="https://docs.google.com/presentation/d/e/2PACX-1vRQPY_s1HdCAFXD2bovk-ZfWQjzVoxqfve4K6eemj4geKVayavyEq3hFae5vi4-h4BbqnfppZqxJlAL/pubembed?start=false&loop=false&delayms=3000" -->
+          <div class="slides-container border border-cream-border bg-cream-dark" id="slide-declic-mimic-gd" data-slide-url="https://docs.google.com/presentation/d/1FT2mTZu_mlcGMdtv1wh-7ba080ENLpIvjlMP7rO7MPk/edit?usp=sharing">
+  <div class="slides-placeholder flex flex-col items-center justify-center p-6 text-center">
+    <p class="font-serif font-semibold text-forest text-base sm:text-lg">Emplacement Google Slides — Vision & Design "Declic'Mimic"</p>
+    <p class="text-xs sm:text-sm text-charcoal-muted max-w-md mt-1">
+      Colle ton lien dans <code class="font-mono text-terracotta-dark bg-cream px-1.5 py-0.5 rounded">data-slide-url="https://docs.google.com/presentation/d/1FT2mTZu_mlcGMdtv1wh-7ba080ENLpIvjlMP7rO7MPk/edit?usp=sharing"</code> (ID : <code class="font-mono">slide-declic-mimic-gd</code>).
+    </p>
+    <button onclick="openHelperModal('slide-declic-mimic-gd')" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-forest text-cream text-xs font-medium hover:bg-forest-light transition-all">
+      <span>Coller mon lien Google Slides ici</span>
+    </button>
+  </div>
+</div>
+        </div>
+
+    </section>
+
+
+    <!-- #######################################################################
+         ONGLET 2 : GESTION DE PRODUCTION (PRODUCER / STUDIO INDÉ)
+         ####################################################################### -->
+    <section id="tab-prod" class="tab-section space-y-10">
+      
+      <!-- Introduction de l'onglet Production -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-cream-border pb-5">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-terracotta font-semibold">Compétence 02 • Organisation & Leadership Bienveillant</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest mt-1">
+            Gestion de Production & Direction d'Équipe
+          </h2>
+        </div>
+        <p class="text-sm text-charcoal-muted max-w-md">
+          En tant que <strong class="text-forest">Producer</strong>, je veille à transformer une vision créative en jalons concrets tout en protégeant l'équipe du crunch.
+        </p>
+      </div>
+
+      <!-- 3 Piliers Méthodologiques (Iconographiques) -->
+      <!-- 👉 MODIFIER ICI : Adapte les chiffres et méthodes selon tes expériences exactes -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Pilier 1 : Sprints & Jira -->
+        <div class="bg-cream-dark/80 border border-cream-border rounded-3xl p-6 shadow-cozy flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-forest text-cream flex items-center justify-center mb-4 shadow-sm">
+              <svg class="w-6 h-6 text-terracotta" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-forest">Planification</h3>
+            <p class="text-sm text-charcoal-muted mt-2 leading-relaxed">
+              Structuration des backlogs, découpage en User Stories claires et suivi de vélocité sur <strong class="text-charcoal">Jira</strong>. Animation des rituels hebdomadaires (Sprint Planning, Daily, Review, Rétrospective & Chouquettes !).
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-cream-border flex flex-wrap gap-1.5">
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-cream text-forest border border-cream-border">Jira Software</span>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-cream text-forest border border-cream-border">Google Drive.</span>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-cream text-forest border border-cream-border">Gestion des risques</span>
+          </div>
+        </div>
+
+        <!-- Pilier 2 : Coordination Pluridisciplinaire -->
+        <div class="bg-cream-dark/80 border border-cream-border rounded-3xl p-6 shadow-cozy flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-forest text-cream flex items-center justify-center mb-4 shadow-sm">
+              <svg class="w-6 h-6 text-terracotta" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-forest">Coordination Art, Game Design & Dev</h3>
+            <p class="text-sm text-charcoal-muted mt-2 leading-relaxed">
+              Synchronisation des dépendances entre pôles (ex: validation des assets, nomenclature d'intégration dans Unreal Engine 5) pour éviter les blocages de production.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-cream-border flex flex-wrap gap-1.5">
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-cream text-forest border border-cream-border">Pipelines inter-pôles</span>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-cream text-forest border border-cream-border">Onboarding</span>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-cream text-forest border border-cream-border">Communication</span>
+          </div>
+        </div>
+
+        <!-- Pilier 3 : Vision Studio, Financement & Publication -->
+        <div class="bg-cream-dark/80 border border-cream-border rounded-3xl p-6 shadow-cozy flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-forest text-cream flex items-center justify-center mb-4 shadow-sm">
+              <svg class="w-6 h-6 text-terracotta" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-forest">Stratégie Studio & Livrables</h3>
+            <p class="text-sm text-charcoal-muted mt-2 leading-relaxed">
+              Cadrage du scope (Vertical Slice), préparation des dossiers de présentation (Pitch Deck et GDD). Suivi des playtests et itérations pour valider la vision du GD et la direction artistique.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-cream-border flex flex-wrap gap-1.5">
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-cream text-forest border border-cream-border">Scope & Roadmap</span>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-cream text-forest border border-cream-border">Pitch Deck</span>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-cream text-forest border border-cream-border">Playtests</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Étude de cas Production : Placeholders Jira / Roadmap + Slides -->
+      <article class="bg-cream-dark/70 border border-cream-border rounded-3xl p-6 sm:p-8 shadow-cozy space-y-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-cream-border pb-5">
+          <div>
+            <span class="text-xs font-mono uppercase text-sage font-semibold">Étude de cas Production</span>
+            <!-- 👉 MODIFIER ICI : Titre de ton étude de cas de prod -->
+            <h3 class="font-serif text-2xl font-bold text-forest mt-0.5">Organisation des Sprints & Pipelines sur Rest In Pizza & Friction</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-cream border border-cream-border text-xs font-mono text-forest">
+            Outils : Jira • Google Workspace • Discord • Git
+          </span>
+        </div>
+
+<!-- Captures Jira / Roadmap -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  <img
+    src="images/prod-jira-board.png"
+    alt="Tableau Jira, Epics et suivi de Sprint"
+    onclick="openLightbox(this.src, this.alt)"
+    class="w-full h-64 object-contain bg-cream-dark rounded-2xl border border-cream-border cursor-zoom-in hover:opacity-95 transition-opacity"
+  >
+
+  <img
+    src="images/prod-roadmap.png"
+    alt="Macro-planning, jalons et dépendances de production"
+    onclick="openLightbox(this.src, this.alt)"
+    class="w-full h-64 object-contain bg-cream-dark rounded-2xl border border-cream-border cursor-zoom-in hover:opacity-95 transition-opacity"
+  >
+</div>
+
+        
+
+      </article>
+    </section>
+
+
+    <!-- #######################################################################
+         ONGLET 3 : TECHNICAL ARTIST (SHADERS, METASOUND & PIPELINES UE5)
+         ####################################################################### -->
+    <section id="tab-ta" class="tab-section space-y-10">
+      
+      <!-- Introduction de l'onglet Tech Art -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-cream-border pb-5">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-terracotta font-semibold">Compétence 03 • Passerelle Art & Code</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest mt-1">
+            Technical Artist — Shaders, Audio Procédural & Outils
+          </h2>
+        </div>
+        <p class="text-sm text-charcoal-muted max-w-md">
+          Création de <strong class="text-forest">Master Materials modulaires</strong>, de shaders stylisés en HLSL/Nodes et de systèmes audio dynamiques sous <strong class="text-forest">Unreal Engine 5</strong>.
+        </p>
+      </div>
+
+      <!-- =====================================================================
+           BREAKDOWN TECH ART 1 : SHADER HALFTONE & MASTER MATERIAL (FRICTION)
+           ===================================================================== -->
+      <article class="bg-cream-dark/70 border border-cream-border rounded-3xl p-6 sm:p-8 shadow-cozy space-y-8">
+        
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-cream-border/80 pb-6">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-3 py-0.5 rounded-full bg-forest text-cream text-xs font-mono font-medium">Shaders & Stylisation Temps Réel</span>
+              <span class="px-3 py-0.5 rounded-full bg-terracotta-light text-terracotta-dark text-xs font-mono font-semibold">UE5 Material Graph & Custom HLSL</span>
+            </div>
+            <!-- 👉 MODIFIER ICI : Titre de ton projet Tech Art 1 -->
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-forest">Master Material & Triplanar Halftone Shader (Friction)</h3>
+            <p class="text-charcoal-muted text-sm sm:text-base mt-1">
+              Conception du matériau maître <code class="font-mono text-xs bg-cream px-1.5 py-0.5 rounded border border-cream-border text-forest">M_Friction_Master</code> avec projection triplanaire de trames Halftone réagissant à la lumière sans distorsion d'UVs.
+            </p>
+          </div>
+
+          <div class="bg-cream p-4 rounded-2xl border border-cream-border shrink-0 lg:w-72">
+            <div class="text-xs font-mono uppercase text-sage font-semibold mb-1">Points clés techniques</div>
+            <ul class="text-xs text-charcoal space-y-1 font-medium">
+              <li>• Projection Triplanaire (World/Local Space)</li>
+              <li>• Trame Halftone dynamique selon l'ombrage</li>
+              <li>• Paramètres exposés pour les artistes 3D/LD</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Comparatif visuel côte-à-côte : Graphe de Nodes / HLSL vs Rendu In-Game -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Colonne Gauche : Graphe de Nodes / Code HLSL -->
+          <!-- Colonne Gauche : Graphe de Nodes / Code HLSL -->
+<div class="space-y-2">
+  <div class="flex items-center justify-between text-xs font-mono text-charcoal-muted px-1">
+    <span>01. ARCHITECTURE DU SHADER (NODES / HLSL)</span>
+    <span class="text-forest font-semibold">UE5 Material Editor</span>
+  </div>
+  <img
+  src="images/ta-halftone-graph.png"
+  alt="Graphe du shader M_Friction_Master dans Unreal Engine 5"
+  onclick="openLightbox(this.src, this.alt)"
+  class="w-full h-64 object-contain bg-[#1a1a1a] rounded-2xl border border-cream-border cursor-zoom-in hover:opacity-95 transition-opacity"
+>
+</div>
+
+<!-- Colonne Droite : Rendu In-Game -->
+<div class="space-y-2">
+  <div class="flex items-center justify-between text-xs font-mono text-charcoal-muted px-1">
+    <span>02. RÉSULTAT EN TEMPS RÉEL (VIEWPORT)</span>
+    <span class="text-terracotta-dark font-semibold">Rendu Stylisé</span>
+  </div>
+  <video
+    src="images/ta-halftone-render.mp4"
+    aria-label="Rendu du shader Halftone en jeu dans Unreal Engine 5"
+    autoplay
+    loop
+    muted
+    playsinline
+    onclick="openLightbox(this.currentSrc || this.src, this.getAttribute('aria-label'))"
+    class="w-full h-64 object-contain bg-[#1a1a1a] rounded-2xl border border-cream-border cursor-zoom-in hover:opacity-95 transition-opacity"
+  ></video>
+</div>
+
+        </div>
+
+        <!-- ===================================================================
+             BREAKDOWN TECH ART 2 : AUDIO PROCÉDURAL METASOUND (REST IN PIZZA)
+             =================================================================== -->
+        <div class="pt-6 border-t border-cream-border/80">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+            <div>
+              <span class="text-xs font-mono uppercase text-sage font-semibold">Audio Technique & Intégration</span>
+              <!-- 👉 MODIFIER ICI : Titre et description de ta brique MetaSound -->
+              <h4 class="font-serif text-xl font-bold text-forest">Systèmes Audio Procéduraux avec MetaSound (Rest In Pizza)</h4>
+              <p class="text-xs sm:text-sm text-charcoal-muted mt-1">
+                Création de patchs MetaSound modulaires (variations aléatoires de pitch, vélocité, couches dynamiques liées au déplacement et aux interactions) pour éviter toute répétitivité sonore.
+              </p>
+            </div>
+          </div>
+
+          <!-- 👉 MODIFIER ICI (IMAGE TA 3) : Décommente <img> quand tu as ta capture MetaSound -->
+          <!-- <img src="images/ta-metasound-graph.png" alt="Graphe MetaSound dans Unreal Engine 5" class="w-full h-56 object-cover rounded-2xl border border-cream-border"> -->
+          <div class="placeholder-box bg-blueprint rounded-2xl border-2 border-dashed border-sage/40 p-6 flex flex-col items-center justify-center text-center min-h-[180px]">
+            <img
+    src="images/ta-metasound-graph.png"
+    alt="Graphe MetaSound dans Unreal Engine 5"
+    onclick="openLightbox(this.src, this.alt)"
+    class="w-full h-auto object-contain bg-[#1a1a1a] rounded-2xl border border-cream-border cursor-zoom-in hover:opacity-95 transition-opacity"
+  >
+</div>
+          </div>
+        </div>
+
+        <!-- Galerie Vidéos (Documentation Tech Art — 16 VFX Niagara) -->
+<div class="bg-cream p-4 sm:p-6 rounded-2xl border border-cream-border">
+  <!-- En-tête -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-forest text-cream flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+      </div>
+      <div>
+        <h4 class="font-serif font-bold text-forest text-base leading-tight">Galerie Technique — VFX via Niagara System</h4>
+        <p class="text-xs text-charcoal-muted">Collection de 16 effets temps réel réalisés avec Niagara dans Unreal Engine 5.</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 self-start sm:self-auto shrink-0">
+      <span id="vfx-counter" class="text-xs font-mono font-semibold px-3 py-1.5 rounded-lg bg-sage-soft text-forest">
+        01 / 16
+      </span>
+      <button type="button" onclick="openCurrentVfxLightbox()" class="text-xs font-mono px-3 py-1.5 rounded-lg bg-forest text-cream hover:bg-forest-light transition-colors">
+        🔍 Agrandir
+      </button>
+    </div>
+  </div>
+
+  <!-- Lecteur Carrousel -->
+  <div class="relative rounded-xl border border-cream-border bg-cream-dark overflow-hidden select-none">
+    <video
+      id="vfx-carousel-video"
+      src="images/vfx-01.mp4"
+      autoplay
+      loop
+      muted
+      playsinline
+      onclick="openCurrentVfxLightbox()"
+      class="w-full h-auto block cursor-zoom-in transition-opacity duration-200"
+    ></video>
+
+    <!-- Aperçu si le fichier n'est pas encore ajouté -->
+    <div id="vfx-fallback" class="hidden w-full aspect-video flex-col items-center justify-center p-6 text-center bg-blueprint">
+      <span class="font-serif font-semibold text-forest text-sm">Vidéo en attente d'ajout</span>
+      <code id="vfx-fallback-path" class="mt-2 px-2.5 py-1 rounded-md bg-cream text-terracotta-dark font-mono text-xs border border-cream-border">
+        images/vfx-01.mp4
+      </code>
+    </div>
+
+    <!-- Flèche Gauche -->
+    <button
+      type="button"
+      onclick="changeVfxSlide(-1)"
+      aria-label="VFX précédent"
+      class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-cream/90 text-forest hover:bg-forest hover:text-cream shadow-md backdrop-blur-sm flex items-center justify-center transition-all border border-cream-border"
+    >
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <!-- Flèche Droite -->
+    <button
+      type="button"
+      onclick="changeVfxSlide(1)"
+      aria-label="VFX suivant"
+      class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-cream/90 text-forest hover:bg-forest hover:text-cream shadow-md backdrop-blur-sm flex items-center justify-center transition-all border border-cream-border"
+    >
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Légende du VFX actif + Navigation rapide 01 à 16 -->
+  <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div>
+      <p id="vfx-title" class="font-serif font-semibold text-forest text-sm">01. Nom du VFX #1</p>
+      <p id="vfx-desc" class="text-xs text-charcoal-muted">Modules Niagara & shaders utilisés</p>
+    </div>
+
+    <div id="vfx-dots" class="flex flex-wrap items-center gap-1"></div>
+  </div>
+</div>
+
+      </article>
+    </section>
+
+
+    <!-- #######################################################################
+         ONGLET 4 : CONTACT & CV
+         ####################################################################### -->
+    <section id="tab-contact" class="tab-section space-y-8">
+      
+      <div class="bg-cream-dark/80 border border-cream-border rounded-3xl p-6 sm:p-10 shadow-cozy relative overflow-hidden">
+        
+        <!-- Décoration plante cozy en fond -->
+        <div class="absolute -bottom-8 -right-8 w-52 h-52 pointer-events-none opacity-10 text-forest" aria-hidden="true">
+          <svg viewBox="0 0 120 120" fill="currentColor">
+            <path d="M60 110C60 70 90 40 115 30C105 65 85 95 60 110Z"/>
+            <path d="M60 110C60 70 30 40 5 30C15 65 35 95 60 110Z"/>
+            <path d="M60 110C60 60 60 25 60 5C45 35 45 75 60 110Z"/>
+          </svg>
+        </div>
+
+        <div class="max-w-2xl relative z-10">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terracotta-light text-terracotta-dark text-xs font-mono font-semibold mb-3">
+            🌱 Prêt à rejoindre votre équipe
+          </span>
+          <!-- 👉 MODIFIER ICI : Titre et message de ta page Contact -->
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest">
+            Discutons de votre prochain projet !
+          </h2>
+          <p class="text-charcoal-muted text-sm sm:text-base mt-3 leading-relaxed">
+            Je suis actuellement à la recherche d'un <strong class="text-forest">stage en Game Design / Level Design, Gestion de Production ou Technical Art</strong>. Que ce soit pour concevoir des systèmes de jeu, structurer vos sprints ou concevoir des systèmes de VFX sur Unreal Engine 5, je serais ravi d'échanger avec vous.
+          </p>
+        </div>
+
+        <!-- Grille de cartes de contact iconographiques -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 relative z-10">
+          
+          <!-- Carte 1 : Email avec bouton Copier -->
+          <div class="bg-cream p-5 rounded-2xl border border-cream-border flex flex-col justify-between gap-4 hover:border-forest transition-all">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-11 h-11 rounded-xl bg-forest text-cream flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-terracotta" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-mono uppercase tracking-wider text-sage bg-sage-soft px-2.5 py-0.5 rounded-md">Contact direct</span>
+            </div>
+            <div>
+              <div class="text-xs text-charcoal-muted">Adresse e-mail</div>
+              <!-- 👉 MODIFIER ICI : Remplace par ton adresse e-mail réelle -->
+              <div id="email-text" class="font-mono font-semibold text-forest text-sm sm:text-base break-all mt-0.5">
+                merlin.chaix77@gmail.com
+              </div>
+            </div>
+            <div class="flex items-center gap-2 pt-2">
+              <button onclick="copyEmail()" id="copy-email-btn" class="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-forest text-cream text-xs font-medium hover:bg-forest-light transition-all">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span id="copy-email-label">Copier l'e-mail</span>
+              </button>
+              
+              </a>
+            </div>
+          </div>
+
+          <!-- Carte 2 : LinkedIn -->
+          <!-- 👉 MODIFIER ICI : Mets l'URL de ton profil LinkedIn dans href="" -->
+          <a href="https://www.linkedin.com/in/merlin-chaix-8052492a2/" target="_blank" rel="noopener" class="bg-cream p-5 rounded-2xl border border-cream-border flex flex-col justify-between gap-4 hover:border-forest hover:shadow-cozy transition-all group">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-11 h-11 rounded-xl bg-sage-soft text-forest flex items-center justify-center shrink-0 group-hover:bg-forest group-hover:text-cream transition-colors">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </div>
+              <span class="text-xs font-mono text-sage group-hover:translate-x-1 transition-transform">Ouvrir ↗</span>
+            </div>
+            <div>
+              <div class="text-xs text-charcoal-muted">Réseau professionnel</div>
+              <div class="font-serif font-bold text-forest text-lg mt-0.5">LinkedIn — Merlin Chaix</div>
+              <p class="text-xs text-charcoal-muted mt-1">Parcours, actualités de nos projets étudiants/indés et recommandations.</p>
+            </div>
+          </a>
+
+          <!-- Carte 3 : Itch.io & GitHub (Builds jouables) -->
+          <!-- 👉 MODIFIER ICI : Mets l'URL de ta page Itch.io ou GitHub dans href="" -->
+          <a href="https://itch.io/c/8648938/portfolio" target="_blank" rel="noopener" class="bg-cream p-5 rounded-2xl border border-cream-border flex flex-col justify-between gap-4 hover:border-forest hover:shadow-cozy transition-all group">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-11 h-11 rounded-xl bg-terracotta-light text-terracotta-dark flex items-center justify-center shrink-0 group-hover:bg-terracotta group-hover:text-cream transition-colors">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <span class="text-xs font-mono text-terracotta-dark group-hover:translate-x-1 transition-transform">Jouer aux jeux ↗</span>
+            </div>
+            <div>
+              <div class="text-xs text-charcoal-muted">Builds & Prototypes</div> 
+              <div class="font-serif font-bold text-forest text-lg mt-0.5">Itch.io</div>
+              <p class="text-xs text-charcoal-muted mt-1">Téléchargez et testez nos builds jouables (Rest In Pizza, Game Jams).</p>
+            </div>
+          </a>
+
+          <!-- Carte 4 : CV (PDF) -->
+          <a href="docs/CV-Merlin-Chaix.pdf" target="_blank" rel="noopener" class="bg-cream p-5 rounded-2xl border border-cream-border flex flex-col justify-between gap-4 hover:border-forest hover:shadow-cozy transition-all group">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-11 h-11 rounded-xl bg-forest text-cream flex items-center justify-center shrink-0 group-hover:bg-forest-light transition-colors">
+                <svg class="w-5 h-5 text-sage-soft" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <span class="text-xs font-mono text-forest group-hover:translate-x-1 transition-transform">Consulter (PDF) ↗</span>
+            </div>
+            <div>
+              <div class="text-xs text-charcoal-muted">Curriculum Vitae</div>
+              <div class="font-serif font-bold text-forest text-lg mt-0.5">CV — Merlin Chaix</div>
+              <p class="text-xs text-charcoal-muted mt-1">Parcours, production & expériences.</p>
+            </div>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       PIED DE PAGE (FOOTER)
+       ========================================================================= -->
+  <footer class="border-t border-cream-border py-6 mt-auto bg-cream-dark/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-charcoal-muted">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-forest"></span>
+        <span class="font-serif font-medium text-forest">Merlin Chaix</span>
+        <span>— Portfolio Game Design, Production & Tech Art</span>
+      </div>
+      <div class="font-mono text-[11px]">
+        
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- =========================================================================
+       BOUTON FLOTTANT & MODALE "🌿 GUIDE D'ÉDITION RAPIDE & CONVERTISSEUR SLIDES"
+       (Peut être désactivé avant publication en mettant SHOW_HELPER = false dans le script)
+       ========================================================================= -->
+  <div id="helper-floating-btn" class="fixed bottom-5 right-5 z-40">
+    <button onclick="openHelperModal()" class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-forest text-cream text-xs sm:text-sm font-medium shadow-lg hover:bg-forest-light transition-all border border-sage/40">
+      <span>🌿</span>
+      <span>Guide d'édition & Intégrateur Slides</span>
+    </button>
+  </div>
+
+  <!-- Modale du Guide d'édition -->
+  <div id="helper-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-xs">
+    <div class="bg-cream border border-cream-border rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 space-y-6">
+      
+      <div class="flex items-start justify-between gap-4 border-b border-cream-border pb-4">
+        <div>
+          <span class="text-xs font-mono uppercase text-terracotta font-semibold">Outil intégré pour Merlin</span>
+          <h3 class="font-serif text-2xl font-bold text-forest mt-0.5">🌿 Guide "Plug-and-Play" & Convertisseur Google Slides</h3>
+        </div>
+        <button onclick="closeHelperModal()" class="p-2 rounded-xl bg-cream-dark text-charcoal hover:bg-forest hover:text-cream transition-colors" aria-label="Fermer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Convertisseur automatique de lien Google Slides -->
+      <div class="bg-cream-dark p-5 rounded-2xl border border-cream-border space-y-4">
+        <h4 class="font-serif font-bold text-forest text-base flex items-center gap-2">
+          <span>1. Convertisseur & Testeur de lien Google Slides</span>
+        </h4>
+        <p class="text-xs text-charcoal-muted leading-relaxed">
+          Dans Google Slides, clique sur <strong>Fichier &gt; Partager &gt; Publier sur le web</strong> (ou copie simplement l'URL normale de ton Google Slides) et colle-la ci-dessous :
+        </p>
+
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <select id="slide-target-select" class="px-3 py-2.5 rounded-xl bg-cream border border-cream-border text-xs font-mono text-forest">
+              <option value="slide-friction">Cible : Friction (GD/LD)</option>
+              <option value="slide-rip-gd">Cible : Rest In Pizza (GD/LD)</option>
+              <option value="slide-prod">Cible : Gestion de Prod</option>
+              <option value="slide-ta">Cible : Technical Artist</option>
+            </select>
+            <input type="text" id="raw-slide-input" placeholder="Colle ton lien Google Slides ou code <iframe> ici..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-cream border border-cream-border text-xs font-mono text-charcoal focus:outline-none focus:border-forest">
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="convertAndPreviewSlide()" class="px-4 py-2 rounded-xl bg-forest text-cream text-xs font-medium hover:bg-forest-light transition-all">
+              Prévisualiser en direct dans la page & Générer le code
+            </button>
+            <button onclick="copyGeneratedSlideCode()" id="copy-slide-code-btn" class="px-4 py-2 rounded-xl bg-terracotta text-cream text-xs font-medium hover:bg-terracotta-dark transition-all hidden">
+              Copier l'URL propre à mettre dans data-slide-url=""
+            </button>
+          </div>
+
+          <div id="slide-converter-output" class="hidden p-3 rounded-xl bg-cream border border-cream-border text-xs font-mono text-forest break-all"></div>
+        </div>
+      </div>
+
+      <!-- Instructions pour les images et textes -->
+      <div class="space-y-3 text-xs sm:text-sm text-charcoal-muted leading-relaxed">
+        <h4 class="font-serif font-bold text-forest text-base">2. Comment brancher tes images, textes et PDF ?</h4>
+        <ul class="space-y-2 list-disc list-inside">
+          <li>
+            <strong>Trouver les zones à éditer :</strong> Ouvre <code class="font-mono text-forest bg-cream-dark px-1.5 py-0.5 rounded">index.html</code> dans VS Code ou le Bloc-notes et fais <kbd class="px-1.5 py-0.5 bg-cream-dark rounded border border-cream-border font-mono text-xs">Ctrl+F</kbd> avec le mot <code class="font-mono text-terracotta-dark font-semibold">MODIFIER ICI</code>.
+          </li>
+          <li>
+            <strong>Ajouter tes images/GIFs :</strong> Crée un dossier <code class="font-mono text-forest bg-cream-dark px-1.5 py-0.5 rounded">images/</code> à côté de <code class="font-mono text-forest bg-cream-dark px-1.5 py-0.5 rounded">index.html</code>. Juste au-dessus de chaque boîte placeholder se trouve une ligne <code class="font-mono text-xs">&lt;!-- &lt;img src="images/..."&gt; --&gt;</code> prête à être décommentée !
+          </li>
+          <li>
+            <strong>Masquer ce bouton d'aide avant d'envoyer ton site aux recruteurs :</strong> Tout en bas du fichier HTML, passe <code class="font-mono text-terracotta-dark font-semibold">const SHOW_HELPER = false;</code> à <code class="font-mono text-forest font-semibold">false</code>.
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- =========================================================================
+       SCRIPTS JAVASCRIPT (NAVIGATION ONGLETS, COPIE EMAIL & SLIDES)
+       ========================================================================= -->
+  <script>
+    // 👉 MODIFIER ICI : Passe cette variable à `false` quand ton site est terminé pour cacher le bouton "🌿 Guide d'édition"
+    const SHOW_HELPER = false;
+
+    const VALID_TABS = ['gd', 'prod', 'ta', 'contact'];
+    let lastConvertedEmbedUrl = '';
+
+    /**
+     * Change l'onglet actif sans recharger la page et met à jour le hash de l'URL (#gd, #prod, #ta, #contact)
+     */
+    function switchTab(tabId, updateHash = true) {
+      if (!VALID_TABS.includes(tabId)) tabId = 'gd';
+
+      // Masquer toutes les sections et désactiver tous les boutons
+      VALID_TABS.forEach(id => {
+        const section = document.getElementById('tab-' + id);
+        const btn = document.getElementById('tab-btn-' + id);
+        if (section) section.classList.remove('active');
+        if (btn) btn.classList.remove('active');
+      });
+
+      // Activer l'onglet sélectionné
+      const activeSection = document.getElementById('tab-' + tabId);
+      const activeBtn = document.getElementById('tab-btn-' + tabId);
+      if (activeSection) activeSection.classList.add('active');
+      if (activeBtn) activeBtn.classList.add('active');
+
+      // Mettre à jour l'URL pour pouvoir partager un lien direct vers un onglet (ex: monsite.github.io/#ta)
+      if (updateHash && history.replaceState) {
+        history.replaceState(null, null, '#' + tabId);
+      }
+    }
+
+    /**
+     * Transforme n'importe quel lien Google Slides (classique ou publier sur le web) en URL d'intégration propre
+     */
+    function normalizeGoogleSlidesUrl(input) {
+      if (!input) return '';
+      let clean = input.trim();
+
+      // Si l'utilisateur a collé toute la balise <iframe src="...">
+      const srcMatch = clean.match(/src=["']([^"']+)["']/i);
+      if (srcMatch && srcMatch[1]) {
+        clean = srcMatch[1];
+      }
+
+      // Si c'est déjà un lien /embed
+      if (clean.includes('/embed')) {
+        return clean;
+      }
+
+      // Si c'est un lien d'édition classique : https://docs.google.com/presentation/d/ID_SLIDE/edit...
+      const idMatch = clean.match(/\/presentation\/d\/([a-zA-Z0-9-_]+)/);
+      if (idMatch && idMatch[1]) {
+        return `https://docs.google.com/presentation/d/${idMatch[1]}/embed?start=false&loop=false&delayms=5000`;
+      }
+
+      return clean;
+    }
+
+    /**
+     * Injecte une iframe Google Slides dans un conteneur donné
+     */
+    function mountSlideIframe(containerId, rawUrl) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const embedUrl = normalizeGoogleSlidesUrl(rawUrl);
+      if (!embedUrl) return;
+
+      container.innerHTML = `
+        <iframe 
+          src="${embedUrl}" 
+          frameborder="0" 
+          allowfullscreen="true" 
+          mozallowfullscreen="true" 
+          webkitallowfullscreen="true"
+          title="Présentation Google Slides">
+        </iframe>
+      `;
+    }
+
+    /**
+     * Au chargement de la page, vérifie si des attributs data-slide-url="" ont été remplis dans le HTML
+     */
+    function initAllSlides() {
+      const slideContainers = document.querySelectorAll('.slides-container[data-slide-url]');
+      slideContainers.forEach(container => {
+        const url = container.getAttribute('data-slide-url');
+        if (url && url.trim() !== '') {
+          mountSlideIframe(container.id, url);
+        }
+      });
+    }
+
+    /**
+     * Copie l'adresse e-mail dans le presse-papier avec feedback visuel
+     */
+    function copyEmail() {
+      const emailEl = document.getElementById('email-text');
+      const labelEl = document.getElementById('copy-email-label');
+      if (!emailEl || !labelEl) return;
+
+      const email = emailEl.textContent.trim();
+      copyTextToClipboard(email);
+
+      const originalText = labelEl.textContent;
+      labelEl.textContent = '✓ E-mail copié !';
+      setTimeout(() => {
+        labelEl.textContent = originalText;
+      }, 2200);
+    }
+
+    /**
+     * Fonction utilitaire compatible iFrame et navigateurs modernes pour copier du texte
+     */
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        console.error('Erreur de copie :', err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /**
+     * Gestion de la modale du Guide d'édition & Convertisseur Google Slides
+     */
+    function openHelperModal(preselectSlideId) {
+      const modal = document.getElementById('helper-modal');
+      if (!modal) return;
+      if (preselectSlideId) {
+        const select = document.getElementById('slide-target-select');
+        if (select) select.value = preselectSlideId;
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeHelperModal() {
+      const modal = document.getElementById('helper-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function convertAndPreviewSlide() {
+      const input = document.getElementById('raw-slide-input').value;
+      const targetId = document.getElementById('slide-target-select').value;
+      const outputBox = document.getElementById('slide-converter-output');
+      const copyBtn = document.getElementById('copy-slide-code-btn');
+
+      const embedUrl = normalizeGoogleSlidesUrl(input);
+      if (!embedUrl) {
+        outputBox.classList.remove('hidden');
+        outputBox.textContent = '⚠️ Colle un lien Google Slides valide ci-dessus.';
+        return;
+      }
+
+      lastConvertedEmbedUrl = embedUrl;
+      mountSlideIframe(targetId, embedUrl);
+
+      outputBox.classList.remove('hidden');
+      outputBox.innerHTML = `<strong>✓ Prévisualisation activée sur #${targetId} !</strong><br>Pour le sauvegarder définitivement dans ton fichier HTML, cherche <code class="text-terracotta-dark">id="${targetId}"</code> et colle ceci dans <code class="text-terracotta-dark">data-slide-url="..."</code> :<br><span class="select-all text-forest underline mt-1 inline-block">${embedUrl}</span>`;
+      copyBtn.classList.remove('hidden');
+    }
+
+    function copyGeneratedSlideCode() {
+      if (!lastConvertedEmbedUrl) return;
+      copyTextToClipboard(lastConvertedEmbedUrl);
+      const copyBtn = document.getElementById('copy-slide-code-btn');
+      const original = copyBtn.textContent;
+      copyBtn.textContent = '✓ Lien copié dans le presse-papier !';
+      setTimeout(() => {
+        copyBtn.textContent = original;
+      }, 2200);
+    }
+
+    // Initialisation au chargement de la page
+    window.addEventListener('DOMContentLoaded', () => {
+      // Afficher ou masquer le bouton d'aide selon la constante SHOW_HELPER
+      const helperBtn = document.getElementById('helper-floating-btn');
+      if (helperBtn && !SHOW_HELPER) {
+        helperBtn.style.display = 'none';
+      }
+
+      // Lire le hash de l'URL (#gd, #prod, #ta, #contact)
+      const initialHash = window.location.hash.replace('#', '');
+      if (VALID_TABS.includes(initialHash)) {
+        switchTab(initialHash, false);
+      }
+
+      // Initialiser les Google Slides renseignés
+      initAllSlides();
+    });
+  </script>
+  <!-- Visionneuse d'images et vidéos plein écran -->
+<div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 cursor-zoom-out">
+  <button onclick="closeLightbox()" aria-label="Fermer" class="absolute top-5 right-6 text-white/80 hover:text-white text-3xl font-light leading-none">&times;</button>
+  <div class="max-w-[95vw] max-h-[92vh] flex flex-col items-center" onclick="event.stopPropagation()">
+    <img id="lightbox-img" src="" alt="" class="hidden max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl">
+    <video id="lightbox-video" src="" autoplay loop muted playsinline controls class="hidden max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl"></video>
+    <p id="lightbox-caption" class="mt-3 text-xs sm:text-sm text-white/80 font-mono text-center"></p>
+  </div>
+</div>
+
+<script>
+  function openLightbox(src, alt) {
+    const modal = document.getElementById('lightbox-modal');
+    const img = document.getElementById('lightbox-img');
+    const video = document.getElementById('lightbox-video');
+    const caption = document.getElementById('lightbox-caption');
+    const isVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(src);
+
+    if (isVideo) {
+      img.classList.add('hidden');
+      img.src = '';
+      video.src = src;
+      video.classList.remove('hidden');
+      video.play();
+    } else {
+      video.classList.add('hidden');
+      video.pause();
+      video.src = '';
+      img.src = src;
+      img.alt = alt || '';
+      img.classList.remove('hidden');
+    }
+
+    caption.textContent = alt || '';
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function closeLightbox() {
+    const modal = document.getElementById('lightbox-modal');
+    const video = document.getElementById('lightbox-video');
+    video.pause();
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
+<script>
+  // 👉 MODIFIER ICI : Renseigne tes 16 vidéos (fichiers .mp4 compressés) et leurs descriptions
+  const niagaraVfxGallery = [
+    { src: "images/vfx-01.mp4", title: "01. Explosion Zombie" },
+    { src: "images/vfx-02.mp4", title: "02. Fumée Scooter" },
+    { src: "images/vfx-03.mp4", title: "03. Boost" },
+    { src: "images/vfx-04.mp4", title: "04. Choc Scooter" },
+    { src: "images/vfx-05.mp4", title: "05. Gain d'Argent" },
+    { src: "images/vfx-06.mp4", title: "06. Chargement du drift" },
+    { src: "images/vfx-07.mp4", title: "07. Explosion Bébé Zombie" },
+    { src: "images/vfx-08.mp4", title: "08. Tir de Ketchup" },
+    { src: "images/vfx-09.mp4", title: "09. Klaxon" },
+    { src: "images/vfx-10.mp4", title: "10. MegaBoost" },
+    { src: "images/vfx-11.mp4", title: "11. Méteorite" },
+    { src: "images/vfx-12.mp4", title: "12. Explosion Méteorite" },
+    { src: "images/vfx-13.mp4", title: "13. Muzzle Boost" },
+    { src: "images/vfx-14.mp4", title: "14. Muzzle Drift" },
+    { src: "images/vfx-15.mp4", title: "15. Onde de Vitesse du Scooter" },
+    { src: "images/vfx-16.mp4", title: "16. Vague de l'Ancre" }
+  ];
+
+  let currentVfxIndex = 0;
+
+  function renderVfxSlide(index) {
+    currentVfxIndex = (index + niagaraVfxGallery.length) % niagaraVfxGallery.length;
+    const item = niagaraVfxGallery[currentVfxIndex];
+
+    const videoEl = document.getElementById('vfx-carousel-video');
+    const fallbackEl = document.getElementById('vfx-fallback');
+    const fallbackPathEl = document.getElementById('vfx-fallback-path');
+    const titleEl = document.getElementById('vfx-title');
+    const descEl = document.getElementById('vfx-desc');
+    const counterEl = document.getElementById('vfx-counter');
+
+    // Réinitialise l'affichage vidéo / fallback
+    fallbackEl.classList.add('hidden');
+    fallbackEl.classList.remove('flex');
+    videoEl.classList.remove('hidden');
+
+    videoEl.onerror = () => {
+      videoEl.classList.add('hidden');
+      fallbackPathEl.textContent = item.src;
+      fallbackEl.classList.remove('hidden');
+      fallbackEl.classList.add('flex');
+    };
+
+    videoEl.src = item.src;
+    videoEl.load();
+    videoEl.play().catch(() => {});
+
+    titleEl.textContent = item.title;
+    descEl.textContent = item.desc;
+    counterEl.textContent = `${String(currentVfxIndex + 1).padStart(2, '0')} / ${String(niagaraVfxGallery.length).padStart(2, '0')}`;
+
+    // Met à jour les pastilles numérotées 01..16
+    const dotsContainer = document.getElementById('vfx-dots');
+    dotsContainer.innerHTML = '';
+    niagaraVfxGallery.forEach((_, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = String(i + 1).padStart(2, '0');
+      btn.onclick = () => renderVfxSlide(i);
+      btn.className = i === currentVfxIndex
+        ? 'px-1.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-forest text-cream transition-colors'
+        : 'px-1.5 py-0.5 rounded text-[11px] font-mono text-charcoal-muted bg-cream-dark hover:bg-sage-soft hover:text-forest transition-colors';
+      dotsContainer.appendChild(btn);
+    });
+  }
+
+  function changeVfxSlide(step) {
+    renderVfxSlide(currentVfxIndex + step);
+  }
+
+  function openCurrentVfxLightbox() {
+    const item = niagaraVfxGallery[currentVfxIndex];
+    openLightbox(item.src, `${item.title} — ${item.desc}`);
+  }
+
+  // Initialisation au chargement
+  renderVfxSlide(0);
+</script>
+
+</body>
+</html>
