@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Merlin Chaix - Game Designer</title>
   <meta name="description" content="Portfolio de Merlin Chaix : Game Designer, Level Designer, Producer & Technical Artist (Unreal Engine 5).">
-<!-- Aperçu lors du partage sur LinkedIn, Discord, Slack... -->
+
+  <!-- Aperçu lors du partage sur LinkedIn, Discord, Slack... -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mechaix.github.io/portofolio/">
   <meta property="og:title" content="Merlin Chaix - Game Designer">
@@ -15,6 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://mechaix.github.io/portofolio/images/preview.png">
+
   <!-- Favicon Plante -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='18' fill='%231F5127'/><path d='M26 48H54L50 68H30L26 48Z' fill='%23C97A53' stroke='%23FAF6EA' stroke-width='2.5' stroke-linejoin='round'/><rect x='23' y='43' width='34' height='6' rx='2' fill='%23D98A63' stroke='%23FAF6EA' stroke-width='2.5'/><path d='M40 43V20' stroke='%23F7D154' stroke-width='3' stroke-linecap='round'/><path d='M40 36C27 36 20 27 22 17C32 17 40 25 40 36Z' fill='%234A8B4F' stroke='%23FAF6EA' stroke-width='2'/><path d='M40 30C53 30 60 21 58 11C48 11 40 19 40 30Z' fill='%236DB36B' stroke='%23FAF6EA' stroke-width='2'/><circle cx='40' cy='14' r='4' fill='%23F7D154'/></svg>">
 
@@ -78,6 +80,23 @@
       overflow-x: hidden;
     }
 
+    /* Fond de secours si WebGL ou CDN est bloqué (ex: Brave Shields en mode strict) */
+    #scene-fallback-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-color: #0f1a36;
+      background-image: linear-gradient(to right, rgba(15, 26, 54, 0.55), rgba(15, 26, 54, 0.15)), url("images/preview.png");
+      background-size: cover;
+      background-position: center right;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    #scene-fallback-bg.visible {
+      opacity: 1;
+    }
+
     /* Fond 3D WebGL plein écran fixe */
     #scene-canvas {
       position: fixed;
@@ -124,6 +143,7 @@
       border-radius: 20px;
     }
 
+    /* Boutons compacts (flèches, copier, audio, me contacter) */
     .peak-btn {
       transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, box-shadow 0.16s ease;
       box-shadow: 0 5px 0 rgba(18, 43, 22, 0.35);
@@ -134,6 +154,20 @@
     }
     .peak-btn:active {
       transform: translateY(3px) scale(0.97);
+      box-shadow: 0 2px 0 rgba(18, 43, 22, 0.35);
+    }
+
+    /* Grandes cartes cliquables (Contact & raccourcis Profil) : hover propre sans chevauchement */
+    .peak-card-btn {
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 5px 0 rgba(18, 43, 22, 0.35);
+    }
+    .peak-card-btn:hover {
+      transform: translateY(-3px) scale(1.012);
+      box-shadow: 0 8px 0 rgba(18, 43, 22, 0.35);
+    }
+    .peak-card-btn:active {
+      transform: translateY(2px) scale(0.99);
       box-shadow: 0 2px 0 rgba(18, 43, 22, 0.35);
     }
 
@@ -182,7 +216,7 @@
       transform: translateY(-50%) translateX(0) scale(1);
     }
 
-    /* Sur mobile, le tooltip passe sous le bouton */
+    /* Sur mobile, le tooltip passe sous le bouton sans chevaucher le bandeau vert */
     @media (max-width: 1023px) {
       .nav-tooltip {
         left: 50%;
@@ -308,8 +342,9 @@
 <body class="antialiased selection:bg-peak-yellow selection:text-peak-green">
 
   <!-- =========================================================================
-       FOND 3D INTERACTIF (THREE.JS : models/decor.glb + models/merldeux.glb)
+       FOND 3D INTERACTIF + FILET DE SÉCURITÉ SI WEBGL EST BLOQUÉ (BRAVE...)
        ========================================================================= -->
+  <div id="scene-fallback-bg" aria-hidden="true"></div>
   <canvas id="scene-canvas" aria-label="Scène interactive 3D avec Merldeux"></canvas>
 
   <!-- Anneau visuel de maintien (0.6s) pour attraper Merldeux -->
@@ -325,7 +360,7 @@
     <span id="mii-bubble-hint" class="block text-[11px] text-peak-green/70 mt-1.5 text-right">cliquer pour continuer ▾</span>
   </div>
 
-  <!-- Contrôle Audio discret (en haut à droite) -->
+  <!-- Contrôle Audio discret (en bas à droite sur mobile, en haut à droite sur PC) -->
   <div class="fixed bottom-4 right-4 lg:bottom-auto lg:top-4 z-30 flex items-center gap-2 pointer-events-auto">
     <button id="audio-toggle-btn" type="button" title="Activer / couper le son"
       class="peak-btn w-11 h-11 rounded-full bg-peak-green text-peak-cream flex items-center justify-center">
@@ -346,9 +381,9 @@
        ========================================================================= -->
   <div class="relative z-10 min-h-screen pointer-events-none flex flex-col px-4 sm:px-6 lg:px-8 pt-4 pb-8">
 
-    <!-- EN-TÊTE TOUJOURS VISIBLE AU-DESSUS DE LA PP (sans encadré, plus gros) -->
+    <!-- EN-TÊTE TOUJOURS VISIBLE AU-DESSUS DE LA PP (sans encadré) -->
     <header class="pointer-events-none mb-3 lg:mb-4">
-      <div class="font-display text-2xl sm:text-3xl lg:text-[34px] tracking-wide leading-tight text-peak-cream hero-name-shadow select-none">
+      <div class="font-display text-[22px] sm:text-3xl lg:text-[34px] tracking-wide leading-tight text-peak-cream hero-name-shadow select-none">
         Merlin Chaix <span class="text-peak-yellow">- Game Designer</span>
       </div>
     </header>
@@ -432,75 +467,116 @@
               <img src="images/photo-profil.png" alt="Merlin Chaix"
                 class="w-24 h-24 rounded-[24px] object-cover bg-peak-green shadow-[0_5px_0_rgba(31,81,39,0.3)] shrink-0">
               <div class="space-y-2">
-                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-peak-yellow text-peak-green text-xs font-display">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-peak-yellow text-peak-green text-xs font-display border-2 border-peak-green/20">
                   <span class="w-2 h-2 rounded-full bg-peak-green animate-pulse"></span>
                   En recherche de stage • Game Design / Prod / Tech Art
                 </span>
                 <h2 class="font-display text-3xl sm:text-4xl text-peak-green leading-tight">Merlin Chaix</h2>
                 <p class="text-base sm:text-lg text-peak-ink/90 leading-relaxed">
-                  Étudiant en Game Design. J'aime concevoir des mécaniques de jeu, structurer des pipelines d'équipe et créer des VFX/shaders qui font le pont entre l'Art et la Tech.
+                  Étudiant en Game Design. Je conçois des mécaniques et des niveaux, je crée mes propres VFX, shaders et sons pour donner vie aux signes & feedbacks, et j'organise la production pour que les intentions de design tiennent dans le scope et sortent à l'heure.
                 </p>
               </div>
             </div>
 
-            <!-- Écosystème & Outils (avec icônes dédiées) -->
+            <!-- Compétences (séparées des logiciels) -->
             <div class="border-t-2 border-peak-green/10 pt-5 space-y-3">
-              <h3 class="font-display text-xl text-peak-green">Écosystème & Outils</h3>
+              <h3 class="font-display text-xl text-peak-green">Compétences</h3>
               <div class="flex flex-wrap gap-2">
-               <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-green text-peak-cream text-xs sm:text-sm">
-                  <svg class="w-3.5 h-3.5 text-peak-yellow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="9"/><path d="M9 8v6a3 3 0 006 0V8"/>
-                  </svg>
-                  Unreal Engine 5
-                </span>
-
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-green text-peak-cream text-xs sm:text-sm">
-                  <svg class="w-3.5 h-3.5 text-peak-yellow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12M12 12L3 7M12 12l9-5"/>
-                  </svg>
-                  Unity
-                </span>
-
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-sand text-peak-green text-xs sm:text-sm">
-                  <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h6M9 14h6"/>
-                  </svg>
-                  Jira
-                </span>
-
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-sand text-peak-green text-xs sm:text-sm">
-                  <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>
-                  </svg>
-                  Suite Google (Docs, Slides, Forms)
-                </span>
-
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-sand text-peak-green text-xs sm:text-sm">
-                  <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z"/>
-                  </svg>
-                  Gemini
-                </span>
-
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-yellow text-peak-green text-xs sm:text-sm">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-yellow text-peak-green border-2 border-peak-green/25 text-xs sm:text-sm">
                   <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15" cy="11" r="1" fill="currentColor"/><circle cx="17" cy="13" r="1" fill="currentColor"/>
                   </svg>
                   Game Design
                 </span>
 
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-yellow text-peak-green text-xs sm:text-sm">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-yellow text-peak-green border-2 border-peak-green/25 text-xs sm:text-sm">
                   <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
                   </svg>
                   Level Design
                 </span>
 
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-yellow text-peak-green text-xs sm:text-sm">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-yellow text-peak-green border-2 border-peak-green/25 text-xs sm:text-sm">
                   <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/>
                   </svg>
                   Narrative Design
+                </span>
+
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-yellow text-peak-green border-2 border-peak-green/25 text-xs sm:text-sm">
+                  <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16M3 10h6M9 14h6"/>
+                  </svg>
+                  Gestion de Production
+                </span>
+
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-yellow text-peak-green border-2 border-peak-green/25 text-xs sm:text-sm">
+                  <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/>
+                  </svg>
+                  Tech Art (VFX / Shaders)
+                </span>
+              </div>
+            </div>
+
+            <!-- Logiciels & Outils (avec contour bien net sur les badges clairs) -->
+            <div class="border-t-2 border-peak-green/10 pt-5 space-y-3">
+              <h3 class="font-display text-xl text-peak-green">Logiciels & Outils</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-green text-peak-cream border-2 border-peak-green text-xs sm:text-sm">
+                  <svg class="w-3.5 h-3.5 text-peak-yellow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/><path d="M9 8v6a3 3 0 006 0V8"/>
+                  </svg>
+                  Unreal Engine 5
+                </span>
+
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-green text-peak-cream border-2 border-peak-green text-xs sm:text-sm">
+                  <svg class="w-3.5 h-3.5 text-peak-yellow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12M12 12L3 7M12 12l9-5"/>
+                  </svg>
+                  Unity
+                </span>
+
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EAE1C9] text-peak-green border-2 border-peak-green/45 text-xs sm:text-sm">
+                  <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="13" cy="13" r="5"/><circle cx="13" cy="13" r="2"/><path d="M4 11h5M7 7l3 3M5 17l4-3"/>
+                  </svg>
+                  Blender
+                </span>
+
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EAE1C9] text-peak-green border-2 border-peak-green/45 text-xs sm:text-sm">
+                  <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+                  </svg>
+                  Photoshop
+                </span>
+
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EAE1C9] text-peak-green border-2 border-peak-green/45 text-xs sm:text-sm">
+                  <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h6M9 14h6"/>
+                  </svg>
+                  Jira
+                </span>
+
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EAE1C9] text-peak-green border-2 border-peak-green/45 text-xs sm:text-sm">
+                  <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7M8.5 6.5c3.5 0 7 1.5 7 5.5"/>
+                  </svg>
+                  Git
+                </span>
+
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EAE1C9] text-peak-green border-2 border-peak-green/45 text-xs sm:text-sm">
+                  <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>
+                  </svg>
+                  Suite Google (Docs, Slides, Forms)
+                </span>
+
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EAE1C9] text-peak-green border-2 border-peak-green/45 text-xs sm:text-sm">
+                  <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z"/>
+                  </svg>
+                  Gemini
                 </span>
               </div>
             </div>
@@ -513,16 +589,16 @@
               </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-              <button type="button" onclick="switchTab('gd')" class="peak-btn text-left p-4 rounded-[22px] bg-peak-green text-peak-cream">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+              <button type="button" onclick="switchTab('gd')" class="peak-card-btn text-left p-4 rounded-[22px] bg-peak-green text-peak-cream">
                 <span class="font-display text-base text-peak-yellow block">GD / LD</span>
                 <span class="text-xs text-peak-cream/85 mt-1 block">Friction, Rest In Pizza, Declic'Mimic</span>
               </button>
-              <button type="button" onclick="switchTab('prod')" class="peak-btn text-left p-4 rounded-[22px] bg-peak-green text-peak-cream">
+              <button type="button" onclick="switchTab('prod')" class="peak-card-btn text-left p-4 rounded-[22px] bg-peak-green text-peak-cream">
                 <span class="font-display text-base text-peak-yellow block">Production</span>
                 <span class="text-xs text-peak-cream/85 mt-1 block">Sprints Jira, roadmaps & équipes</span>
               </button>
-              <button type="button" onclick="switchTab('ta')" class="peak-btn text-left p-4 rounded-[22px] bg-peak-green text-peak-cream">
+              <button type="button" onclick="switchTab('ta')" class="peak-card-btn text-left p-4 rounded-[22px] bg-peak-green text-peak-cream">
                 <span class="font-display text-base text-peak-yellow block">Tech Art</span>
                 <span class="text-xs text-peak-cream/85 mt-1 block">Shaders, 16 VFX & MetaSound</span>
               </button>
@@ -532,10 +608,14 @@
           <!-- #################################################################
                ONGLET 1 : GD / LD
                ################################################################# -->
-          <section id="tab-gd" class="tab-section space-y-10">
+          <section id="tab-gd" class="tab-section space-y-9">
+
+            <p class="text-base sm:text-lg text-peak-ink/90 leading-relaxed">
+              Le <strong class="text-peak-green">Game Design</strong> et le <strong class="text-peak-green">Level Design</strong> sont le point de départ de tous mes projets : définir des 3C solides, des boucles de jeu lisibles et des espaces qui guident le joueur sans surcharger l'interface.
+            </p>
 
             <!-- PROJET 1 : FRICTION -->
-            <article class="space-y-5">
+            <article class="border-t-2 border-peak-green/10 pt-6 space-y-5">
               <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
                 <div class="flex-1 min-w-0">
                   <h2 class="font-display font-bold uppercase tracking-wide text-3xl sm:text-4xl text-peak-green leading-tight">FRICTION</h2>
@@ -657,7 +737,7 @@
                ################################################################# -->
           <section id="tab-prod" class="tab-section space-y-8">
             <p class="text-base sm:text-lg text-peak-ink/90 leading-relaxed">
-              En tant que <strong class="text-peak-green">Producer</strong>, je veille à transformer une vision créative en jalons concrets tout en protégeant l'équipe du crunch.
+              En tant que <strong class="text-peak-green">Producer</strong>, mon regard de Game Designer m'aide à prioriser ce qui sert vraiment l'expérience de jeu, transformer une vision créative en jalons concrets et protéger l'équipe du crunch.
             </p>
 
             <!-- 3 piliers sans cadres superposés -->
@@ -711,7 +791,7 @@
           <section id="tab-ta" class="tab-section space-y-9">
 
             <p class="text-base sm:text-lg text-peak-ink/90 leading-relaxed">
-              Création de <strong class="text-peak-green">Master Materials modulaires</strong>, de shaders stylisés en HLSL/Nodes et de systèmes audio dynamiques sous <strong class="text-peak-green">Unreal Engine 5</strong>.
+              Côté <strong class="text-peak-green">Tech Art</strong>, j'utilise les shaders, Niagara et MetaSound sur <strong class="text-peak-green">Unreal Engine 5</strong> pour prototyper directement les signes & feedbacks des mécaniques que je conçois, et faire le pont entre l'Art et la Tech.
             </p>
 
             <!-- 1. SHADER HALFTONE -->
@@ -750,7 +830,7 @@
               </div>
             </article>
 
-            <!-- 2. GALERIE 16 VFX NIAGARA (Double-buffer + Préchargement fluide) -->
+            <!-- 2. GALERIE 16 VFX NIAGARA (Double-buffer + flèches parfaitement stables) -->
             <article class="border-t-2 border-peak-green/10 pt-7 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -785,14 +865,19 @@
                   <code id="vfx-fallback-path" class="mt-2 px-2.5 py-1 rounded-lg bg-peak-cream text-peak-ink text-xs">images/vfx-01.mp4</code>
                 </div>
 
-                <button type="button" onclick="changeVfxSlide(-1)" aria-label="VFX précédent"
-                  class="peak-btn absolute left-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-peak-yellow text-peak-green flex items-center justify-center">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                </button>
-                <button type="button" onclick="changeVfxSlide(1)" aria-label="VFX suivant"
-                  class="peak-btn absolute right-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-peak-yellow text-peak-green flex items-center justify-center">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                </button>
+                <!-- Wrappers dédiés au centrage vertical : le hover du bouton reste 100 % sur place -->
+                <div class="absolute left-3 top-1/2 -translate-y-1/2 z-30">
+                  <button type="button" onclick="changeVfxSlide(-1)" aria-label="VFX précédent"
+                    class="peak-btn w-10 h-10 rounded-full bg-peak-yellow text-peak-green flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  </button>
+                </div>
+                <div class="absolute right-3 top-1/2 -translate-y-1/2 z-30">
+                  <button type="button" onclick="changeVfxSlide(1)" aria-label="VFX suivant"
+                    class="peak-btn w-10 h-10 rounded-full bg-peak-yellow text-peak-green flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                  </button>
+                </div>
               </div>
 
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -825,7 +910,7 @@
               </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               <!-- Email -->
               <div class="peak-tint p-5 flex flex-col justify-between gap-4">
                 <div>
@@ -840,7 +925,7 @@
 
               <!-- CV PDF -->
               <a href="docs/CV-Merlin-Chaix.pdf" target="_blank" rel="noopener"
-                class="peak-btn block p-5 rounded-[22px] bg-peak-yellow text-peak-green flex flex-col justify-between gap-3">
+                class="peak-card-btn block p-5 rounded-[22px] bg-peak-yellow text-peak-green flex flex-col justify-between gap-3">
                 <span class="text-xs uppercase tracking-wider opacity-80">Curriculum Vitae</span>
                 <div>
                   <div class="font-display text-xl">CV (PDF)</div>
@@ -850,7 +935,7 @@
 
               <!-- LinkedIn -->
               <a href="https://www.linkedin.com/in/merlin-chaix-8052492a2/" target="_blank" rel="noopener"
-                class="peak-btn block p-5 rounded-[22px] bg-peak-green text-peak-cream flex flex-col justify-between gap-3">
+                class="peak-card-btn block p-5 rounded-[22px] bg-peak-green text-peak-cream flex flex-col justify-between gap-3">
                 <span class="text-xs text-peak-yellow">Réseau professionnel</span>
                 <div>
                   <div class="font-display text-xl">LinkedIn</div>
@@ -860,7 +945,7 @@
 
               <!-- Itch.io -->
               <a href="https://itch.io/c/8648938/portfolio" target="_blank" rel="noopener"
-                class="peak-btn block p-5 rounded-[22px] bg-peak-green text-peak-cream flex flex-col justify-between gap-3">
+                class="peak-card-btn block p-5 rounded-[22px] bg-peak-green text-peak-cream flex flex-col justify-between gap-3">
                 <span class="text-xs text-peak-yellow">Builds & Prototypes</span>
                 <div>
                   <div class="font-display text-xl">Itch.io</div>
@@ -912,6 +997,22 @@
 
     let currentActiveTab = 'profil';
 
+    function showSceneFallback() {
+      const fb = document.getElementById('scene-fallback-bg');
+      const cv = document.getElementById('scene-canvas');
+      if (fb) fb.classList.add('visible');
+      if (cv) cv.style.display = 'none';
+    }
+
+    // Filet de sécurité si Brave ou un bloqueur empêche Three.js / WebGL de démarrer
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        if (!window.__scene3dReady) {
+          showSceneFallback();
+        }
+      }, 3500);
+    });
+
     function switchTab(tabId, updateHash = true) {
       if (!VALID_TABS.includes(tabId)) tabId = 'profil';
       currentActiveTab = tabId;
@@ -927,7 +1028,6 @@
       const titleEl = document.getElementById('active-section-title');
       if (titleEl) titleEl.textContent = TAB_TITLES[tabId] || '';
 
-      // Précharge les vidéos VFX voisines dès l'ouverture de l'onglet Tech Art
       if (tabId === 'ta') {
         initVfxCarouselIfNeeded();
       }
@@ -1156,7 +1256,6 @@
         fallbackEl.classList.add('flex');
       };
 
-      // Si le même fichier est déjà chargé et prêt sur cette couche
       if (incoming.dataset.vfxSrc === item.src && incoming.readyState >= 2) {
         revealIncoming();
         return;
@@ -1208,18 +1307,18 @@
   </script>
 
   <!-- =========================================================================
-       SCÈNE 3D THREE.JS (ÉTAPE 5 FINALE : AUDIO, 20 FACTS, LUCIOLES & ÉTOILE FILANTE)
+       SCÈNE 3D THREE.JS (INIT WEBGL RÉSISTANTE BRAVE + AUDIO + 20 FACTS)
        ========================================================================= -->
   <script type="module">
     import * as THREE from 'three';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
     // -------------------------------------------------------------------------
-    // 1. 👉 RÉGLAGES AUDIO & GAMEPLAY (modifie les volumes ici entre 0.0 et 1.0)
+    // 1. RÉGLAGES AUDIO & GAMEPLAY (modifie les volumes ici entre 0.0 et 1.0)
     // -------------------------------------------------------------------------
     const AUDIO_CONFIG = {
-      VOICE_VOLUME: 0.45, // Volume des voix de Merldeux (baisse à 0.30 si trop fort, monte à 0.70 si trop bas)
-      MUSIC_VOLUME: 0.04, // Volume de audio/music-chill.mp3
+      VOICE_VOLUME: 0.45, // Volume des voix de Merldeux
+      MUSIC_VOLUME: 0.24, // Volume de audio/music-chill.mp3
       SFX_VOLUME: 0.65    // Volume des petits bruitages (lucioles, lancer, atterrissage)
     };
 
@@ -1257,12 +1356,49 @@
     ];
 
     // -------------------------------------------------------------------------
-    // 2. GESTION AUDIO (music-chill.mp3 + voix .wav + petits SFX WebAudio)
+    // 2. INITIALISATION WEBGL SÉCURISÉE (compatible Brave / mode software)
+    // -------------------------------------------------------------------------
+    const canvas = document.getElementById('scene-canvas');
+
+    function createSafeWebGLRenderer(targetCanvas) {
+      const attempts = [
+        { canvas: targetCanvas, antialias: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: false },
+        { canvas: targetCanvas, antialias: true, powerPreference: 'default', failIfMajorPerformanceCaveat: false },
+        { canvas: targetCanvas, antialias: false, failIfMajorPerformanceCaveat: false }
+      ];
+      for (const opts of attempts) {
+        try {
+          const r = new THREE.WebGLRenderer(opts);
+          if (r && r.getContext()) return r;
+        } catch (err) {
+          console.warn('Tentative WebGL échouée, essai suivant :', err);
+        }
+      }
+      return null;
+    }
+
+    const renderer = createSafeWebGLRenderer(canvas);
+    if (!renderer) {
+      if (typeof window.showSceneFallback === 'function') window.showSceneFallback();
+      throw new Error('WebGL indisponible sur ce navigateur (fallback image activé).');
+    }
+
+    window.__scene3dReady = true;
+    canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      if (typeof window.showSceneFallback === 'function') window.showSceneFallback();
+    });
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    // -------------------------------------------------------------------------
+    // 3. GESTION AUDIO (music-chill.mp3 + voix .wav + petits SFX WebAudio)
     // -------------------------------------------------------------------------
     let audioCtx = null;
     let isMuted = false;
 
-    // Musique d'ambiance en boucle (se lance au réveil de Merldeux)
     const bgMusic = new Audio('audio/music-chill.mp3');
     bgMusic.loop = true;
     bgMusic.preload = 'auto';
@@ -1270,7 +1406,6 @@
     let musicStarted = false;
     let musicFadeRaf = null;
 
-    // Lecteur dédié aux voix de Merldeux (.wav)
     const voicePlayer = new Audio();
     voicePlayer.preload = 'auto';
     voicePlayer.volume = AUDIO_CONFIG.VOICE_VOLUME;
@@ -1325,7 +1460,6 @@
     }
 
     function playFireflyPopSound() {
-      // Petit tintement cristallin double note
       playTone(880 + Math.random() * 160, 0.14, 'sine', 0.09, 1480);
       setTimeout(() => playTone(1320 + Math.random() * 200, 0.16, 'triangle', 0.06, 1980), 45);
     }
@@ -1397,21 +1531,14 @@
       }
     });
 
-    // Coupe proprement l'audio si le visiteur quitte la page
     window.addEventListener('pagehide', () => {
       stopVoiceAudio();
       bgMusic.pause();
     });
 
     // -------------------------------------------------------------------------
-    // 3. SETUP THREE.JS + TOON SHADER 3 PALIERS (ombre foncée / claire / lumière)
+    // 4. SETUP SCÈNE THREE.JS + TOON SHADER 3 PALIERS
     // -------------------------------------------------------------------------
-    const canvas = document.getElementById('scene-canvas');
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-
     const scene = new THREE.Scene();
     const NIGHT_SKY = new THREE.Color(0x0f1a36);
     const DAY_SKY = new THREE.Color(0x73c2f5);
@@ -1440,7 +1567,6 @@
     const grassGradient = createThreeBandGradientMap(true);
     const makeToon = (hex) => new THREE.MeshToonMaterial({ color: hex, gradientMap: toonGradient });
 
-    // Lumières (MeshToonMaterial conserve la teinte chaude de la PointLight)
     const ambientLight = new THREE.AmbientLight(0x4c6296, 0.72);
     scene.add(ambientLight);
 
@@ -1448,7 +1574,6 @@
     skyDirLight.position.set(6, 9, 4);
     scene.add(skyDirLight);
 
-    // Repères dynamiques (remplacés par LOC_Campfire / LOC_Merldeux / LOC_Celestial)
     const CAMPFIRE_POS = new THREE.Vector3(2.45, 0, 1.25);
     const SEAT_POS = new THREE.Vector3(4.05, 0, 1.35);
     let SEAT_ROT_Y = -0.38;
@@ -1459,7 +1584,7 @@
     scene.add(fireLight);
 
     // -------------------------------------------------------------------------
-    // 4. FEU DE CAMP STYLISÉ PROCÉDURAL (GLSL)
+    // 5. FEU DE CAMP STYLISÉ PROCÉDURAL (GLSL)
     // -------------------------------------------------------------------------
     const campfireVfxGroup = new THREE.Group();
     campfireVfxGroup.position.copy(CAMPFIRE_POS);
@@ -1580,7 +1705,7 @@
     ];
 
     // -------------------------------------------------------------------------
-    // 5. SHADER FUMÉE STYLISÉE (lente, douce, dissolution organique nette)
+    // 6. SHADER FUMÉE STYLISÉE
     // -------------------------------------------------------------------------
     const smokeVertexShader = /* glsl */ `
       varying vec2 vUv;
@@ -1644,7 +1769,7 @@
     const smokePlaneGeo = new THREE.PlaneGeometry(1, 1);
 
     // -------------------------------------------------------------------------
-    // 6. ÉLÉMENTS CÉLESTES, ÉTOILES, ÉTOILE FILANTE & LUCIOLES CLIQUABLES
+    // 7. ÉLÉMENTS CÉLESTES, ÉTOILES, ÉTOILE FILANTE & LUCIOLES CLIQUABLES
     // -------------------------------------------------------------------------
     const fallbackMoonMesh = new THREE.Mesh(
       new THREE.SphereGeometry(0.95, 20, 20),
@@ -1666,7 +1791,6 @@
     let moonBaseScale = new THREE.Vector3(1, 1, 1);
     let sunBaseScale = new THREE.Vector3(1, 1, 1);
 
-    // Étoiles de nuit
     const starPositions = [];
     for (let i = 0; i < 130; i++) {
       starPositions.push(
@@ -1681,7 +1805,6 @@
     const stars = new THREE.Points(starGeo, starMat);
     scene.add(stars);
 
-    // ÉTOILE FILANTE (traînée lumineuse profilée qui traverse le ciel la nuit)
     const shootingStarUniforms = {
       uOpacity: { value: 0.0 }
     };
@@ -1698,11 +1821,9 @@
         varying vec2 vUv;
         uniform float uOpacity;
         void main() {
-          // vUv.x = 1 à la tête de l'étoile, 0 en bout de traînée
           float along = pow(clamp(vUv.x, 0.0, 1.0), 2.2);
           float across = 1.0 - abs(vUv.y * 2.0 - 1.0);
           float core = smoothstep(0.15, 1.0, across) * along;
-          // Petite tête brillante en pointe
           float head = exp(-length(vec2((vUv.x - 0.96) * 7.5, (vUv.y - 0.5) * 2.8)) * 2.5);
           float alpha = clamp(core + head, 0.0, 1.0) * uOpacity;
           if (alpha < 0.02) discard;
@@ -1721,7 +1842,7 @@
 
     const shootingStarState = {
       active: false,
-      timer: 5 + Math.random() * 6, // Première étoile filante assez tôt pour qu'on la voie
+      timer: 5 + Math.random() * 6,
       life: 0,
       duration: 0.95,
       start: new THREE.Vector3(),
@@ -1749,7 +1870,6 @@
       shootingStarMesh.visible = true;
     }
 
-    // Lucioles 3D : 10 lucioles lentes, cliquables (explosent en petites lumières et disparaissent)
     const fireflies = [];
     const fireflyGeo = new THREE.SphereGeometry(0.044, 8, 8);
     const fireflySparkGeo = new THREE.OctahedronGeometry(0.036, 0);
@@ -1817,7 +1937,7 @@
       if (!f || !f.alive) return;
       f.alive = false;
       f.mesh.visible = false;
-      f.respawnTimer = 18 + Math.random() * 10; // Réapparaît discrètement ailleurs plus tard
+      f.respawnTimer = 18 + Math.random() * 10;
       playFireflyPopSound();
 
       const origin = f.mesh.position.clone();
@@ -1835,7 +1955,6 @@
         const s0 = 0.75 + Math.random() * 0.7;
         mesh.scale.setScalar(s0);
 
-        // Direction sphérique aléatoire
         const theta = Math.random() * Math.PI * 2;
         const phi = Math.acos(2 * Math.random() - 1);
         const speed = 0.9 + Math.random() * 1.45;
@@ -1859,7 +1978,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 7. CHARGEMENT DE models/decor.glb (Vent sur Group/Mesh + Herbe stable)
+    // 8. CHARGEMENT DE models/decor.glb
     // -------------------------------------------------------------------------
     const animatedTrees = [];
     const animatedGrass = [];
@@ -2061,7 +2180,7 @@
     );
 
     // -------------------------------------------------------------------------
-    // 8. MERLDEUX : CHARGEMENT DE models/merldeux.glb (6 pièces) + FLIPBOOK 2D
+    // 9. MERLDEUX : CHARGEMENT DE models/merldeux.glb (6 pièces) + FLIPBOOK 2D
     // -------------------------------------------------------------------------
     const miiGroup = new THREE.Group();
     miiGroup.position.copy(SEAT_POS);
@@ -2153,7 +2272,6 @@
       };
     }
 
-    // Fallback discret le temps du chargement de merldeux.glb
     const fallbackMiiRoot = new THREE.Group();
     const fbTorso = new THREE.Mesh(new THREE.CapsuleGeometry(0.30, 0.40, 6, 12), makeToon(0x2e6f38));
     fbTorso.position.y = 0.60;
@@ -2325,7 +2443,7 @@
     );
 
     // -------------------------------------------------------------------------
-    // 9. PARTICULES VFX (Fumée GLSL, Braises, Zzz Niagara-like, Sueur, Étoile)
+    // 10. PARTICULES VFX (Fumée GLSL, Braises, Zzz Niagara-like, Sueur, Étoile)
     // -------------------------------------------------------------------------
     const particles = [];
     const emberGeo = new THREE.OctahedronGeometry(0.042, 0);
@@ -2441,7 +2559,6 @@
       particles.push({ mesh: sprite, vel, life: 0, maxLife: 0.65, type: 'sweat' });
     }
 
-    // Zzz façon Niagara : taille aléatoire, drag progressif, curl noise 3D + léger balancement
     function spawnZzz() {
       const baseRot = (Math.random() - 0.5) * 0.35;
       const mat = new THREE.SpriteMaterial({
@@ -2457,7 +2574,7 @@
         topY - 0.22 + (Math.random() - 0.5) * 0.12,
         0.25 + (Math.random() - 0.5) * 0.12
       ));
-      const baseScale = 0.24 + Math.random() * 0.20; // Taille random
+      const baseScale = 0.24 + Math.random() * 0.20;
       sprite.scale.set(0.01, 0.01, 1);
       scene.add(sprite);
       particles.push({
@@ -2474,7 +2591,6 @@
       });
     }
 
-    // Petit champ de curl noise fluide (dérivé de potentiel sinusoïdal multi-fréquence)
     function sampleCurlNoise(pos, time, seed) {
       const freq = 1.45;
       const px = pos.x * freq + seed;
@@ -2498,7 +2614,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 10. MACHINE À ÉTATS, DIALOGUES (20 facts + voix .wav) & LANCER FACILITÉ
+    // 11. MACHINE À ÉTATS, DIALOGUES & INTERACTIONS
     // -------------------------------------------------------------------------
     let state = 'SLEEPING';
     let isAwake = false;
@@ -2549,7 +2665,6 @@
         visibleChars++;
         bubbleTextEl.textContent = fullLine.slice(0, visibleChars);
 
-        // Si le .wav a échoué à charger, petit bip de secours
         if (voiceFailedFallback && visibleChars % 4 === 0) {
           playVoiceBlipFallback();
         }
@@ -2591,7 +2706,6 @@
       else closeDialogue();
     });
 
-    // Interactions pointeur + plan de drag perpendiculaire à la caméra Blender
     const raycaster = new THREE.Raycaster();
     const pointerNDC = new THREE.Vector2();
     const dragPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -SEAT_POS.z);
@@ -2656,7 +2770,6 @@
     canvas.addEventListener('pointerdown', (e) => {
       ensureAudio();
 
-      // Priorité 1 : Merldeux
       if (state !== 'THROWN_TO_SKY' && state !== 'FALLING' && hitTestMii(e.clientX, e.clientY)) {
         pressingMii = true;
         pressStartTime = performance.now();
@@ -2666,7 +2779,6 @@
         return;
       }
 
-      // Priorité 2 : Lucioles cliquables !
       const hitRadius = e.pointerType === 'touch' ? 42 : 30;
       const clickedFirefly = findFireflyAtScreen(e.clientX, e.clientY, hitRadius);
       if (clickedFirefly) {
@@ -2674,7 +2786,6 @@
         return;
       }
 
-      // Priorité 3 : Fermer/avancer la bulle en cliquant dans le vide
       if (state === 'TALKING') {
         if (isTyping) finishTyping();
         else closeDialogue();
@@ -2778,7 +2889,6 @@
       if (isDay) {
         spawnStylizedSmoke(CAMPFIRE_POS.clone().add(new THREE.Vector3(0, 0.45, 0)), 9, 'extinguish');
       } else {
-        // Quand la nuit revient, les lucioles éclatées peuvent réapparaître
         fireflies.forEach(f => {
           if (!f.alive) {
             f.base.copy(randomFireflyBase(fireflyCenterRef));
@@ -2793,7 +2903,7 @@
     window.addEventListener('resize', applyBlenderCamera);
 
     // -------------------------------------------------------------------------
-    // 11. ANIMATIONS PROCÉDURALES DES 6 PIÈCES DE MERLDEUX
+    // 12. ANIMATIONS PROCÉDURALES DES 6 PIÈCES DE MERLDEUX
     // -------------------------------------------------------------------------
     function lerpRot(partKey, obj, rx, ry, rz, speed = 0.18) {
       if (!obj || !rig.base[partKey]) return;
@@ -2911,7 +3021,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 12. BOUCLE D'ANIMATION 60 FPS
+    // 13. BOUCLE D'ANIMATION 60 FPS
     // -------------------------------------------------------------------------
     const clock = new THREE.Clock();
     let smokeTimer = 0;
@@ -2926,7 +3036,6 @@
       const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.elapsedTime;
 
-      // Maintien > 0.6 seconde -> Grab
       if (pressingMii && state !== 'GRABBED') {
         const elapsed = (performance.now() - pressStartTime) / 1000;
         holdRing.style.display = 'block';
@@ -2949,7 +3058,6 @@
         }
       }
 
-      // Animation bouche naturelle synchronisée tant que le texte s'écrit OU que le .wav parle
       if (state === 'TALKING' && (isTyping || isVoicePlaying)) {
         voiceMouthTimer += dt;
         if (voiceMouthTimer >= 0.16) {
@@ -2959,7 +3067,6 @@
         }
       }
 
-      // Feedback visuel sur la lune/soleil quand on tient Merldeux en hauteur
       const activeOrb = isDay ? activeSunObj : activeMoonObj;
       const orbBase = isDay ? sunBaseScale : moonBaseScale;
       const nearOrb = state === 'GRABBED' && ((miiGroup.position.y - SEAT_POS.y) > 2.3 || isNearCelestialOnScreen(pressClientX, pressClientY));
@@ -2967,7 +3074,6 @@
       tmpScaleVec.copy(orbBase).multiplyScalar(orbMult);
       activeOrb.scale.lerp(tmpScaleVec, 0.15);
 
-      // Transition douce Jour / Nuit
       const targetDay = isDay ? 1 : 0;
       dayFactor += (targetDay - dayFactor) * Math.min(1, dt * 3.5);
       scene.background.copy(NIGHT_SKY).lerp(DAY_SKY, dayFactor);
@@ -2977,7 +3083,6 @@
       skyDirLight.intensity = 1.0 + dayFactor * 0.9;
       starMat.opacity = Math.max(0, 0.9 * (1 - dayFactor * 1.4));
 
-      // Étoile filante occasionnelle la nuit
       if (dayFactor < 0.35) {
         if (!shootingStarState.active) {
           shootingStarState.timer -= dt;
@@ -3002,7 +3107,6 @@
         shootingStarMesh.visible = false;
       }
 
-      // Feu de camp GLSL + Braises + Fumée lente (nuit)
       const fireIntensity = Math.max(0, 1 - dayFactor * 1.55);
       fireUniforms.uIntensity.value = fireIntensity;
       campfireVfxGroup.visible = fireIntensity > 0.02;
@@ -3028,21 +3132,18 @@
         fireLight.intensity = 0;
       }
 
-      // Vent doux sur les sapins (SM_Tree*)
       for (let i = 0; i < animatedTrees.length; i++) {
         const tr = animatedTrees[i];
         tr.obj.rotation.z = tr.baseRotZ + Math.sin(t * tr.speed + tr.phase) * 0.034;
         tr.obj.rotation.x = tr.baseRotX + Math.cos(t * tr.speed * 0.7 + tr.phase) * 0.015;
       }
 
-      // Vent plus léger sur les touffes d'herbe (SM_Grass*)
       for (let i = 0; i < animatedGrass.length; i++) {
         const gr = animatedGrass[i];
         gr.obj.rotation.z = gr.baseRotZ + Math.sin(t * gr.speed + gr.phase) * 0.055;
         gr.obj.rotation.x = gr.baseRotX + Math.cos(t * gr.speed * 0.8 + gr.phase) * 0.024;
       }
 
-      // Lucioles 3D calmes (avec respawn discret si cliquées)
       fireflies.forEach(f => {
         if (!f.alive) {
           if (dayFactor < 0.4) {
@@ -3067,7 +3168,6 @@
         f.mesh.visible = f.mat.opacity > 0.03;
       });
 
-      // Physique & transitions d'état de Merldeux
       if (state === 'SLEEPING') {
         zzzTimer += dt;
         if (zzzTimer > 1.25) {
@@ -3120,7 +3220,6 @@
 
       updateMerldeuxAnimation(dt, t);
 
-      // Mise à jour particules VFX
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.life += dt;
@@ -3149,7 +3248,6 @@
           p.mesh.scale.setScalar(Math.max(0.01, 1 - ratio));
           p.mesh.material.opacity = 1 - ratio;
         } else if (p.type === 'zzz') {
-          // Niagara-like : Drag + Curl Noise Force + courbe scale & alpha naturelle
           const curl = sampleCurlNoise(p.mesh.position, t, p.curlSeed);
           p.vel.x += curl.x * p.curlStrength * dt;
           p.vel.y += (0.28 + curl.y * p.curlStrength * 0.5) * dt;
@@ -3178,7 +3276,6 @@
         p.mesh.position.addScaledVector(p.vel, dt);
       }
 
-      // Positionne la bulle HTML juste au-dessus du visage 2D de Merldeux
       if (!bubbleEl.classList.contains('hidden-bubble')) {
         const topY = rig.headTopY + (rig.root ? rig.root.position.y : 0);
         headProj.copy(miiGroup.position).add(new THREE.Vector3(0, topY, 0));
