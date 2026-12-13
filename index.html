@@ -186,7 +186,9 @@
     @media (max-width: 1023px) {
       .nav-tooltip {
         left: 50%;
-        top: calc(100% + 10px);
+        top: calc(100% + 6px);
+        font-size: 0.78rem;
+        padding: 4px 11px;
         transform: translateX(-50%) translateY(-4px) scale(0.92);
       }
       .nav-circle:hover .nav-tooltip,
@@ -324,7 +326,7 @@
   </div>
 
   <!-- Contrôle Audio discret (en haut à droite) -->
-  <div class="fixed top-4 right-4 z-30 flex items-center gap-2 pointer-events-auto">
+  <div class="fixed bottom-4 right-4 lg:bottom-auto lg:top-4 z-30 flex items-center gap-2 pointer-events-auto">
     <button id="audio-toggle-btn" type="button" title="Activer / couper le son"
       class="peak-btn w-11 h-11 rounded-full bg-peak-green text-peak-cream flex items-center justify-center">
       <svg id="audio-icon-on" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -352,7 +354,7 @@
     </header>
 
     <!-- GRILLE PRINCIPALE : Colonne gauche (PP + 4 boutons) + Panneau Contenu + Espace libre 3D à droite -->
-    <div class="flex flex-col lg:flex-row items-start gap-5 lg:gap-6 flex-1">
+    <div class="flex flex-col lg:flex-row items-start gap-11 lg:gap-6 flex-1">
 
       <!-- BARRE DE NAVIGATION : Horizontale sur mobile, Colonne verticale à gauche sur PC -->
       <nav aria-label="Navigation du portfolio"
@@ -445,11 +447,18 @@
             <div class="border-t-2 border-peak-green/10 pt-5 space-y-3">
               <h3 class="font-display text-xl text-peak-green">Écosystème & Outils</h3>
               <div class="flex flex-wrap gap-2">
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-green text-peak-cream text-xs sm:text-sm">
+               <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-green text-peak-cream text-xs sm:text-sm">
                   <svg class="w-3.5 h-3.5 text-peak-yellow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="9"/><path d="M9 8v6a3 3 0 006 0V8"/>
                   </svg>
-                  Unreal Engine 5 (Niagara Systems / Materials)
+                  Unreal Engine 5
+                </span>
+
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-green text-peak-cream text-xs sm:text-sm">
+                  <svg class="w-3.5 h-3.5 text-peak-yellow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12M12 12L3 7M12 12l9-5"/>
+                  </svg>
+                  Unity
                 </span>
 
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-sand text-peak-green text-xs sm:text-sm">
