@@ -143,7 +143,7 @@
       border-radius: 20px;
     }
 
-    /* Boutons compacts (flèches, copier, audio, me contacter) */
+    /* Boutons compacts (flèches, copier, audio, langue, me contacter) */
     .peak-btn {
       transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, box-shadow 0.16s ease;
       box-shadow: 0 5px 0 rgba(18, 43, 22, 0.35);
@@ -360,9 +360,15 @@
     <span id="mii-bubble-hint" class="block text-[11px] text-peak-green/70 mt-1.5 text-right">cliquer pour continuer ▾</span>
   </div>
 
-  <!-- Contrôle Audio discret (en bas à droite sur mobile, en haut à droite sur PC) -->
+  <!-- Contrôles Langue (FR / EN) & Audio (en bas à droite sur mobile, en haut à droite sur PC) -->
   <div class="fixed bottom-4 right-4 lg:bottom-auto lg:top-4 z-30 flex items-center gap-2 pointer-events-auto">
-    <button id="audio-toggle-btn" type="button" title="Activer / couper le son"
+    <button id="lang-toggle-btn" type="button" onclick="toggleLanguage()" title="Switch to English" aria-label="Changer de langue (FR / EN)"
+      class="peak-btn h-11 px-3 rounded-full bg-peak-green text-peak-cream font-display text-xs sm:text-sm tracking-wide flex items-center gap-1 select-none">
+      <span id="lang-pill-fr" class="px-1.5 py-0.5 rounded-full bg-peak-yellow text-peak-green transition-colors">FR</span>
+      <span id="lang-pill-en" class="px-1.5 py-0.5 rounded-full text-peak-cream/75 transition-colors">EN</span>
+    </button>
+
+    <button id="audio-toggle-btn" type="button" title="Activer / couper le son" aria-label="Activer / couper le son"
       class="peak-btn w-11 h-11 rounded-full bg-peak-green text-peak-cream flex items-center justify-center">
       <svg id="audio-icon-on" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
@@ -400,7 +406,7 @@
           class="nav-circle active w-16 h-16 sm:w-20 sm:h-20 rounded-full p-1.5 flex items-center justify-center shrink-0">
           <img src="images/photo-profil.png" alt="Merlin Chaix"
             class="w-full h-full object-cover rounded-full bg-peak-green">
-          <span class="nav-tooltip">Profil</span>
+          <span class="nav-tooltip" data-i18n="nav.profil">Profil</span>
         </button>
 
         <!-- 4 Boutons Ronds -->
@@ -412,7 +418,7 @@
             <circle cx="15.5" cy="11" r="1" fill="currentColor" />
             <circle cx="17.5" cy="13" r="1" fill="currentColor" />
           </svg>
-          <span class="nav-tooltip">GD / LD</span>
+          <span class="nav-tooltip" data-i18n="nav.gd">GD / LD</span>
         </button>
 
         <button type="button" onclick="switchTab('prod')" id="tab-btn-prod" aria-label="Production"
@@ -421,7 +427,7 @@
             <rect x="3" y="4" width="18" height="16" rx="3" />
             <path d="M9 4v16M15 4v16M3 10h6M9 14h6" />
           </svg>
-          <span class="nav-tooltip">Production</span>
+          <span class="nav-tooltip" data-i18n="nav.prod">Production</span>
         </button>
 
         <button type="button" onclick="switchTab('ta')" id="tab-btn-ta" aria-label="Tech Art"
@@ -429,7 +435,7 @@
           <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
           </svg>
-          <span class="nav-tooltip">Tech Art</span>
+          <span class="nav-tooltip" data-i18n="nav.ta">Tech Art</span>
         </button>
 
         <button type="button" onclick="switchTab('contact')" id="tab-btn-contact" aria-label="Contact"
@@ -438,7 +444,7 @@
             <path d="M4 6h16a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2z" />
             <polyline points="22,8 12,14 2,8" />
           </svg>
-          <span class="nav-tooltip">Contact</span>
+          <span class="nav-tooltip" data-i18n="nav.contact">Contact</span>
         </button>
       </nav>
 
@@ -450,14 +456,14 @@
           <h1 id="active-section-title" class="font-display text-xl sm:text-2xl tracking-wide text-peak-yellow">
             Profil & Présentation
           </h1>
-          <button type="button" onclick="switchTab('contact')"
+          <button type="button" onclick="switchTab('contact')" data-i18n="btn.contactMe"
             class="peak-btn px-4 py-1.5 rounded-full bg-peak-yellow text-peak-green font-display text-xs sm:text-sm shrink-0">
             Me contacter
           </button>
         </div>
 
         <!-- PANNEAU DE CONTENU SCROLLABLE -->
-        <div class="pointer-events-auto peak-panel peak-scroll p-6 sm:p-8 lg:max-h-[calc(100vh-175px)] lg:overflow-y-auto">
+        <div id="content-scroll-panel" class="pointer-events-auto peak-panel peak-scroll p-6 sm:p-8 lg:max-h-[calc(100vh-175px)] lg:overflow-y-auto">
 
           <!-- #################################################################
                ONGLET 0 : PROFIL (clic sur la Photo de Profil)
@@ -469,122 +475,122 @@
               <div class="space-y-2">
                 <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-peak-yellow text-peak-green text-xs font-display border-2 border-peak-green/20">
                   <span class="w-2 h-2 rounded-full bg-peak-green animate-pulse"></span>
-                  En recherche de stage • Game Design / Prod / Tech Art
+                  <span data-i18n="profil.badge">En recherche de stage • Game Design / Prod / Tech Art</span>
                 </span>
                 <h2 class="font-display text-3xl sm:text-4xl text-peak-green leading-tight">Merlin Chaix</h2>
-                <p class="text-base sm:text-lg text-peak-ink/90 leading-relaxed">
-                  Étudiant en Game Design. Je conçois des mécaniques et des niveaux, je crée mes propres VFX, shaders et sons pour donner vie aux mécaniques de jeu, et j'organise la production pour que les intentions de design tiennent dans le scope et sortent à l'heure. Mon objectif est de coordonné une vision narrative et ludique cohérente, tout en m'assurant que l'expérience de jeu soit engageante et mémorable.
+                <p data-i18n="profil.bio" class="text-base sm:text-lg text-peak-ink/90 leading-relaxed">
+                  Étudiant en Game Design. Je conçois des mécaniques et des niveaux, je crée mes propres VFX, shaders et sons pour donner vie aux signes & feedbacks, et j'organise la production pour que les intentions de design tiennent dans le scope et sortent à l'heure.
                 </p>
               </div>
             </div>
 
             <!-- Compétences (séparées des logiciels) -->
             <div class="border-t-2 border-peak-green/10 pt-5 space-y-3">
-              <h3 class="font-display text-xl text-peak-green">Compétences</h3>
+              <h3 data-i18n="profil.skillsTitle" class="font-display text-xl text-peak-green">Compétences</h3>
               <div class="flex flex-wrap gap-2">
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-yellow text-peak-green border-2 border-peak-green/25 text-xs sm:text-sm">
                   <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15" cy="11" r="1" fill="currentColor"/><circle cx="17" cy="13" r="1" fill="currentColor"/>
                   </svg>
-                  Game Design
+                  <span>Game Design</span>
                 </span>
 
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-yellow text-peak-green border-2 border-peak-green/25 text-xs sm:text-sm">
                   <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
                   </svg>
-                  Level Design
+                  <span>Level Design</span>
                 </span>
 
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-yellow text-peak-green border-2 border-peak-green/25 text-xs sm:text-sm">
                   <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/>
                   </svg>
-                  Narrative Design
+                  <span>Narrative Design</span>
                 </span>
 
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-yellow text-peak-green border-2 border-peak-green/25 text-xs sm:text-sm">
                   <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16M3 10h6M9 14h6"/>
                   </svg>
-                  Gestion de Production
+                  <span data-i18n="skill.prod">Gestion de Production</span>
                 </span>
 
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-yellow text-peak-green border-2 border-peak-green/25 text-xs sm:text-sm">
                   <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/>
                   </svg>
-                  Tech Art (VFX / Shaders)
+                  <span>Tech Art (VFX / Shaders)</span>
                 </span>
               </div>
             </div>
 
-            <!-- Logiciels & Outils (avec contour bien net sur les badges clairs) -->
+            <!-- Logiciels & Outils -->
             <div class="border-t-2 border-peak-green/10 pt-5 space-y-3">
-              <h3 class="font-display text-xl text-peak-green">Logiciels & Outils</h3>
+              <h3 data-i18n="profil.toolsTitle" class="font-display text-xl text-peak-green">Logiciels & Outils</h3>
               <div class="flex flex-wrap gap-2">
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-green text-peak-cream border-2 border-peak-green text-xs sm:text-sm">
                   <svg class="w-3.5 h-3.5 text-peak-yellow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="9"/><path d="M9 8v6a3 3 0 006 0V8"/>
                   </svg>
-                  Unreal Engine 5
+                  <span>Unreal Engine 5</span>
                 </span>
 
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peak-green text-peak-cream border-2 border-peak-green text-xs sm:text-sm">
                   <svg class="w-3.5 h-3.5 text-peak-yellow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12M12 12L3 7M12 12l9-5"/>
                   </svg>
-                  Unity
+                  <span>Unity</span>
                 </span>
 
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EAE1C9] text-peak-green border-2 border-peak-green/45 text-xs sm:text-sm">
                   <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="13" cy="13" r="5"/><circle cx="13" cy="13" r="2"/><path d="M4 11h5M7 7l3 3M5 17l4-3"/>
                   </svg>
-                  Blender
+                  <span>Blender</span>
                 </span>
 
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EAE1C9] text-peak-green border-2 border-peak-green/45 text-xs sm:text-sm">
                   <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="M21 15l-5-5L5 21"/>
                   </svg>
-                  Photoshop
+                  <span>Photoshop</span>
                 </span>
 
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EAE1C9] text-peak-green border-2 border-peak-green/45 text-xs sm:text-sm">
                   <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h6M9 14h6"/>
                   </svg>
-                  Jira
+                  <span>Jira</span>
                 </span>
 
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EAE1C9] text-peak-green border-2 border-peak-green/45 text-xs sm:text-sm">
                   <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7M8.5 6.5c3.5 0 7 1.5 7 5.5"/>
                   </svg>
-                  Git
+                  <span>Git</span>
                 </span>
 
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EAE1C9] text-peak-green border-2 border-peak-green/45 text-xs sm:text-sm">
                   <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>
                   </svg>
-                  Suite Google (Docs, Slides, Forms)
+                  <span data-i18n="tool.google">Suite Google (Docs, Slides, Forms)</span>
                 </span>
 
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EAE1C9] text-peak-green border-2 border-peak-green/45 text-xs sm:text-sm">
                   <svg class="w-3.5 h-3.5 text-peak-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z"/>
                   </svg>
-                  Gemini
+                  <span>Gemini</span>
                 </span>
               </div>
             </div>
 
             <!-- Qui suis-je ? -->
             <div class="border-t-2 border-peak-green/10 pt-5 space-y-2">
-              <h3 class="font-display text-xl text-peak-green">Qui suis-je ?</h3>
-              <p class="text-sm sm:text-base text-peak-ink/85 leading-relaxed">
+              <h3 data-i18n="profil.whoTitle" class="font-display text-xl text-peak-green">Qui suis-je ?</h3>
+              <p data-i18n="profil.whoText" class="text-sm sm:text-base text-peak-ink/85 leading-relaxed">
                 Cliquez sur le petit bonhomme qui dort devant le feu de camp pour le réveiller et découvrir qui je suis. Et si vous maintenez appuyé dessus, vous pouvez même l'attraper et le lancer !
               </p>
             </div>
@@ -596,11 +602,11 @@
               </button>
               <button type="button" onclick="switchTab('prod')" class="peak-card-btn text-left p-4 rounded-[22px] bg-peak-green text-peak-cream">
                 <span class="font-display text-base text-peak-yellow block">Production</span>
-                <span class="text-xs text-peak-cream/85 mt-1 block">Sprints Jira, roadmaps & équipes</span>
+                <span data-i18n="profil.cardProd" class="text-xs text-peak-cream/85 mt-1 block">Sprints Jira, roadmaps & équipes</span>
               </button>
               <button type="button" onclick="switchTab('ta')" class="peak-card-btn text-left p-4 rounded-[22px] bg-peak-green text-peak-cream">
                 <span class="font-display text-base text-peak-yellow block">Tech Art</span>
-                <span class="text-xs text-peak-cream/85 mt-1 block">Shaders, 16 VFX & MetaSound</span>
+                <span data-i18n="profil.cardTa" class="text-xs text-peak-cream/85 mt-1 block">Shaders, 16 VFX & MetaSound</span>
               </button>
             </div>
           </section>
@@ -610,7 +616,7 @@
                ################################################################# -->
           <section id="tab-gd" class="tab-section space-y-9">
 
-            <p class="text-base sm:text-lg text-peak-ink/90 leading-relaxed">
+            <p data-i18n-html="gd.intro" class="text-base sm:text-lg text-peak-ink/90 leading-relaxed">
               Le <strong class="text-peak-green">Game Design</strong> et le <strong class="text-peak-green">Level Design</strong> sont le point de départ de tous mes projets : définir des 3C solides, des boucles de jeu lisibles et des espaces qui guident le joueur sans surcharger l'interface.
             </p>
 
@@ -619,34 +625,34 @@
               <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
                 <div class="flex-1 min-w-0">
                   <h2 class="font-display font-bold uppercase tracking-wide text-3xl sm:text-4xl text-peak-green leading-tight">FRICTION</h2>
-                  <p class="text-sm sm:text-base text-peak-ink/85 mt-1.5 leading-relaxed">
+                  <p data-i18n="gd.friction.sub" class="text-sm sm:text-base text-peak-ink/85 mt-1.5 leading-relaxed">
                     Jeu de course multijoueur local où frôler les obstacles et ses adversaires génère de la chaleur et du boost.
                   </p>
                 </div>
                 <div class="peak-tint px-5 py-4 shrink-0 md:w-72 lg:w-80">
-                  <span class="text-xs uppercase tracking-wider text-peak-green font-display block">Mon rôle sur le projet</span>
+                  <span data-i18n="gd.roleLabel" class="text-xs uppercase tracking-wider text-peak-green font-display block">Mon rôle sur le projet</span>
                   <p class="text-sm text-peak-ink font-semibold mt-1 leading-snug">Producer, Game Designer, Level Designer & Tech Artist</p>
-                  <p class="text-xs text-peak-muted mt-1 leading-relaxed">Équilibrage 3C, conception des niveaux, signes & feedbacks, documentation GDD.</p>
+                  <p data-i18n="gd.friction.roleDesc" class="text-xs text-peak-muted mt-1 leading-relaxed">Équilibrage 3C, conception des niveaux, signes & feedbacks, documentation GDD.</p>
                 </div>
               </div>
 
               <!-- Intentions GD/LD -->
               <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-1">
                 <div>
-                  <h3 class="font-display text-base text-peak-green">Pitch de Friction</h3>
-                  <p class="text-sm text-peak-ink/85 mt-1 leading-relaxed">
+                  <h3 data-i18n="gd.friction.p1Title" class="font-display text-base text-peak-green">Pitch de Friction</h3>
+                  <p data-i18n="gd.friction.p1Text" class="text-sm text-peak-ink/85 mt-1 leading-relaxed">
                     Friction est un party game où 4 joueurs enchaînent des mini-jeux avec focus sur la vitesse et le mouvement.
                   </p>
                 </div>
                 <div>
-                  <h3 class="font-display text-base text-peak-green">Level Design & Flow Multijoueur</h3>
-                  <p class="text-sm text-peak-ink/85 mt-1 leading-relaxed">
+                  <h3 data-i18n="gd.friction.p2Title" class="font-display text-base text-peak-green">Level Design & Flow Multijoueur</h3>
+                  <p data-i18n="gd.friction.p2Text" class="text-sm text-peak-ink/85 mt-1 leading-relaxed">
                     Création de tracés alternant zones de goulot (confrontation directe à 4 joueurs) et lignes larges à embranchements asymétriques.
                   </p>
                 </div>
                 <div>
-                  <h3 class="font-display text-base text-peak-green">Lisibilité en Split-Screen</h3>
-                  <p class="text-sm text-peak-ink/85 mt-1 leading-relaxed">
+                  <h3 data-i18n="gd.friction.p3Title" class="font-display text-base text-peak-green">Lisibilité en Split-Screen</h3>
+                  <p data-i18n="gd.friction.p3Text" class="text-sm text-peak-ink/85 mt-1 leading-relaxed">
                     Hiérarchie visuelle forte et signaux diégétiques sur le véhicule pour éviter la surcharge d'UI sur un écran divisé en quatre.
                   </p>
                 </div>
@@ -655,7 +661,7 @@
               <div class="space-y-2 pt-1">
                 <div>
                   <h3 class="font-display text-xl text-peak-green">Pitch Deck</h3>
-                  <p class="text-sm text-peak-muted">Présentation interactive des mécaniques 3C, métriques de Level Design et itérations de playtests.</p>
+                  <p data-i18n="gd.friction.deckDesc" class="text-sm text-peak-muted">Présentation interactive des mécaniques 3C, métriques de Level Design et itérations de playtests.</p>
                 </div>
                 <div class="slides-container" data-slide-url="https://docs.google.com/presentation/d/1U1Figr7wuF06kLSbghNBuLvQAPy-qeYY5PvmZ3eXJNk/edit?usp=sharing"></div>
               </div>
@@ -666,22 +672,22 @@
               <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
                 <div class="flex-1 min-w-0">
                   <h2 class="font-display font-bold uppercase tracking-wide text-3xl sm:text-4xl text-peak-green leading-tight">REST IN PIZZA (RIP)</h2>
-                  <p class="text-sm sm:text-base text-peak-ink/85 mt-1.5 leading-relaxed">
+                  <p data-i18n="gd.rip.sub" class="text-sm sm:text-base text-peak-ink/85 mt-1.5 leading-relaxed">
                     Une aventure décalée où chaque livraison de pizza est une rencontre narrative et un défi d'orientation.
                   </p>
                 </div>
                 <div class="peak-tint px-5 py-4 shrink-0 md:w-72 lg:w-80">
-                  <span class="text-xs uppercase tracking-wider text-peak-green font-display block">Mon rôle sur le projet</span>
+                  <span data-i18n="gd.roleLabel" class="text-xs uppercase tracking-wider text-peak-green font-display block">Mon rôle sur le projet</span>
                   <p class="text-sm text-peak-ink font-semibold mt-1 leading-snug">Producer, Game Designer & VFX/SFX Artist</p>
-                  <p class="text-xs text-peak-muted mt-1 leading-relaxed">Boucle de livraison, pacing narratif, VFX/SFX & coordination.</p>
+                  <p data-i18n="gd.rip.roleDesc" class="text-xs text-peak-muted mt-1 leading-relaxed">Boucle de livraison, pacing narratif, VFX/SFX & coordination.</p>
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
-                <img src="images/rip-gameplay.png" alt="Capture In-Game : Exploration & Dialogues (Rest In Pizza)"
+                <img src="images/rip-gameplay.png" data-i18n-alt="gd.rip.img1Alt" alt="Capture In-Game : Exploration & Dialogues (Rest In Pizza)"
                   onclick="openLightbox(this.src, this.alt)"
                   class="w-full h-auto block rounded-[18px] cursor-zoom-in hover:opacity-95 transition-opacity">
-                <img src="images/rip-game-loop.png" alt="Schéma : Core Loop & Progression Narrative (Rest In Pizza)"
+                <img src="images/rip-game-loop.png" data-i18n-alt="gd.rip.img2Alt" alt="Schéma : Core Loop & Progression Narrative (Rest In Pizza)"
                   onclick="openLightbox(this.src, this.alt)"
                   class="w-full h-auto block rounded-[18px] cursor-zoom-in hover:opacity-95 transition-opacity">
               </div>
@@ -689,7 +695,7 @@
               <div class="space-y-2 pt-1">
                 <div>
                   <h3 class="font-display text-xl text-peak-green">Pitch Deck</h3>
-                  <p class="text-sm text-peak-muted">Document de vision, intentions d'écriture et structure des quartiers de livraison.</p>
+                  <p data-i18n="gd.rip.deckDesc" class="text-sm text-peak-muted">Document de vision, intentions d'écriture et structure des quartiers de livraison.</p>
                 </div>
                 <div class="slides-container" data-slide-url="https://docs.google.com/presentation/d/1gVT6kNmSUoSjmCv6ssEqTYb6tIhdb5Li536wzPQB0WQ/edit?usp=sharing"></div>
               </div>
@@ -700,23 +706,23 @@
               <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
                 <div class="flex-1 min-w-0">
                   <h2 class="font-display font-bold uppercase tracking-wide text-3xl sm:text-4xl text-peak-green leading-tight">DECLIC'MIMIC</h2>
-                  <p class="text-sm sm:text-base text-peak-ink/85 mt-1.5 leading-relaxed">
+                  <p data-i18n="gd.mimic.sub" class="text-sm sm:text-base text-peak-ink/85 mt-1.5 leading-relaxed">
                     Une équipe de décliqueurs de Mimics, où chaque carte est un défi de mémoire, une descente dans un donjon où gérer ses finances est primordial.
                   </p>
                 </div>
                 <div class="peak-tint px-5 py-4 shrink-0 md:w-72 lg:w-80">
-                  <span class="text-xs uppercase tracking-wider text-peak-green font-display block">Mon rôle sur le projet</span>
-                  <p class="text-sm text-peak-ink font-semibold mt-1 leading-snug">Producer, Game Designer, QA Testeur</p>
-                  <p class="text-xs text-peak-muted mt-1 leading-relaxed">Conception des règles, gestion d'économie de donjon, prototypage matériel et conduite des playtests.</p>
+                  <span data-i18n="gd.roleLabel" class="text-xs uppercase tracking-wider text-peak-green font-display block">Mon rôle sur le projet</span>
+                  <p data-i18n="gd.mimic.roleTitle" class="text-sm text-peak-ink font-semibold mt-1 leading-snug">Producer, Game Designer, QA Testeur</p>
+                  <p data-i18n="gd.mimic.roleDesc" class="text-xs text-peak-muted mt-1 leading-relaxed">Conception des règles, gestion d'économie de donjon, prototypage matériel et conduite des playtests.</p>
                 </div>
               </div>
 
               <div class="space-y-2">
                 <div>
-                  <h3 class="font-display text-xl text-peak-green">Prototype du jeu</h3>
-                  <p class="text-sm text-peak-muted">Maquette physique complète : boîte Mimic, cartes Capacité, Shop et dés de résolution.</p>
+                  <h3 data-i18n="gd.mimic.protoTitle" class="font-display text-xl text-peak-green">Prototype du jeu</h3>
+                  <p data-i18n="gd.mimic.protoDesc" class="text-sm text-peak-muted">Maquette physique complète : boîte Mimic, cartes Capacité, Shop et dés de résolution.</p>
                 </div>
-                <img src="images/declic-mimic-gameplay.png" alt="Prototype physique du jeu de société Declic'Mimic"
+                <img src="images/declic-mimic-gameplay.png" data-i18n-alt="gd.mimic.imgAlt" alt="Prototype physique du jeu de société Declic'Mimic"
                   onclick="openLightbox(this.src, this.alt)"
                   class="w-full h-auto block rounded-[18px] cursor-zoom-in hover:opacity-95 transition-opacity">
               </div>
@@ -724,7 +730,7 @@
               <div class="space-y-2 pt-1">
                 <div>
                   <h3 class="font-display text-xl text-peak-green">Pitch Deck</h3>
-                  <p class="text-sm text-peak-muted">Présentation du concept, des règles, du matériel et de l'équilibrage.</p>
+                  <p data-i18n="gd.mimic.deckDesc" class="text-sm text-peak-muted">Présentation du concept, des règles, du matériel et de l'équilibrage.</p>
                 </div>
                 <div class="slides-container" data-slide-url="https://docs.google.com/presentation/d/1FT2mTZu_mlcGMdtv1wh-7ba080ENLpIvjlMP7rO7MPk/edit?usp=sharing"></div>
               </div>
@@ -736,49 +742,49 @@
                ONGLET 2 : PRODUCTION
                ################################################################# -->
           <section id="tab-prod" class="tab-section space-y-8">
-            <p class="text-base sm:text-lg text-peak-ink/90 leading-relaxed">
+            <p data-i18n-html="prod.intro" class="text-base sm:text-lg text-peak-ink/90 leading-relaxed">
               En tant que <strong class="text-peak-green">Producer</strong>, mon regard de Game Designer m'aide à prioriser ce qui sert vraiment l'expérience de jeu, transformer une vision créative en jalons concrets et protéger l'équipe du crunch.
             </p>
 
             <!-- 3 piliers sans cadres superposés -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 border-t-2 border-peak-green/10 pt-6">
               <div class="space-y-2">
-                <h2 class="font-display text-xl text-peak-green">Planification</h2>
-                <p class="text-sm text-peak-ink/85 leading-relaxed">
+                <h2 data-i18n="prod.p1Title" class="font-display text-xl text-peak-green">Planification</h2>
+                <p data-i18n-html="prod.p1Text" class="text-sm text-peak-ink/85 leading-relaxed">
                   Structuration des backlogs, découpage en User Stories claires et suivi de vélocité sur <strong class="text-peak-ink">Jira</strong>. Animation des rituels hebdomadaires (Sprint Planning, Daily, Review, Rétrospective & Chouquettes !).
                 </p>
-                <p class="text-xs text-peak-green/80 pt-1">Jira Software · Google Drive · Gestion des risques</p>
+                <p data-i18n="prod.p1Tags" class="text-xs text-peak-green/80 pt-1">Jira Software · Google Drive · Gestion des risques</p>
               </div>
 
               <div class="space-y-2">
-                <h2 class="font-display text-xl text-peak-green">Coordination Art, Game Design & Dev</h2>
-                <p class="text-sm text-peak-ink/85 leading-relaxed">
+                <h2 data-i18n="prod.p2Title" class="font-display text-xl text-peak-green">Coordination Art, Game Design & Dev</h2>
+                <p data-i18n="prod.p2Text" class="text-sm text-peak-ink/85 leading-relaxed">
                   Synchronisation des dépendances entre pôles (validation des assets, nomenclature d'intégration dans Unreal Engine 5) pour éviter les blocages de production.
                 </p>
-                <p class="text-xs text-peak-green/80 pt-1">Pipelines inter-pôles · Onboarding · Communication</p>
+                <p data-i18n="prod.p2Tags" class="text-xs text-peak-green/80 pt-1">Pipelines inter-pôles · Onboarding · Communication</p>
               </div>
 
               <div class="space-y-2">
-                <h2 class="font-display text-xl text-peak-green">Stratégie Studio & Livrables</h2>
-                <p class="text-sm text-peak-ink/85 leading-relaxed">
+                <h2 data-i18n="prod.p3Title" class="font-display text-xl text-peak-green">Stratégie Studio & Livrables</h2>
+                <p data-i18n="prod.p3Text" class="text-sm text-peak-ink/85 leading-relaxed">
                   Cadrage du scope (Vertical Slice), préparation des dossiers de présentation (Pitch Deck et GDD). Suivi des playtests et itérations pour valider la vision du GD et la direction artistique.
                 </p>
-                <p class="text-xs text-peak-green/80 pt-1">Scope & Roadmap · Pitch Deck · Playtests</p>
+                <p data-i18n="prod.p3Tags" class="text-xs text-peak-green/80 pt-1">Scope & Roadmap · Pitch Deck · Playtests</p>
               </div>
             </div>
 
             <!-- Étude de cas Production -->
             <article class="border-t-2 border-peak-green/10 pt-6 space-y-4">
               <div>
-                <h2 class="font-display text-2xl sm:text-3xl text-peak-green leading-tight">Organisation des Sprints & Pipelines sur Rest In Pizza & Friction</h2>
-                <p class="text-sm text-peak-muted mt-1">Outils : Jira · Google Workspace · Discord · Git</p>
+                <h2 data-i18n="prod.caseTitle" class="font-display text-2xl sm:text-3xl text-peak-green leading-tight">Organisation des Sprints & Pipelines sur Rest In Pizza & Friction</h2>
+                <p data-i18n="prod.caseTools" class="text-sm text-peak-muted mt-1">Outils : Jira · Google Workspace · Discord · Git</p>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-                <img src="images/prod-jira-board.png" alt="Tableau Jira, Epics et suivi de Sprint"
+                <img src="images/prod-jira-board.png" data-i18n-alt="prod.img1Alt" alt="Tableau Jira, Epics et suivi de Sprint"
                   onclick="openLightbox(this.src, this.alt)"
                   class="w-full h-auto block rounded-[18px] cursor-zoom-in hover:opacity-95 transition-opacity">
-                <img src="images/prod-roadmap.png" alt="Macro-planning, jalons et dépendances de production"
+                <img src="images/prod-roadmap.png" data-i18n-alt="prod.img2Alt" alt="Macro-planning, jalons et dépendances de production"
                   onclick="openLightbox(this.src, this.alt)"
                   class="w-full h-auto block rounded-[18px] cursor-zoom-in hover:opacity-95 transition-opacity">
               </div>
@@ -790,7 +796,7 @@
                ################################################################# -->
           <section id="tab-ta" class="tab-section space-y-9">
 
-            <p class="text-base sm:text-lg text-peak-ink/90 leading-relaxed">
+            <p data-i18n-html="ta.intro" class="text-base sm:text-lg text-peak-ink/90 leading-relaxed">
               Côté <strong class="text-peak-green">Tech Art</strong>, j'utilise les shaders, Niagara et MetaSound sur <strong class="text-peak-green">Unreal Engine 5</strong> pour prototyper directement les signes & feedbacks des mécaniques que je conçois, et faire le pont entre l'Art et la Tech.
             </p>
 
@@ -799,30 +805,30 @@
               <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
                 <div class="flex-1 min-w-0">
                   <h2 class="font-display text-2xl sm:text-3xl text-peak-green leading-tight">Master Material & Triplanar Halftone Shader (Friction)</h2>
-                  <p class="text-sm sm:text-base text-peak-ink/85 mt-1.5 leading-relaxed">
+                  <p data-i18n-html="ta.halftone.desc" class="text-sm sm:text-base text-peak-ink/85 mt-1.5 leading-relaxed">
                     Conception du matériau maître <code class="bg-peak-sand px-1.5 py-0.5 rounded-lg text-peak-green text-sm">M_Friction_Master</code> avec projection triplanaire de trames Halftone réagissant à la lumière sans distorsion d'UVs.
                   </p>
                 </div>
                 <div class="peak-tint px-5 py-4 shrink-0 md:w-72 lg:w-80">
-                  <span class="text-xs uppercase tracking-wider text-peak-green font-display block">Points clés techniques</span>
+                  <span data-i18n="ta.halftone.pointsTitle" class="text-xs uppercase tracking-wider text-peak-green font-display block">Points clés techniques</span>
                   <ul class="text-xs text-peak-ink mt-1.5 space-y-1 leading-relaxed">
-                    <li>• Projection Triplanaire (World/Local Space)</li>
-                    <li>• Trame Halftone dynamique selon l'ombrage</li>
-                    <li>• Paramètres exposés pour les artistes 3D/LD</li>
+                    <li data-i18n="ta.halftone.pt1">• Projection Triplanaire (World/Local Space)</li>
+                    <li data-i18n="ta.halftone.pt2">• Trame Halftone dynamique selon l'ombrage</li>
+                    <li data-i18n="ta.halftone.pt3">• Paramètres exposés pour les artistes 3D/LD</li>
                   </ul>
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
                 <div class="space-y-1.5">
-                  <span class="text-sm text-peak-green font-display block">Architecture du Shader (Nodes / HLSL)</span>
-                  <img src="images/ta-halftone-graph.png" alt="Graphe du shader M_Friction_Master dans Unreal Engine 5"
+                  <span data-i18n="ta.halftone.graphLabel" class="text-sm text-peak-green font-display block">Architecture du Shader (Nodes / HLSL)</span>
+                  <img src="images/ta-halftone-graph.png" data-i18n-alt="ta.halftone.imgAlt" alt="Graphe du shader M_Friction_Master dans Unreal Engine 5"
                     onclick="openLightbox(this.src, this.alt)"
                     class="w-full h-auto block rounded-[18px] cursor-zoom-in hover:opacity-95 transition-opacity">
                 </div>
                 <div class="space-y-1.5">
-                  <span class="text-sm text-peak-green font-display block">Résultat en temps réel (Viewport)</span>
-                  <video src="images/ta-halftone-render.mp4" aria-label="Rendu du shader Halftone dans Unreal Engine 5"
+                  <span data-i18n="ta.halftone.renderLabel" class="text-sm text-peak-green font-display block">Résultat en temps réel (Viewport)</span>
+                  <video src="images/ta-halftone-render.mp4" data-i18n-aria="ta.halftone.vidAlt" aria-label="Rendu du shader Halftone dans Unreal Engine 5"
                     autoplay loop muted playsinline
                     onclick="openLightbox(this.currentSrc || this.src, this.getAttribute('aria-label'))"
                     class="w-full h-auto block rounded-[18px] cursor-zoom-in hover:opacity-95 transition-opacity"></video>
@@ -834,12 +840,12 @@
             <article class="border-t-2 border-peak-green/10 pt-7 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 class="font-display text-2xl sm:text-3xl text-peak-green leading-tight">VFX via Niagara System</h2>
-                  <p class="text-sm text-peak-muted">Collection de 16 effets temps réel réalisés avec Niagara dans Unreal Engine 5.</p>
+                  <h2 data-i18n="ta.vfx.title" class="font-display text-2xl sm:text-3xl text-peak-green leading-tight">VFX via Niagara System</h2>
+                  <p data-i18n="ta.vfx.desc" class="text-sm text-peak-muted">Collection de 16 effets temps réel réalisés avec Niagara dans Unreal Engine 5.</p>
                 </div>
                 <div class="flex items-center gap-2">
                   <span id="vfx-counter" class="px-3 py-1 rounded-full bg-peak-sand text-peak-green text-xs font-display">01 / 16</span>
-                  <button type="button" onclick="openCurrentVfxLightbox()"
+                  <button type="button" onclick="openCurrentVfxLightbox()" data-i18n="ta.vfx.expand"
                     class="peak-btn px-3.5 py-1.5 rounded-full bg-peak-green text-peak-cream text-xs font-display">
                     Agrandir
                   </button>
@@ -861,7 +867,7 @@
                 </div>
 
                 <div id="vfx-fallback" class="hidden absolute inset-0 z-20 flex-col items-center justify-center p-6 text-center bg-peak-sand">
-                  <span class="font-display text-peak-green text-sm">Vidéo introuvable</span>
+                  <span data-i18n="ta.vfx.notFound" class="font-display text-peak-green text-sm">Vidéo introuvable</span>
                   <code id="vfx-fallback-path" class="mt-2 px-2.5 py-1 rounded-lg bg-peak-cream text-peak-ink text-xs">images/vfx-01.mp4</code>
                 </div>
 
@@ -888,11 +894,11 @@
 
             <!-- 3. METASOUND -->
             <article class="border-t-2 border-peak-green/10 pt-7 space-y-3">
-              <h2 class="font-display text-2xl sm:text-3xl text-peak-green leading-tight">Systèmes Audio Procéduraux avec MetaSound (Rest In Pizza)</h2>
-              <p class="text-sm sm:text-base text-peak-ink/85 leading-relaxed">
+              <h2 data-i18n="ta.meta.title" class="font-display text-2xl sm:text-3xl text-peak-green leading-tight">Systèmes Audio Procéduraux avec MetaSound (Rest In Pizza)</h2>
+              <p data-i18n="ta.meta.desc" class="text-sm sm:text-base text-peak-ink/85 leading-relaxed">
                 Création de patchs MetaSound modulaires (variations aléatoires de pitch, vélocité, couches dynamiques liées au déplacement et aux interactions) pour éviter toute répétitivité sonore.
               </p>
-              <img src="images/ta-metasound-graph.png" alt="Graphe MetaSound dans Unreal Engine 5"
+              <img src="images/ta-metasound-graph.png" data-i18n-alt="ta.meta.imgAlt" alt="Graphe MetaSound dans Unreal Engine 5"
                 onclick="openLightbox(this.src, this.alt)"
                 class="w-full h-auto block rounded-[18px] cursor-zoom-in hover:opacity-95 transition-opacity">
             </article>
@@ -904,8 +910,8 @@
                ################################################################# -->
           <section id="tab-contact" class="tab-section space-y-6">
             <div>
-              <h2 class="font-display text-2xl sm:text-3xl text-peak-green">Discutons de votre prochain projet !</h2>
-              <p class="text-base sm:text-lg text-peak-ink/90 mt-2 leading-relaxed">
+              <h2 data-i18n="contact.title" class="font-display text-2xl sm:text-3xl text-peak-green">Discutons de votre prochain projet !</h2>
+              <p data-i18n-html="contact.desc" class="text-base sm:text-lg text-peak-ink/90 mt-2 leading-relaxed">
                 Je suis actuellement à la recherche d'un <strong class="text-peak-green">stage en Game Design / Level Design, Gestion de Production ou Technical Art</strong>. Que ce soit pour concevoir des systèmes de jeu, structurer vos sprints ou concevoir des systèmes de VFX sur Unreal Engine 5, je serais ravi d'échanger avec vous.
               </p>
             </div>
@@ -914,32 +920,32 @@
               <!-- Email -->
               <div class="peak-tint p-5 flex flex-col justify-between gap-4">
                 <div>
-                  <span class="text-xs text-peak-muted block">Adresse e-mail</span>
+                  <span data-i18n="contact.emailLabel" class="text-xs text-peak-muted block">Adresse e-mail</span>
                   <div id="email-text" class="font-display text-peak-green text-base break-all mt-1">merlin.chaix77@gmail.com</div>
                 </div>
                 <button type="button" onclick="copyEmail()"
                   class="peak-btn w-full py-2.5 px-4 rounded-full bg-peak-green text-peak-cream font-display text-sm">
-                  <span id="copy-email-label">Copier l'e-mail</span>
+                  <span id="copy-email-label" data-i18n="contact.copyBtn">Copier l'e-mail</span>
                 </button>
               </div>
 
               <!-- CV PDF -->
               <a href="docs/CV-Merlin-Chaix.pdf" target="_blank" rel="noopener"
                 class="peak-card-btn block p-5 rounded-[22px] bg-peak-yellow text-peak-green flex flex-col justify-between gap-3">
-                <span class="text-xs uppercase tracking-wider opacity-80">Curriculum Vitae</span>
+                <span data-i18n="contact.cvLabel" class="text-xs uppercase tracking-wider opacity-80">Curriculum Vitae</span>
                 <div>
-                  <div class="font-display text-xl">CV (PDF)</div>
-                  <p class="text-xs mt-1 opacity-85">Parcours, production & expériences ↗</p>
+                  <div data-i18n="contact.cvTitle" class="font-display text-xl">CV (PDF)</div>
+                  <p data-i18n="contact.cvDesc" class="text-xs mt-1 opacity-85">Parcours, production & expériences ↗</p>
                 </div>
               </a>
 
               <!-- LinkedIn -->
               <a href="https://www.linkedin.com/in/merlin-chaix-8052492a2/" target="_blank" rel="noopener"
                 class="peak-card-btn block p-5 rounded-[22px] bg-peak-green text-peak-cream flex flex-col justify-between gap-3">
-                <span class="text-xs text-peak-yellow">Réseau professionnel</span>
+                <span data-i18n="contact.liLabel" class="text-xs text-peak-yellow">Réseau professionnel</span>
                 <div>
                   <div class="font-display text-xl">LinkedIn</div>
-                  <p class="text-xs text-peak-cream/80 mt-1">Parcours, actualités de nos projets étudiants/indés et recommandations ↗</p>
+                  <p data-i18n="contact.liDesc" class="text-xs text-peak-cream/80 mt-1">Parcours, actualités de nos projets étudiants/indés et recommandations ↗</p>
                 </div>
               </a>
 
@@ -949,7 +955,7 @@
                 <span class="text-xs text-peak-yellow">Builds & Prototypes</span>
                 <div>
                   <div class="font-display text-xl">Itch.io</div>
-                  <p class="text-xs text-peak-cream/80 mt-1">Téléchargez et testez nos builds jouables (Rest In Pizza, Game Jams) ↗</p>
+                  <p data-i18n="contact.itchDesc" class="text-xs text-peak-cream/80 mt-1">Téléchargez et testez nos builds jouables (Rest In Pizza, Game Jams) ↗</p>
                 </div>
               </a>
             </div>
@@ -961,7 +967,7 @@
 
     <!-- ESPACE MOBILE EN BAS DE PAGE POUR RÉVÉLER MERLDEUX EN SCROLLANT -->
     <div class="lg:hidden h-[72vh] pointer-events-none flex flex-col items-center justify-start pt-6">
-      <span class="px-4 py-1.5 rounded-full bg-peak-green/85 text-peak-yellow text-xs font-display shadow">
+      <span data-i18n="mobile.hint" class="px-4 py-1.5 rounded-full bg-peak-green/85 text-peak-yellow text-xs font-display shadow">
         ↓ Touche Merldeux ci-dessous
       </span>
     </div>
@@ -983,19 +989,268 @@
   </div>
 
   <!-- =========================================================================
-       SCRIPTS UI (ONGLETS, GOOGLE SLIDES, CARROUSEL VFX SMOOTH, LIGHTBOX, EMAIL)
+       SCRIPTS UI (I18N FR/EN, ONGLETS + SCROLL TOP, SLIDES, VFX SMOOTH, LIGHTBOX)
        ========================================================================= -->
   <script>
     const VALID_TABS = ['profil', 'gd', 'prod', 'ta', 'contact'];
-    const TAB_TITLES = {
-      profil: 'Profil & Présentation',
-      gd: 'Game Design & Level Design',
-      prod: 'Gestion de Production',
-      ta: 'Technical Artist',
-      contact: 'Contact & CV'
+
+    const I18N = {
+      fr: {
+        'nav.profil': 'Profil',
+        'nav.gd': 'GD / LD',
+        'nav.prod': 'Production',
+        'nav.ta': 'Tech Art',
+        'nav.contact': 'Contact',
+        'tab.profil': 'Profil & Présentation',
+        'tab.gd': 'Game Design & Level Design',
+        'tab.prod': 'Gestion de Production',
+        'tab.ta': 'Technical Artist',
+        'tab.contact': 'Contact & CV',
+        'btn.contactMe': 'Me contacter',
+        'audio.tooltip': 'Activer / couper le son',
+        'lang.tooltip': 'Switch to English',
+        'profil.badge': 'En recherche de stage • Game Design / Prod / Tech Art',
+        'profil.bio': "Étudiant en Game Design. Je conçois des mécaniques et des niveaux, je crée mes propres VFX, shaders et sons pour donner vie aux signes & feedbacks, et j'organise la production pour que les intentions de design tiennent dans le scope et sortent à l'heure.",
+        'profil.skillsTitle': 'Compétences',
+        'skill.prod': 'Gestion de Production',
+        'profil.toolsTitle': 'Logiciels & Outils',
+        'tool.google': 'Suite Google (Docs, Slides, Forms)',
+        'profil.whoTitle': 'Qui suis-je ?',
+        'profil.whoText': "Cliquez sur le petit bonhomme qui dort devant le feu de camp pour le réveiller et découvrir qui je suis. Et si vous maintenez appuyé dessus, vous pouvez même l'attraper et le lancer !",
+        'profil.cardProd': 'Sprints Jira, roadmaps & équipes',
+        'profil.cardTa': 'Shaders, 16 VFX & MetaSound',
+        'gd.intro': `Le <strong class="text-peak-green">Game Design</strong> et le <strong class="text-peak-green">Level Design</strong> sont le point de départ de tous mes projets : définir des 3C solides, des boucles de jeu lisibles et des espaces qui guident le joueur sans surcharger l'interface.`,
+        'gd.roleLabel': 'Mon rôle sur le projet',
+        'gd.friction.sub': "Jeu de course multijoueur local où frôler les obstacles et ses adversaires génère de la chaleur et du boost.",
+        'gd.friction.roleDesc': 'Équilibrage 3C, conception des niveaux, signes & feedbacks, documentation GDD.',
+        'gd.friction.p1Title': 'Pitch de Friction',
+        'gd.friction.p1Text': 'Friction est un party game où 4 joueurs enchaînent des mini-jeux avec focus sur la vitesse et le mouvement.',
+        'gd.friction.p2Title': 'Level Design & Flow Multijoueur',
+        'gd.friction.p2Text': 'Création de tracés alternant zones de goulot (confrontation directe à 4 joueurs) et lignes larges à embranchements asymétriques.',
+        'gd.friction.p3Title': 'Lisibilité en Split-Screen',
+        'gd.friction.p3Text': "Hiérarchie visuelle forte et signaux diégétiques sur le véhicule pour éviter la surcharge d'UI sur un écran divisé en quatre.",
+        'gd.friction.deckDesc': 'Présentation interactive des mécaniques 3C, métriques de Level Design et itérations de playtests.',
+        'gd.rip.sub': "Une aventure décalée où chaque livraison de pizza est une rencontre narrative et un défi d'orientation.",
+        'gd.rip.roleDesc': 'Boucle de livraison, pacing narratif, VFX/SFX & coordination.',
+        'gd.rip.img1Alt': 'Capture In-Game : Exploration & Dialogues (Rest In Pizza)',
+        'gd.rip.img2Alt': 'Schéma : Core Loop & Progression Narrative (Rest In Pizza)',
+        'gd.rip.deckDesc': "Document de vision, intentions d'écriture et structure des quartiers de livraison.",
+        'gd.mimic.sub': "Une équipe de décliqueurs de Mimics, où chaque carte est un défi de mémoire, une descente dans un donjon où gérer ses finances est primordial.",
+        'gd.mimic.roleTitle': 'Producer, Game Designer, QA Testeur',
+        'gd.mimic.roleDesc': "Conception des règles, gestion d'économie de donjon, prototypage matériel et conduite des playtests.",
+        'gd.mimic.protoTitle': 'Prototype du jeu',
+        'gd.mimic.protoDesc': 'Maquette physique complète : boîte Mimic, cartes Capacité, Shop et dés de résolution.',
+        'gd.mimic.imgAlt': "Prototype physique du jeu de société Declic'Mimic",
+        'gd.mimic.deckDesc': "Présentation du concept, des règles, du matériel et de l'équilibrage.",
+        'prod.intro': `En tant que <strong class="text-peak-green">Producer</strong>, mon regard de Game Designer m'aide à prioriser ce qui sert vraiment l'expérience de jeu, transformer une vision créative en jalons concrets et protéger l'équipe du crunch.`,
+        'prod.p1Title': 'Planification',
+        'prod.p1Text': `Structuration des backlogs, découpage en User Stories claires et suivi de vélocité sur <strong class="text-peak-ink">Jira</strong>. Animation des rituels hebdomadaires (Sprint Planning, Daily, Review, Rétrospective & Chouquettes !).`,
+        'prod.p1Tags': 'Jira Software · Google Drive · Gestion des risques',
+        'prod.p2Title': 'Coordination Art, Game Design & Dev',
+        'prod.p2Text': "Synchronisation des dépendances entre pôles (validation des assets, nomenclature d'intégration dans Unreal Engine 5) pour éviter les blocages de production.",
+        'prod.p2Tags': 'Pipelines inter-pôles · Onboarding · Communication',
+        'prod.p3Title': 'Stratégie Studio & Livrables',
+        'prod.p3Text': 'Cadrage du scope (Vertical Slice), préparation des dossiers de présentation (Pitch Deck et GDD). Suivi des playtests et itérations pour valider la vision du GD et la direction artistique.',
+        'prod.p3Tags': 'Scope & Roadmap · Pitch Deck · Playtests',
+        'prod.caseTitle': 'Organisation des Sprints & Pipelines sur Rest In Pizza & Friction',
+        'prod.caseTools': 'Outils : Jira · Google Workspace · Discord · Git',
+        'prod.img1Alt': 'Tableau Jira, Epics et suivi de Sprint',
+        'prod.img2Alt': 'Macro-planning, jalons et dépendances de production',
+        'ta.intro': `Côté <strong class="text-peak-green">Tech Art</strong>, j'utilise les shaders, Niagara et MetaSound sur <strong class="text-peak-green">Unreal Engine 5</strong> pour prototyper directement les signes & feedbacks des mécaniques que je conçois, et faire le pont entre l'Art et la Tech.`,
+        'ta.halftone.desc': `Conception du matériau maître <code class="bg-peak-sand px-1.5 py-0.5 rounded-lg text-peak-green text-sm">M_Friction_Master</code> avec projection triplanaire de trames Halftone réagissant à la lumière sans distorsion d'UVs.`,
+        'ta.halftone.pointsTitle': 'Points clés techniques',
+        'ta.halftone.pt1': '• Projection Triplanaire (World/Local Space)',
+        'ta.halftone.pt2': "• Trame Halftone dynamique selon l'ombrage",
+        'ta.halftone.pt3': '• Paramètres exposés pour les artistes 3D/LD',
+        'ta.halftone.graphLabel': 'Architecture du Shader (Nodes / HLSL)',
+        'ta.halftone.renderLabel': 'Résultat en temps réel (Viewport)',
+        'ta.halftone.imgAlt': 'Graphe du shader M_Friction_Master dans Unreal Engine 5',
+        'ta.halftone.vidAlt': 'Rendu du shader Halftone dans Unreal Engine 5',
+        'ta.vfx.title': 'VFX via Niagara System',
+        'ta.vfx.desc': 'Collection de 16 effets temps réel réalisés avec Niagara dans Unreal Engine 5.',
+        'ta.vfx.expand': 'Agrandir',
+        'ta.vfx.notFound': 'Vidéo introuvable',
+        'ta.meta.title': 'Systèmes Audio Procéduraux avec MetaSound (Rest In Pizza)',
+        'ta.meta.desc': 'Création de patchs MetaSound modulaires (variations aléatoires de pitch, vélocité, couches dynamiques liées au déplacement et aux interactions) pour éviter toute répétitivité sonore.',
+        'ta.meta.imgAlt': 'Graphe MetaSound dans Unreal Engine 5',
+        'contact.title': 'Discutons de votre prochain projet !',
+        'contact.desc': `Je suis actuellement à la recherche d'un <strong class="text-peak-green">stage en Game Design / Level Design, Gestion de Production ou Technical Art</strong>. Que ce soit pour concevoir des systèmes de jeu, structurer vos sprints ou concevoir des systèmes de VFX sur Unreal Engine 5, je serais ravi d'échanger avec vous.`,
+        'contact.emailLabel': 'Adresse e-mail',
+        'contact.copyBtn': "Copier l'e-mail",
+        'contact.copied': '✓ E-mail copié !',
+        'contact.cvLabel': 'Curriculum Vitae',
+        'contact.cvTitle': 'CV (PDF)',
+        'contact.cvDesc': 'Parcours, production & expériences ↗',
+        'contact.liLabel': 'Réseau professionnel',
+        'contact.liDesc': 'Parcours, actualités de nos projets étudiants/indés et recommandations ↗',
+        'contact.itchDesc': 'Téléchargez et testez nos builds jouables (Rest In Pizza, Game Jams) ↗',
+        'mobile.hint': '↓ Touche Merldeux ci-dessous'
+      },
+      en: {
+        'nav.profil': 'Profile',
+        'nav.gd': 'GD / LD',
+        'nav.prod': 'Production',
+        'nav.ta': 'Tech Art',
+        'nav.contact': 'Contact',
+        'tab.profil': 'Profile & About',
+        'tab.gd': 'Game Design & Level Design',
+        'tab.prod': 'Production Management',
+        'tab.ta': 'Technical Artist',
+        'tab.contact': 'Contact & Resume',
+        'btn.contactMe': 'Contact me',
+        'audio.tooltip': 'Mute / unmute audio',
+        'lang.tooltip': 'Passer en français',
+        'profil.badge': 'Looking for an internship • Game Design / Prod / Tech Art',
+        'profil.bio': 'Game Design student. I design mechanics and levels, build my own VFX, shaders, and audio to bring signs & feedback to life, and organize production so design intentions stay in scope and ship on time.',
+        'profil.skillsTitle': 'Skills',
+        'skill.prod': 'Production Management',
+        'profil.toolsTitle': 'Software & Tools',
+        'tool.google': 'Google Workspace (Docs, Slides, Forms)',
+        'profil.whoTitle': 'Who am I?',
+        'profil.whoText': 'Click the little guy sleeping by the campfire to wake him up and get to know me. Hold down on him and you can even pick him up and throw him!',
+        'profil.cardProd': 'Jira sprints, roadmaps & teams',
+        'profil.cardTa': 'Shaders, 16 VFX & MetaSounds',
+        'gd.intro': `<strong class="text-peak-green">Game Design</strong> and <strong class="text-peak-green">Level Design</strong> are the starting point of all my projects: defining tight 3Cs, readable core loops, and spaces that guide players without cluttering the UI.`,
+        'gd.roleLabel': 'My role on the project',
+        'gd.friction.sub': 'Local multiplayer racing game where grazing obstacles and rivals builds up heat and boost.',
+        'gd.friction.roleDesc': '3C tuning, level design, signs & feedback, GDD documentation.',
+        'gd.friction.p1Title': 'Friction Pitch',
+        'gd.friction.p1Text': 'Friction is a 4-player party game chaining fast-paced mini-games focused on speed and movement.',
+        'gd.friction.p2Title': 'Level Design & Multiplayer Flow',
+        'gd.friction.p2Text': 'Track layouts alternating choke points (direct 4-player clashes) with wide lanes and asymmetric split paths.',
+        'gd.friction.p3Title': 'Split-Screen Readability',
+        'gd.friction.p3Text': 'Strong visual hierarchy and diegetic cues directly on the vehicle to avoid UI clutter across a four-way split screen.',
+        'gd.friction.deckDesc': 'Interactive deck covering 3C mechanics, Level Design metrics, and playtest iterations.',
+        'gd.rip.sub': 'An offbeat adventure where every pizza delivery turns into a narrative encounter and a navigation challenge.',
+        'gd.rip.roleDesc': 'Delivery core loop, narrative pacing, VFX/SFX & team coordination.',
+        'gd.rip.img1Alt': 'In-Game Capture: Exploration & Dialogues (Rest In Pizza)',
+        'gd.rip.img2Alt': 'Diagram: Core Loop & Narrative Progression (Rest In Pizza)',
+        'gd.rip.deckDesc': 'Vision document, narrative intentions, and delivery district layout.',
+        'gd.mimic.sub': 'A squad of Mimic hunters where every card is a memory challenge, descending into a dungeon where managing your budget is key.',
+        'gd.mimic.roleTitle': 'Producer, Game Designer & QA Tester',
+        'gd.mimic.roleDesc': 'Rule design, dungeon economy balancing, physical prototyping, and playtest sessions.',
+        'gd.mimic.protoTitle': 'Physical Prototype',
+        'gd.mimic.protoDesc': 'Full physical mock-up: Mimic box, Ability cards, Shop, and resolution dice.',
+        'gd.mimic.imgAlt': "Physical board game prototype of Declic'Mimic",
+        'gd.mimic.deckDesc': 'Overview of the concept, rules, components, and balancing.',
+        'prod.intro': `As a <strong class="text-peak-green">Producer</strong>, my Game Designer perspective helps me prioritize what truly serves the player experience, turn a creative vision into concrete milestones, and protect the team from crunch.`,
+        'prod.p1Title': 'Planning',
+        'prod.p1Text': `Backlog structuring, clear User Stories breakdown, and velocity tracking on <strong class="text-peak-ink">Jira</strong>. Running weekly rituals (Sprint Planning, Daily, Review, Retrospective & pastries!).`,
+        'prod.p1Tags': 'Jira Software · Google Drive · Risk Management',
+        'prod.p2Title': 'Art, Game Design & Dev Coordination',
+        'prod.p2Text': 'Syncing cross-discipline dependencies (asset validation, Unreal Engine 5 naming and integration conventions) to prevent production bottlenecks.',
+        'prod.p2Tags': 'Cross-team Pipelines · Onboarding · Communication',
+        'prod.p3Title': 'Studio Strategy & Deliverables',
+        'prod.p3Text': 'Scoping the Vertical Slice and preparing presentation decks (Pitch Deck and GDD). Tracking playtests and iterations to align Game Design vision with Art Direction.',
+        'prod.p3Tags': 'Scope & Roadmap · Pitch Deck · Playtests',
+        'prod.caseTitle': 'Sprint & Pipeline Organization on Rest In Pizza & Friction',
+        'prod.caseTools': 'Tools: Jira · Google Workspace · Discord · Git',
+        'prod.img1Alt': 'Jira Board, Epics & Sprint Tracking',
+        'prod.img2Alt': 'Macro Roadmap, Milestones & Production Dependencies',
+        'ta.intro': `On the <strong class="text-peak-green">Tech Art</strong> side, I use shaders, Niagara, and MetaSounds in <strong class="text-peak-green">Unreal Engine 5</strong> to directly prototype signs & feedback for the mechanics I design, bridging the gap between Art and Tech.`,
+        'ta.halftone.desc': `Built the <code class="bg-peak-sand px-1.5 py-0.5 rounded-lg text-peak-green text-sm">M_Friction_Master</code> master material with light-reactive triplanar Halftone patterns and zero UV distortion.`,
+        'ta.halftone.pointsTitle': 'Technical Highlights',
+        'ta.halftone.pt1': '• Triplanar Projection (World/Local Space)',
+        'ta.halftone.pt2': '• Dynamic light-reactive Halftone shading',
+        'ta.halftone.pt3': '• Exposed parameters for 3D & LD artists',
+        'ta.halftone.graphLabel': 'Shader Architecture (Nodes / HLSL)',
+        'ta.halftone.renderLabel': 'Real-Time Result (Viewport)',
+        'ta.halftone.imgAlt': 'M_Friction_Master shader graph in Unreal Engine 5',
+        'ta.halftone.vidAlt': 'Halftone shader real-time render in Unreal Engine 5',
+        'ta.vfx.title': 'Niagara System VFX',
+        'ta.vfx.desc': 'Collection of 16 real-time effects built with Niagara in Unreal Engine 5.',
+        'ta.vfx.expand': 'Expand',
+        'ta.vfx.notFound': 'Video not found',
+        'ta.meta.title': 'Procedural Audio Systems with MetaSounds (Rest In Pizza)',
+        'ta.meta.desc': 'Built modular MetaSound patches (random pitch variations, velocity response, dynamic layers tied to movement and interactions) to eliminate audio repetition.',
+        'ta.meta.imgAlt': 'MetaSound graph in Unreal Engine 5',
+        'contact.title': "Let's talk about your next project!",
+        'contact.desc': `I am currently looking for an <strong class="text-peak-green">internship in Game Design / Level Design, Production Management, or Technical Art</strong>. Whether it's designing gameplay systems, structuring sprints, or building VFX in Unreal Engine 5, I'd love to hear from you.`,
+        'contact.emailLabel': 'Email address',
+        'contact.copyBtn': 'Copy email',
+        'contact.copied': '✓ Email copied!',
+        'contact.cvLabel': 'Resume',
+        'contact.cvTitle': 'Resume (PDF)',
+        'contact.cvDesc': 'Background, production & experience ↗',
+        'contact.liLabel': 'Professional network',
+        'contact.liDesc': 'Background, student & indie project updates, and recommendations ↗',
+        'contact.itchDesc': 'Download and play our playable builds (Rest In Pizza, Game Jams) ↗',
+        'mobile.hint': '↓ Tap Merldeux below'
+      }
     };
 
+    let currentLang = 'fr';
     let currentActiveTab = 'profil';
+    let copyEmailResetTimer = null;
+
+    window.getCurrentLang = () => currentLang;
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.fr[key] || '';
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'fr';
+      document.documentElement.lang = currentLang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const val = t(key);
+        if (val) el.textContent = val;
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        const val = t(key);
+        if (val) el.innerHTML = val;
+      });
+
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const key = el.getAttribute('data-i18n-alt');
+        const val = t(key);
+        if (val) el.setAttribute('alt', val);
+      });
+
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        const key = el.getAttribute('data-i18n-aria');
+        const val = t(key);
+        if (val) el.setAttribute('aria-label', val);
+      });
+
+      // Met à jour le titre de l'onglet actif
+      const titleEl = document.getElementById('active-section-title');
+      if (titleEl) titleEl.textContent = t('tab.' + currentActiveTab);
+
+      // Met à jour l'état visuel du bouton FR / EN
+      const frPill = document.getElementById('lang-pill-fr');
+      const enPill = document.getElementById('lang-pill-en');
+      const langBtn = document.getElementById('lang-toggle-btn');
+      const audioBtnEl = document.getElementById('audio-toggle-btn');
+
+      if (frPill && enPill) {
+        if (currentLang === 'fr') {
+          frPill.className = 'px-1.5 py-0.5 rounded-full bg-peak-yellow text-peak-green transition-colors';
+          enPill.className = 'px-1.5 py-0.5 rounded-full text-peak-cream/75 transition-colors';
+        } else {
+          frPill.className = 'px-1.5 py-0.5 rounded-full text-peak-cream/75 transition-colors';
+          enPill.className = 'px-1.5 py-0.5 rounded-full bg-peak-yellow text-peak-green transition-colors';
+        }
+      }
+      if (langBtn) langBtn.title = t('lang.tooltip');
+      if (audioBtnEl) {
+        audioBtnEl.title = t('audio.tooltip');
+        audioBtnEl.setAttribute('aria-label', t('audio.tooltip'));
+      }
+
+      updateVfxMetaUI();
+
+      // Informe la scène 3D (bulle de Merldeux)
+      window.dispatchEvent(new CustomEvent('portfolio-lang-change', { detail: { lang: currentLang } }));
+    }
+
+    function toggleLanguage() {
+      applyLanguage(currentLang === 'fr' ? 'en' : 'fr');
+    }
 
     function showSceneFallback() {
       const fb = document.getElementById('scene-fallback-bg');
@@ -1026,7 +1281,16 @@
       document.getElementById('tab-btn-' + tabId)?.classList.add('active');
 
       const titleEl = document.getElementById('active-section-title');
-      if (titleEl) titleEl.textContent = TAB_TITLES[tabId] || '';
+      if (titleEl) titleEl.textContent = t('tab.' + tabId);
+
+      // Ramène automatiquement en haut de l'onglet (PC : panneau interne, Mobile : haut de page)
+      const panel = document.getElementById('content-scroll-panel');
+      if (panel) {
+        panel.scrollTop = 0;
+      }
+      if (updateHash && window.scrollY > 0) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
 
       if (tabId === 'ta') {
         initVfxCarouselIfNeeded();
@@ -1052,7 +1316,7 @@
       document.querySelectorAll('.slides-container[data-slide-url]').forEach(container => {
         const url = normalizeGoogleSlidesUrl(container.getAttribute('data-slide-url'));
         if (!url) return;
-        container.innerHTML = `<iframe src="${url}" allowfullscreen="true" title="Présentation Google Slides"></iframe>`;
+        container.innerHTML = `<iframe src="${url}" allowfullscreen="true" title="Google Slides Presentation"></iframe>`;
       });
     }
 
@@ -1068,9 +1332,11 @@
         document.execCommand('copy');
         document.body.removeChild(ta);
       });
-      const old = label.textContent;
-      label.textContent = '✓ E-mail copié !';
-      setTimeout(() => { label.textContent = old; }, 2000);
+      label.textContent = t('contact.copied');
+      clearTimeout(copyEmailResetTimer);
+      copyEmailResetTimer = setTimeout(() => {
+        label.textContent = t('contact.copyBtn');
+      }, 2000);
     }
 
     function openLightbox(src, alt) {
@@ -1109,25 +1375,25 @@
     }
 
     // -------------------------------------------------------------------------
-    // GALERIE DES 16 VFX NIAGARA (Double-buffering + préchargement adjacent)
+    // GALERIE DES 16 VFX NIAGARA (Double-buffering + préchargement adjacent + FR/EN)
     // -------------------------------------------------------------------------
     const niagaraVfxGallery = [
-      { src: "images/vfx-01.mp4", title: "01. Explosion Zombie" },
-      { src: "images/vfx-02.mp4", title: "02. Fumée Scooter" },
-      { src: "images/vfx-03.mp4", title: "03. Boost" },
-      { src: "images/vfx-04.mp4", title: "04. Choc Scooter" },
-      { src: "images/vfx-05.mp4", title: "05. Gain d'Argent" },
-      { src: "images/vfx-06.mp4", title: "06. Chargement du drift" },
-      { src: "images/vfx-07.mp4", title: "07. Explosion Bébé Zombie" },
-      { src: "images/vfx-08.mp4", title: "08. Tir de Ketchup" },
-      { src: "images/vfx-09.mp4", title: "09. Klaxon" },
-      { src: "images/vfx-10.mp4", title: "10. MegaBoost" },
-      { src: "images/vfx-11.mp4", title: "11. Météorite" },
-      { src: "images/vfx-12.mp4", title: "12. Explosion Météorite" },
-      { src: "images/vfx-13.mp4", title: "13. Muzzle Boost" },
-      { src: "images/vfx-14.mp4", title: "14. Muzzle Drift" },
-      { src: "images/vfx-15.mp4", title: "15. Onde de Vitesse du Scooter" },
-      { src: "images/vfx-16.mp4", title: "16. Vague de l'Ancre" }
+      { src: "images/vfx-01.mp4", fr: "01. Explosion Zombie", en: "01. Zombie Explosion" },
+      { src: "images/vfx-02.mp4", fr: "02. Fumée Scooter", en: "02. Scooter Exhaust Smoke" },
+      { src: "images/vfx-03.mp4", fr: "03. Boost", en: "03. Boost" },
+      { src: "images/vfx-04.mp4", fr: "04. Choc Scooter", en: "04. Scooter Impact" },
+      { src: "images/vfx-05.mp4", fr: "05. Gain d'Argent", en: "05. Money Burst" },
+      { src: "images/vfx-06.mp4", fr: "06. Chargement du drift", en: "06. Drift Charge" },
+      { src: "images/vfx-07.mp4", fr: "07. Explosion Bébé Zombie", en: "07. Baby Zombie Explosion" },
+      { src: "images/vfx-08.mp4", fr: "08. Tir de Ketchup", en: "08. Ketchup Shot" },
+      { src: "images/vfx-09.mp4", fr: "09. Klaxon", en: "09. Horn Wave" },
+      { src: "images/vfx-10.mp4", fr: "10. MegaBoost", en: "10. MegaBoost" },
+      { src: "images/vfx-11.mp4", fr: "11. Météorite", en: "11. Meteor" },
+      { src: "images/vfx-12.mp4", fr: "12. Explosion Météorite", en: "12. Meteor Explosion" },
+      { src: "images/vfx-13.mp4", fr: "13. Muzzle Boost", en: "13. Boost Muzzle" },
+      { src: "images/vfx-14.mp4", fr: "14. Muzzle Drift", en: "14. Drift Muzzle" },
+      { src: "images/vfx-15.mp4", fr: "15. Onde de Vitesse du Scooter", en: "15. Scooter Speed Wave" },
+      { src: "images/vfx-16.mp4", fr: "16. Vague de l'Ancre", en: "16. Anchor Shockwave" }
     ];
 
     let currentVfxIndex = 0;
@@ -1135,6 +1401,10 @@
     let activeVfxLayerKey = 'a';
     let vfxRequestId = 0;
     const vfxPreloadCache = new Map();
+
+    function getVfxTitle(item) {
+      return currentLang === 'en' ? item.en : item.fr;
+    }
 
     function preloadVfxUrl(src) {
       if (vfxPreloadCache.has(src)) return;
@@ -1162,7 +1432,7 @@
       const counterEl = document.getElementById('vfx-counter');
       const dotsContainer = document.getElementById('vfx-dots');
 
-      if (titleEl) titleEl.textContent = item.title;
+      if (titleEl) titleEl.textContent = getVfxTitle(item);
       if (counterEl) {
         counterEl.textContent = `${String(currentVfxIndex + 1).padStart(2, '0')} / ${String(niagaraVfxGallery.length).padStart(2, '0')}`;
       }
@@ -1287,7 +1557,7 @@
 
     function openCurrentVfxLightbox() {
       const item = niagaraVfxGallery[currentVfxIndex];
-      openLightbox(item.src, item.title);
+      openLightbox(item.src, getVfxTitle(item));
     }
 
     document.addEventListener('keydown', (e) => {
@@ -1302,12 +1572,12 @@
       const initialHash = window.location.hash.replace('#', '');
       switchTab(VALID_TABS.includes(initialHash) ? initialHash : 'profil', false);
       initAllSlides();
-      updateVfxMetaUI();
+      applyLanguage('fr');
     });
   </script>
 
   <!-- =========================================================================
-       SCÈNE 3D THREE.JS (INIT WEBGL RÉSISTANTE BRAVE + AUDIO + 20 FACTS)
+       SCÈNE 3D THREE.JS (INIT WEBGL RÉSISTANTE BRAVE + AUDIO + 20 FACTS FR/EN)
        ========================================================================= -->
   <script type="module">
     import * as THREE from 'three';
@@ -1325,35 +1595,48 @@
     const GRAB_HOLD_SEC = 0.6;
     const GRAB_HOLD_MS = GRAB_HOLD_SEC * 1000;
 
-    // Répliques d'intro (audio/intro-01.wav et audio/intro-02.wav)
+    // Répliques d'intro (voix FR conservées, textes traduits FR/EN)
     const INTRO_LINES = [
-      { text: "Oh, vous m'avez réveillé !", audio: "audio/intro-01.wav" },
-      { text: "Bonjour, je m'appelle Merldeux.", audio: "audio/intro-02.wav" }
+      { fr: "Oh, vous m'avez réveillé !", en: "Oh, you woke me up!", audio: "audio/intro-01.wav" },
+      { fr: "Bonjour, je m'appelle Merldeux.", en: "Hi, my name is Merldeux.", audio: "audio/intro-02.wav" }
     ];
 
-    // Tes 20 anecdotes dans l'ordre exact de audio/fact-01.wav à audio/fact-20.wav
+    // Tes 20 anecdotes (voix audio/fact-01.wav à fact-20.wav conservées, textes FR/EN)
     const PERSONAL_FACTS = [
-      { text: "Mon film préféré est Jurassic Park, j'adore les thérizinosaures !", audio: "audio/fact-01.wav" },
-      { text: "Ma chérie est aux Beaux-Arts !", audio: "audio/fact-02.wav" },
-      { text: "J'ai un monde Minecraft avec ma mère !", audio: "audio/fact-03.wav" },
-      { text: "J'ai fait un semi-triathlon avec mon père et mon frère !", audio: "audio/fact-04.wav" },
-      { text: "Je suis addict à la caféine !", audio: "audio/fact-05.wav" },
-      { text: "J'adore lire des comics, surtout les Spider-Man et Venom !", audio: "audio/fact-06.wav" },
-      { text: "J'ai fait 1 an d'études de Lettres à la fac de Tours !", audio: "audio/fact-07.wav" },
-      { text: "Je collectionne toutes les cartes Amphinobi !", audio: "audio/fact-08.wav" },
-      { text: "Mon jeu préféré du moment c'est Deadlock !", audio: "audio/fact-09.wav" },
-      { text: "J'ai un tatouage du kit de Warwick (de LoL) !", audio: "audio/fact-10.wav" },
-      { text: "Je fais du snowscoot !", audio: "audio/fact-11.wav" },
-      { text: "Mon livre préféré est Neige de Maxence Fermine !", audio: "audio/fact-12.wav" },
-      { text: "J'adore les randos et prendre des photos dans la nature !", audio: "audio/fact-13.wav" },
-      { text: "Je pilote des drones FPV (surtout en simu) !", audio: "audio/fact-14.wav" },
-      { text: "J'ai voyagé au Canada !", audio: "audio/fact-15.wav" },
-      { text: "J'aime beaucoup les mangas et mon auteur préféré est Fujimoto !", audio: "audio/fact-16.wav" },
-      { text: "Ma série préférée est The Office !", audio: "audio/fact-17.wav" },
-      { text: "J'adore mettre des cravates !", audio: "audio/fact-18.wav" },
-      { text: "J'ai une ludothèque bien garnie !", audio: "audio/fact-19.wav" },
-      { text: "J'adore faire le narrateur au Loup-Garou !", audio: "audio/fact-20.wav" }
+      { fr: "Mon film préféré est Jurassic Park, j'adore les thérizinosaures !", en: "My favorite movie is Jurassic Park, I love Therizinosaurus!", audio: "audio/fact-01.wav" },
+      { fr: "Ma chérie est aux Beaux-Arts !", en: "My girlfriend studies at Fine Arts school!", audio: "audio/fact-02.wav" },
+      { fr: "J'ai un monde Minecraft avec ma mère !", en: "I have a Minecraft world with my mom!", audio: "audio/fact-03.wav" },
+      { fr: "J'ai fait un semi-triathlon avec mon père et mon frère !", en: "I completed a half-triathlon with my dad and my brother!", audio: "audio/fact-04.wav" },
+      { fr: "Je suis addict à la caféine !", en: "I'm addicted to caffeine!", audio: "audio/fact-05.wav" },
+      { fr: "J'adore lire des comics, surtout les Spider-Man et Venom !", en: "I love reading comics, especially Spider-Man and Venom!", audio: "audio/fact-06.wav" },
+      { fr: "J'ai fait 1 an d'études de Lettres à la fac de Tours !", en: "I studied Literature for a year at the University of Tours!", audio: "audio/fact-07.wav" },
+      { fr: "Je collectionne toutes les cartes Amphinobi !", en: "I collect every single Greninja Pokémon card!", audio: "audio/fact-08.wav" },
+      { fr: "Mon jeu préféré du moment c'est Deadlock !", en: "My favorite game right now is Deadlock!", audio: "audio/fact-09.wav" },
+      { fr: "J'ai un tatouage du kit de Warwick (de LoL) !", en: "I have a tattoo of Warwick's ability kit (from LoL)!", audio: "audio/fact-10.wav" },
+      { fr: "Je fais du snowscoot !", en: "I ride a snowscoot!", audio: "audio/fact-11.wav" },
+      { fr: "Mon livre préféré est Neige de Maxence Fermine !", en: "My favorite book is Snow by Maxence Fermine!", audio: "audio/fact-12.wav" },
+      { fr: "J'adore les randos et prendre des photos dans la nature !", en: "I love hiking and taking nature photos!", audio: "audio/fact-13.wav" },
+      { fr: "Je pilote des drones FPV (surtout en simu) !", en: "I fly FPV drones (mostly in simulators)!", audio: "audio/fact-14.wav" },
+      { fr: "J'ai voyagé au Canada !", en: "I've traveled to Canada!", audio: "audio/fact-15.wav" },
+      { fr: "J'aime beaucoup les mangas et mon auteur préféré est Fujimoto !", en: "I love manga and my favorite author is Tatsuki Fujimoto!", audio: "audio/fact-16.wav" },
+      { fr: "Ma série préférée est The Office !", en: "My favorite TV show is The Office!", audio: "audio/fact-17.wav" },
+      { fr: "J'adore mettre des cravates !", en: "I love wearing ties!", audio: "audio/fact-18.wav" },
+      { fr: "J'ai une ludothèque bien garnie !", en: "I have a well-stocked board game collection!", audio: "audio/fact-19.wav" },
+      { fr: "J'adore faire le narrateur au Loup-Garou !", en: "I love being the narrator in Werewolf!", audio: "audio/fact-20.wav" }
     ];
+
+    function getActiveLang() {
+      return typeof window.getCurrentLang === 'function' ? window.getCurrentLang() : 'fr';
+    }
+
+    function getLineText(entry) {
+      if (!entry) return '';
+      return getActiveLang() === 'en' ? entry.en : entry.fr;
+    }
+
+    function getCloseHint() {
+      return getActiveLang() === 'en' ? 'click to close ▾' : 'cliquer pour fermer ▾';
+    }
 
     // -------------------------------------------------------------------------
     // 2. INITIALISATION WEBGL SÉCURISÉE (compatible Brave / mode software)
@@ -2641,6 +2924,7 @@
     const bubbleEl = document.getElementById('mii-bubble');
     const bubbleTextEl = document.getElementById('mii-bubble-text');
     const bubbleHintEl = document.getElementById('mii-bubble-hint');
+    let currentDialogueEntry = null;
     let fullLine = '';
     let visibleChars = 0;
     let typeTimer = null;
@@ -2648,7 +2932,8 @@
 
     function startDialogue(entry) {
       state = 'TALKING';
-      fullLine = entry.text;
+      currentDialogueEntry = entry;
+      fullLine = getLineText(entry);
       visibleChars = 0;
       isTyping = true;
       mouthOpen = true;
@@ -2678,7 +2963,7 @@
       clearInterval(typeTimer);
       isTyping = false;
       bubbleTextEl.textContent = fullLine;
-      bubbleHintEl.textContent = 'cliquer pour fermer ▾';
+      bubbleHintEl.textContent = getCloseHint();
       if (!isVoicePlaying) {
         drawMiiFace('neutral');
       }
@@ -2687,6 +2972,7 @@
     function closeDialogue() {
       clearInterval(typeTimer);
       isTyping = false;
+      currentDialogueEntry = null;
       stopVoiceAudio();
       bubbleEl.classList.add('hidden-bubble');
       if (introStep === 1) {
@@ -2699,6 +2985,19 @@
         drawMiiFace('neutral');
       }
     }
+
+    // Met à jour la bulle en direct si on bascule FR / EN pendant un dialogue ouvert
+    window.addEventListener('portfolio-lang-change', () => {
+      if (!bubbleEl.classList.contains('hidden-bubble') && currentDialogueEntry) {
+        fullLine = getLineText(currentDialogueEntry);
+        if (isTyping) {
+          bubbleTextEl.textContent = fullLine.slice(0, Math.min(visibleChars, fullLine.length));
+        } else {
+          bubbleTextEl.textContent = fullLine;
+          bubbleHintEl.textContent = getCloseHint();
+        }
+      }
+    });
 
     bubbleEl.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -3047,6 +3346,7 @@
         if (elapsed >= GRAB_HOLD_SEC) {
           holdRing.style.display = 'none';
           clearInterval(typeTimer);
+          currentDialogueEntry = null;
           stopVoiceAudio();
           bubbleEl.classList.add('hidden-bubble');
           state = 'GRABBED';
