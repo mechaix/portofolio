@@ -312,6 +312,44 @@
       transform: translate(-50%, -88%) scale(0.9);
     }
 
+    /* Bulle d'invitation au clic (visible tant que Merldeux dort).
+       z-index sous l'interface (z-10) pour ne jamais recouvrir le contenu sur mobile */
+    #mii-hint {
+      position: fixed;
+      z-index: 5;
+      background: #FAF6EA;
+      border-radius: 999px;
+      padding: 10px 18px;
+      white-space: nowrap;
+      box-shadow: 0 5px 0 rgba(20, 48, 25, 0.35), 0 10px 24px rgba(0, 0, 0, 0.35);
+      transform: translate(-50%, -100%);
+      transition: opacity 0.18s ease, visibility 0.18s;
+      cursor: pointer;
+      animation: mii-hint-bob 1.6s ease-in-out infinite;
+    }
+    #mii-hint::after {
+      content: "";
+      position: absolute;
+      bottom: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 10px 9px 0 9px;
+      border-style: solid;
+      border-color: #FAF6EA transparent transparent transparent;
+    }
+    #mii-hint.hidden-bubble {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    @keyframes mii-hint-bob {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #mii-hint { animation: none; }
+    }
+
     /* Indicateur de maintien (0.6s) pour attraper Merldeux */
     #hold-ring {
       position: fixed;
@@ -321,6 +359,19 @@
       transform: translate(-50%, -50%);
       pointer-events: none;
       display: none;
+    }
+
+    /* Accueil compact sur les écrans peu hauts (portables) : tout tient sans scroller */
+    @media (min-width: 1024px) and (max-width: 1799px) and (max-height: 960px), (min-width: 1800px) and (max-height: 900px) {
+      #content-scroll-panel:has(#tab-profil.active) { padding-top: 18px; padding-bottom: 20px; }
+      #tab-profil > * + * { margin-top: 13px; }
+      #tab-profil > .border-t-2 { padding-top: 11px; }
+      #tab-profil > .border-t-2 > * + * { margin-top: 8px; }
+      #tab-profil h2 { font-size: 30px; }
+      #tab-profil p { font-size: 15px; line-height: 1.45; }
+      #tab-profil .flex-wrap { gap: 6px; }
+      #tab-profil .flex-wrap > span { font-size: 12px; padding: 5px 10px; }
+      #tab-profil .peak-card-btn { padding: 11px 16px; }
     }
 
     /* Scrollbar discrète */
@@ -360,6 +411,9 @@
     <span id="mii-bubble-hint" class="block text-[11px] text-peak-green/70 mt-1.5 text-right">cliquer pour continuer ▾</span>
   </div>
 
+  <!-- Bulle d'invitation au clic, affichée par défaut au-dessus de Merldeux endormi -->
+  <button type="button" id="mii-hint" data-i18n="mii.hint" class="hidden-bubble font-display text-sm sm:text-base text-peak-green">Cliquez sur moi !</button>
+
   <!-- Contrôles Langue (FR / EN) & Audio (en bas à droite sur mobile, en haut à droite sur PC) -->
   <div class="fixed bottom-4 right-4 lg:bottom-auto lg:top-4 z-30 flex items-center gap-2 pointer-events-auto">
     <button id="lang-toggle-btn" type="button" onclick="toggleLanguage()" title="Switch to English" aria-label="Changer de langue (FR / EN)"
@@ -385,13 +439,13 @@
   <!-- =========================================================================
        INTERFACE HTML FLOTTANTE (pointer-events-none partout sauf les panneaux)
        ========================================================================= -->
-  <div class="relative z-10 min-h-screen pointer-events-none flex flex-col px-4 sm:px-6 lg:px-8 pt-4 pb-8">
+  <div class="relative z-10 min-h-screen pointer-events-none flex flex-col px-4 sm:px-6 lg:px-8 pt-4 pb-8 lg:pb-4">
 
     <!-- EN-TÊTE TOUJOURS VISIBLE AU-DESSUS DE LA PP (sans encadré) -->
     <header class="pointer-events-none mb-3 lg:mb-4">
-      <div class="font-display text-[22px] sm:text-3xl lg:text-[34px] tracking-wide leading-tight text-peak-cream hero-name-shadow select-none">
+      <h1 class="font-display text-[22px] sm:text-3xl lg:text-[34px] tracking-wide leading-tight text-peak-cream hero-name-shadow select-none">
         Merlin Chaix <span class="text-peak-yellow">- Game Designer</span>
-      </div>
+      </h1>
     </header>
 
     <!-- GRILLE PRINCIPALE : Colonne gauche (PP + 4 boutons) + Panneau Contenu + Espace libre 3D à droite -->
@@ -449,13 +503,13 @@
       </nav>
 
       <!-- ZONE CONTENU PRINCIPALE -->
-      <main class="w-full lg:w-[56%] xl:w-[53%] pointer-events-none space-y-3.5">
+      <main class="w-full lg:w-[56%] xl:w-[58%] pointer-events-none space-y-3.5">
 
         <!-- BARRE TITRE DE L'ONGLET ACTIF -->
         <div class="pointer-events-auto bg-peak-green text-peak-cream px-6 py-3 rounded-[22px] shadow-[0_6px_0_rgba(12,31,15,0.4)] flex items-center justify-between gap-3">
-          <h1 id="active-section-title" class="font-display text-xl sm:text-2xl tracking-wide text-peak-yellow">
+          <h2 id="active-section-title" class="font-display text-xl sm:text-2xl tracking-wide text-peak-yellow">
             Profil & Présentation
-          </h1>
+          </h2>
           <button type="button" onclick="switchTab('contact')" data-i18n="btn.contactMe"
             class="peak-btn px-4 py-1.5 rounded-full bg-peak-yellow text-peak-green font-display text-xs sm:text-sm shrink-0">
             Me contacter
@@ -463,25 +517,21 @@
         </div>
 
         <!-- PANNEAU DE CONTENU SCROLLABLE -->
-        <div id="content-scroll-panel" class="pointer-events-auto peak-panel peak-scroll p-6 sm:p-8 lg:max-h-[calc(100vh-175px)] lg:overflow-y-auto">
+        <div id="content-scroll-panel" class="pointer-events-auto peak-panel peak-scroll p-6 sm:p-8 lg:max-h-[calc(100vh-154px)] lg:overflow-y-auto">
 
           <!-- #################################################################
                ONGLET 0 : PROFIL (clic sur la Photo de Profil)
                ################################################################# -->
           <section id="tab-profil" class="tab-section active space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center gap-5">
-              <img src="images/photo-profil.png" alt="Merlin Chaix"
-                class="w-24 h-24 rounded-[24px] object-cover bg-peak-green shadow-[0_5px_0_rgba(31,81,39,0.3)] shrink-0">
-              <div class="space-y-2">
-                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-peak-yellow text-peak-green text-xs font-display border-2 border-peak-green/20">
-                  <span class="w-2 h-2 rounded-full bg-peak-green animate-pulse"></span>
-                  <span data-i18n="profil.badge">En recherche de stage • Game Design / Prod / Tech Art</span>
-                </span>
-                <h2 class="font-display text-3xl sm:text-4xl text-peak-green leading-tight">Merlin Chaix</h2>
-                <p data-i18n="profil.bio" class="text-base sm:text-lg text-peak-ink/90 leading-relaxed">
-                  Étudiant en Game Design. Je conçois des mécaniques et des niveaux, je crée mes propres VFX, shaders et sons pour donner vie aux signes & feedbacks, et j'organise la production pour que les intentions de design tiennent dans le scope et sortent à l'heure.
-                </p>
-              </div>
+            <div class="space-y-2">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-peak-yellow text-peak-green text-xs font-display border-2 border-peak-green/20">
+                <span class="w-2 h-2 rounded-full bg-peak-green animate-pulse"></span>
+                <span data-i18n="profil.badge">En recherche de stage • Game Design / Prod / Tech Art</span>
+              </span>
+              <h2 class="font-display text-3xl sm:text-4xl text-peak-green leading-tight">Merlin Chaix</h2>
+              <p data-i18n="profil.bio" class="text-base sm:text-lg text-peak-ink/90 leading-relaxed">
+                Étudiant en Game Design. Je conçois des mécaniques et des niveaux, je crée mes propres VFX, shaders et sons pour donner vie aux signes & feedbacks, et j'organise la production pour que les intentions de design tiennent dans le scope et sortent à l'heure.
+              </p>
             </div>
 
             <!-- Compétences (séparées des logiciels) -->
@@ -628,6 +678,9 @@
                   <p data-i18n="gd.friction.sub" class="text-sm sm:text-base text-peak-ink/85 mt-1.5 leading-relaxed">
                     Jeu de course multijoueur local où frôler les obstacles et ses adversaires génère de la chaleur et du boost.
                   </p>
+                  <p data-i18n="gd.friction.facts" class="text-sm text-peak-muted mt-2 leading-relaxed">
+                    Party game de parkour en multijoueur local pour 4 joueurs, sous Unreal Engine 5. Une partie dure environ 12 minutes, en trois manches de mini-jeux enchaînés sans pause. Plateformes visées : PC (Steam), Switch, PS5 et Xbox.
+                  </p>
                 </div>
                 <div class="peak-tint px-5 py-4 shrink-0 md:w-72 lg:w-80">
                   <span data-i18n="gd.roleLabel" class="text-xs uppercase tracking-wider text-peak-green font-display block">Mon rôle sur le projet</span>
@@ -664,6 +717,8 @@
                   <p data-i18n="gd.friction.deckDesc" class="text-sm text-peak-muted">Présentation interactive des mécaniques 3C, métriques de Level Design et itérations de playtests.</p>
                 </div>
                 <div class="slides-container" data-slide-url="https://docs.google.com/presentation/d/1U1Figr7wuF06kLSbghNBuLvQAPy-qeYY5PvmZ3eXJNk/edit?usp=sharing"></div>
+                <a href="https://docs.google.com/presentation/d/1U1Figr7wuF06kLSbghNBuLvQAPy-qeYY5PvmZ3eXJNk/edit?usp=sharing" target="_blank" rel="noopener" data-i18n="gd.friction.deckLink"
+                  class="inline-block text-sm text-peak-green font-semibold underline underline-offset-4 hover:opacity-80">Ouvrir le pitch deck de Friction ↗</a>
               </div>
             </article>
 
@@ -674,6 +729,9 @@
                   <h2 class="font-display font-bold uppercase tracking-wide text-3xl sm:text-4xl text-peak-green leading-tight">REST IN PIZZA (RIP)</h2>
                   <p data-i18n="gd.rip.sub" class="text-sm sm:text-base text-peak-ink/85 mt-1.5 leading-relaxed">
                     Une aventure décalée où chaque livraison de pizza est une rencontre narrative et un défi d'orientation.
+                  </p>
+                  <p data-i18n="gd.rip.facts" class="text-sm text-peak-muted mt-2 leading-relaxed">
+                    Jeu de conduite arcade et roguelite sous Unreal Engine 5. On livre des pizzas en scooter dans une ville envahie par les zombies, par runs de 20 à 30 minutes, avec des améliorations à acheter entre les runs. Plateforme visée : PC (Steam).
                   </p>
                 </div>
                 <div class="peak-tint px-5 py-4 shrink-0 md:w-72 lg:w-80">
@@ -698,6 +756,8 @@
                   <p data-i18n="gd.rip.deckDesc" class="text-sm text-peak-muted">Document de vision, intentions d'écriture et structure des quartiers de livraison.</p>
                 </div>
                 <div class="slides-container" data-slide-url="https://docs.google.com/presentation/d/1gVT6kNmSUoSjmCv6ssEqTYb6tIhdb5Li536wzPQB0WQ/edit?usp=sharing"></div>
+                <a href="https://docs.google.com/presentation/d/1gVT6kNmSUoSjmCv6ssEqTYb6tIhdb5Li536wzPQB0WQ/edit?usp=sharing" target="_blank" rel="noopener" data-i18n="gd.rip.deckLink"
+                  class="inline-block text-sm text-peak-green font-semibold underline underline-offset-4 hover:opacity-80">Ouvrir le pitch deck de Rest In Pizza ↗</a>
               </div>
             </article>
 
@@ -708,6 +768,9 @@
                   <h2 class="font-display font-bold uppercase tracking-wide text-3xl sm:text-4xl text-peak-green leading-tight">DECLIC'MIMIC</h2>
                   <p data-i18n="gd.mimic.sub" class="text-sm sm:text-base text-peak-ink/85 mt-1.5 leading-relaxed">
                     Une équipe de décliqueurs de Mimics, où chaque carte est un défi de mémoire, une descente dans un donjon où gérer ses finances est primordial.
+                  </p>
+                  <p data-i18n="gd.mimic.facts" class="text-sm text-peak-muted mt-2 leading-relaxed">
+                    Jeu de société de mémoire et de stratégie légère, de 1 à 4 joueurs, dès 10 ans, en 40 à 50 minutes. On retourne les cartes par paires, on affronte les Mimics aux dés et on s'équipe à la boutique pour finir avec le plus d'or.
                   </p>
                 </div>
                 <div class="peak-tint px-5 py-4 shrink-0 md:w-72 lg:w-80">
@@ -733,6 +796,8 @@
                   <p data-i18n="gd.mimic.deckDesc" class="text-sm text-peak-muted">Présentation du concept, des règles, du matériel et de l'équilibrage.</p>
                 </div>
                 <div class="slides-container" data-slide-url="https://docs.google.com/presentation/d/1FT2mTZu_mlcGMdtv1wh-7ba080ENLpIvjlMP7rO7MPk/edit?usp=sharing"></div>
+                <a href="https://docs.google.com/presentation/d/1FT2mTZu_mlcGMdtv1wh-7ba080ENLpIvjlMP7rO7MPk/edit?usp=sharing" target="_blank" rel="noopener" data-i18n="gd.mimic.deckLink"
+                  class="inline-block text-sm text-peak-green font-semibold underline underline-offset-4 hover:opacity-80">Ouvrir le pitch deck de Declic'Mimic ↗</a>
               </div>
             </article>
 
@@ -1022,6 +1087,7 @@
         'gd.intro': `Le <strong class="text-peak-green">Game Design</strong> et le <strong class="text-peak-green">Level Design</strong> sont le point de départ de tous mes projets : définir des 3C solides, des boucles de jeu lisibles et des espaces qui guident le joueur sans surcharger l'interface.`,
         'gd.roleLabel': 'Mon rôle sur le projet',
         'gd.friction.sub': "Jeu de course multijoueur local où frôler les obstacles et ses adversaires génère de la chaleur et du boost.",
+        'gd.friction.facts': "Party game de parkour en multijoueur local pour 4 joueurs, sous Unreal Engine 5. Une partie dure environ 12 minutes, en trois manches de mini-jeux enchaînés sans pause. Plateformes visées : PC (Steam), Switch, PS5 et Xbox.",
         'gd.friction.roleDesc': 'Équilibrage 3C, conception des niveaux, signes & feedbacks, documentation GDD.',
         'gd.friction.p1Title': 'Pitch de Friction',
         'gd.friction.p1Text': 'Friction est un party game où 4 joueurs enchaînent des mini-jeux avec focus sur la vitesse et le mouvement.',
@@ -1030,18 +1096,23 @@
         'gd.friction.p3Title': 'Lisibilité en Split-Screen',
         'gd.friction.p3Text': "Hiérarchie visuelle forte et signaux diégétiques sur le véhicule pour éviter la surcharge d'UI sur un écran divisé en quatre.",
         'gd.friction.deckDesc': 'Présentation interactive des mécaniques 3C, métriques de Level Design et itérations de playtests.',
+        'gd.friction.deckLink': "Ouvrir le pitch deck de Friction ↗",
         'gd.rip.sub': "Une aventure décalée où chaque livraison de pizza est une rencontre narrative et un défi d'orientation.",
+        'gd.rip.facts': "Jeu de conduite arcade et roguelite sous Unreal Engine 5. On livre des pizzas en scooter dans une ville envahie par les zombies, par runs de 20 à 30 minutes, avec des améliorations à acheter entre les runs. Plateforme visée : PC (Steam).",
         'gd.rip.roleDesc': 'Boucle de livraison, pacing narratif, VFX/SFX & coordination.',
         'gd.rip.img1Alt': 'Capture In-Game : Exploration & Dialogues (Rest In Pizza)',
         'gd.rip.img2Alt': 'Schéma : Core Loop & Progression Narrative (Rest In Pizza)',
         'gd.rip.deckDesc': "Document de vision, intentions d'écriture et structure des quartiers de livraison.",
+        'gd.rip.deckLink': "Ouvrir le pitch deck de Rest In Pizza ↗",
         'gd.mimic.sub': "Une équipe de décliqueurs de Mimics, où chaque carte est un défi de mémoire, une descente dans un donjon où gérer ses finances est primordial.",
+        'gd.mimic.facts': "Jeu de société de mémoire et de stratégie légère, de 1 à 4 joueurs, dès 10 ans, en 40 à 50 minutes. On retourne les cartes par paires, on affronte les Mimics aux dés et on s'équipe à la boutique pour finir avec le plus d'or.",
         'gd.mimic.roleTitle': 'Producer, Game Designer, QA Testeur',
         'gd.mimic.roleDesc': "Conception des règles, gestion d'économie de donjon, prototypage matériel et conduite des playtests.",
         'gd.mimic.protoTitle': 'Prototype du jeu',
         'gd.mimic.protoDesc': 'Maquette physique complète : boîte Mimic, cartes Capacité, Shop et dés de résolution.',
         'gd.mimic.imgAlt': "Prototype physique du jeu de société Declic'Mimic",
         'gd.mimic.deckDesc': "Présentation du concept, des règles, du matériel et de l'équilibrage.",
+        'gd.mimic.deckLink': "Ouvrir le pitch deck de Declic'Mimic ↗",
         'prod.intro': `En tant que <strong class="text-peak-green">Producer</strong>, mon regard de Game Designer m'aide à prioriser ce qui sert vraiment l'expérience de jeu, transformer une vision créative en jalons concrets et protéger l'équipe du crunch.`,
         'prod.p1Title': 'Planification',
         'prod.p1Text': `Structuration des backlogs, découpage en User Stories claires et suivi de vélocité sur <strong class="text-peak-ink">Jira</strong>. Animation des rituels agiles (Sprint Planning, Daily, Review, Rétrospective & Chouquettes !).`,
@@ -1084,6 +1155,7 @@
         'contact.liLabel': 'Réseau professionnel',
         'contact.liDesc': 'Parcours, actualités de nos projets étudiants/indés et recommandations ↗',
         'contact.itchDesc': 'Téléchargez et testez nos builds jouables (Rest In Pizza, Game Jams) ↗',
+        'mii.hint': 'Cliquez sur moi !',
         'mobile.hint': '↓ Touche Merldeux ci-dessous'
       },
       en: {
@@ -1113,6 +1185,7 @@
         'gd.intro': `<strong class="text-peak-green">Game Design</strong> and <strong class="text-peak-green">Level Design</strong> are the starting point of all my projects: defining tight 3Cs, readable core loops, and spaces that guide players without cluttering the UI.`,
         'gd.roleLabel': 'My role on the project',
         'gd.friction.sub': 'Local multiplayer racing game where grazing obstacles and rivals builds up heat and boost.',
+        'gd.friction.facts': "Local multiplayer parkour party game for 4 players, made with Unreal Engine 5. A match lasts about 12 minutes, with three rounds of back-to-back mini-games. Target platforms: PC (Steam), Switch, PS5, and Xbox.",
         'gd.friction.roleDesc': '3C tuning, level design, signs & feedback, GDD documentation.',
         'gd.friction.p1Title': 'Friction Pitch',
         'gd.friction.p1Text': 'Friction is a 4-player party game chaining fast-paced mini-games focused on speed and movement.',
@@ -1121,18 +1194,23 @@
         'gd.friction.p3Title': 'Split-Screen Readability',
         'gd.friction.p3Text': 'Strong visual hierarchy and diegetic cues directly on the vehicle to avoid UI clutter across a four-way split screen.',
         'gd.friction.deckDesc': 'Interactive deck covering 3C mechanics, Level Design metrics, and playtest iterations.',
+        'gd.friction.deckLink': "Open the Friction pitch deck ↗",
         'gd.rip.sub': 'An offbeat adventure where every pizza delivery turns into a narrative encounter and a navigation challenge.',
+        'gd.rip.facts': "Arcade driving roguelite made with Unreal Engine 5. You deliver pizzas by scooter in a zombie-infested city, in 20 to 30 minute runs, with upgrades to buy between runs. Target platform: PC (Steam).",
         'gd.rip.roleDesc': 'Delivery core loop, narrative pacing, VFX/SFX & team coordination.',
         'gd.rip.img1Alt': 'In-Game Capture: Exploration & Dialogues (Rest In Pizza)',
         'gd.rip.img2Alt': 'Diagram: Core Loop & Narrative Progression (Rest In Pizza)',
         'gd.rip.deckDesc': 'Vision document, narrative intentions, and delivery district layout.',
+        'gd.rip.deckLink': "Open the Rest In Pizza pitch deck ↗",
         'gd.mimic.sub': 'A squad of Mimic hunters where every card is a memory challenge, descending into a dungeon where managing your budget is key.',
+        'gd.mimic.facts': "Memory and light strategy board game for 1 to 4 players, ages 10 and up, lasting 40 to 50 minutes. Players flip cards in pairs, fight Mimics with dice, and buy gear at the shop to finish with the most gold.",
         'gd.mimic.roleTitle': 'Producer, Game Designer & QA Tester',
         'gd.mimic.roleDesc': 'Rule design, dungeon economy balancing, physical prototyping, and playtest sessions.',
         'gd.mimic.protoTitle': 'Physical Prototype',
         'gd.mimic.protoDesc': 'Full physical mock-up: Mimic box, Ability cards, Shop, and resolution dice.',
         'gd.mimic.imgAlt': "Physical board game prototype of Declic'Mimic",
         'gd.mimic.deckDesc': 'Overview of the concept, rules, components, and balancing.',
+        'gd.mimic.deckLink': "Open the Declic'Mimic pitch deck ↗",
         'prod.intro': `As a <strong class="text-peak-green">Producer</strong>, my Game Designer perspective helps me prioritize what truly serves the player experience, turn a creative vision into concrete milestones, and protect the team from crunch.`,
         'prod.p1Title': 'Planning',
         'prod.p1Text': `Backlog structuring, clear User Stories breakdown, and velocity tracking on <strong class="text-peak-ink">Jira</strong>. Running Agile rituals (Sprint Planning, Daily, Review, Retrospective & pastries!).`,
@@ -1175,6 +1253,7 @@
         'contact.liLabel': 'Professional network',
         'contact.liDesc': 'Background, student & indie project updates, and recommendations ↗',
         'contact.itchDesc': 'Download and play our playable builds (Rest In Pizza, Game Jams) ↗',
+        'mii.hint': 'Click me!',
         'mobile.hint': '↓ Tap Merldeux below'
       }
     };
@@ -2924,6 +3003,7 @@
     const bubbleEl = document.getElementById('mii-bubble');
     const bubbleTextEl = document.getElementById('mii-bubble-text');
     const bubbleHintEl = document.getElementById('mii-bubble-hint');
+    const clickHintEl = document.getElementById('mii-hint');
     let currentDialogueEntry = null;
     let fullLine = '';
     let visibleChars = 0;
@@ -3003,6 +3083,11 @@
       e.stopPropagation();
       if (isTyping) finishTyping();
       else closeDialogue();
+    });
+
+    clickHintEl.addEventListener('click', () => {
+      ensureAudio();
+      if (state === 'SLEEPING') handleShortClickOnMii();
     });
 
     const raycaster = new THREE.Raycaster();
@@ -3576,14 +3661,22 @@
         p.mesh.position.addScaledVector(p.vel, dt);
       }
 
-      if (!bubbleEl.classList.contains('hidden-bubble')) {
-        const topY = rig.headTopY + (rig.root ? rig.root.position.y : 0);
+      const showClickHint = state === 'SLEEPING';
+      clickHintEl.classList.toggle('hidden-bubble', !showClickHint);
+
+      if (showClickHint || !bubbleEl.classList.contains('hidden-bubble')) {
+        // Tête penchée pendant le sommeil : on rapproche la bulle d'invitation
+        const topY = rig.headTopY + (rig.root ? rig.root.position.y : 0) - (showClickHint ? 0.28 : 0);
         headProj.copy(miiGroup.position).add(new THREE.Vector3(0, topY, 0));
         headProj.project(camera);
         const sx = (headProj.x * 0.5 + 0.5) * window.innerWidth;
         const sy = (-headProj.y * 0.5 + 0.5) * window.innerHeight;
         bubbleEl.style.left = `${Math.max(150, Math.min(window.innerWidth - 150, sx))}px`;
         bubbleEl.style.top = `${Math.max(110, Math.min(window.innerHeight - 40, sy))}px`;
+        if (showClickHint) {
+          clickHintEl.style.left = `${sx}px`;
+          clickHintEl.style.top = `${sy - 14}px`;
+        }
       }
 
       renderer.render(scene, camera);
