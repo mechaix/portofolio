@@ -361,6 +361,19 @@
       display: none;
     }
 
+    /* Accueil compact sur les écrans peu hauts (portables) : tout tient sans scroller */
+    @media (min-width: 1024px) and (max-width: 1799px) and (max-height: 960px), (min-width: 1800px) and (max-height: 900px) {
+      #content-scroll-panel:has(#tab-profil.active) { padding-top: 18px; padding-bottom: 20px; }
+      #tab-profil > * + * { margin-top: 13px; }
+      #tab-profil > .border-t-2 { padding-top: 11px; }
+      #tab-profil > .border-t-2 > * + * { margin-top: 8px; }
+      #tab-profil h2 { font-size: 30px; }
+      #tab-profil p { font-size: 15px; line-height: 1.45; }
+      #tab-profil .flex-wrap { gap: 6px; }
+      #tab-profil .flex-wrap > span { font-size: 12px; padding: 5px 10px; }
+      #tab-profil .peak-card-btn { padding: 11px 16px; }
+    }
+
     /* Scrollbar discrète */
     .peak-scroll::-webkit-scrollbar {
       width: 8px;
@@ -426,7 +439,7 @@
   <!-- =========================================================================
        INTERFACE HTML FLOTTANTE (pointer-events-none partout sauf les panneaux)
        ========================================================================= -->
-  <div class="relative z-10 min-h-screen pointer-events-none flex flex-col px-4 sm:px-6 lg:px-8 pt-4 pb-8">
+  <div class="relative z-10 min-h-screen pointer-events-none flex flex-col px-4 sm:px-6 lg:px-8 pt-4 pb-8 lg:pb-4">
 
     <!-- EN-TÊTE TOUJOURS VISIBLE AU-DESSUS DE LA PP (sans encadré) -->
     <header class="pointer-events-none mb-3 lg:mb-4">
@@ -490,7 +503,7 @@
       </nav>
 
       <!-- ZONE CONTENU PRINCIPALE -->
-      <main class="w-full lg:w-[56%] xl:w-[53%] pointer-events-none space-y-3.5">
+      <main class="w-full lg:w-[56%] xl:w-[58%] pointer-events-none space-y-3.5">
 
         <!-- BARRE TITRE DE L'ONGLET ACTIF -->
         <div class="pointer-events-auto bg-peak-green text-peak-cream px-6 py-3 rounded-[22px] shadow-[0_6px_0_rgba(12,31,15,0.4)] flex items-center justify-between gap-3">
@@ -504,7 +517,7 @@
         </div>
 
         <!-- PANNEAU DE CONTENU SCROLLABLE -->
-        <div id="content-scroll-panel" class="pointer-events-auto peak-panel peak-scroll p-6 sm:p-8 lg:max-h-[calc(100vh-175px)] lg:overflow-y-auto">
+        <div id="content-scroll-panel" class="pointer-events-auto peak-panel peak-scroll p-6 sm:p-8 lg:max-h-[calc(100vh-154px)] lg:overflow-y-auto">
 
           <!-- #################################################################
                ONGLET 0 : PROFIL (clic sur la Photo de Profil)
