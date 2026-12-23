@@ -443,9 +443,9 @@
 
     <!-- EN-TÊTE TOUJOURS VISIBLE AU-DESSUS DE LA PP (sans encadré) -->
     <header class="pointer-events-none mb-3 lg:mb-4">
-      <div class="font-display text-[22px] sm:text-3xl lg:text-[34px] tracking-wide leading-tight text-peak-cream hero-name-shadow select-none">
+      <h1 class="font-display text-[22px] sm:text-3xl lg:text-[34px] tracking-wide leading-tight text-peak-cream hero-name-shadow select-none">
         Merlin Chaix <span class="text-peak-yellow">- Game Designer</span>
-      </div>
+      </h1>
     </header>
 
     <!-- GRILLE PRINCIPALE : Colonne gauche (PP + 4 boutons) + Panneau Contenu + Espace libre 3D à droite -->
@@ -507,9 +507,9 @@
 
         <!-- BARRE TITRE DE L'ONGLET ACTIF -->
         <div class="pointer-events-auto bg-peak-green text-peak-cream px-6 py-3 rounded-[22px] shadow-[0_6px_0_rgba(12,31,15,0.4)] flex items-center justify-between gap-3">
-          <h1 id="active-section-title" class="font-display text-xl sm:text-2xl tracking-wide text-peak-yellow">
+          <h2 id="active-section-title" class="font-display text-xl sm:text-2xl tracking-wide text-peak-yellow">
             Profil & Présentation
-          </h1>
+          </h2>
           <button type="button" onclick="switchTab('contact')" data-i18n="btn.contactMe"
             class="peak-btn px-4 py-1.5 rounded-full bg-peak-yellow text-peak-green font-display text-xs sm:text-sm shrink-0">
             Me contacter
@@ -678,6 +678,9 @@
                   <p data-i18n="gd.friction.sub" class="text-sm sm:text-base text-peak-ink/85 mt-1.5 leading-relaxed">
                     Jeu de course multijoueur local où frôler les obstacles et ses adversaires génère de la chaleur et du boost.
                   </p>
+                  <p data-i18n="gd.friction.facts" class="text-sm text-peak-muted mt-2 leading-relaxed">
+                    Party game de parkour en multijoueur local pour 4 joueurs, sous Unreal Engine 5. Une partie dure environ 12 minutes, en trois manches de mini-jeux enchaînés sans pause. Plateformes visées : PC (Steam), Switch, PS5 et Xbox.
+                  </p>
                 </div>
                 <div class="peak-tint px-5 py-4 shrink-0 md:w-72 lg:w-80">
                   <span data-i18n="gd.roleLabel" class="text-xs uppercase tracking-wider text-peak-green font-display block">Mon rôle sur le projet</span>
@@ -714,6 +717,8 @@
                   <p data-i18n="gd.friction.deckDesc" class="text-sm text-peak-muted">Présentation interactive des mécaniques 3C, métriques de Level Design et itérations de playtests.</p>
                 </div>
                 <div class="slides-container" data-slide-url="https://docs.google.com/presentation/d/1U1Figr7wuF06kLSbghNBuLvQAPy-qeYY5PvmZ3eXJNk/edit?usp=sharing"></div>
+                <a href="https://docs.google.com/presentation/d/1U1Figr7wuF06kLSbghNBuLvQAPy-qeYY5PvmZ3eXJNk/edit?usp=sharing" target="_blank" rel="noopener" data-i18n="gd.friction.deckLink"
+                  class="inline-block text-sm text-peak-green font-semibold underline underline-offset-4 hover:opacity-80">Ouvrir le pitch deck de Friction ↗</a>
               </div>
             </article>
 
@@ -724,6 +729,9 @@
                   <h2 class="font-display font-bold uppercase tracking-wide text-3xl sm:text-4xl text-peak-green leading-tight">REST IN PIZZA (RIP)</h2>
                   <p data-i18n="gd.rip.sub" class="text-sm sm:text-base text-peak-ink/85 mt-1.5 leading-relaxed">
                     Une aventure décalée où chaque livraison de pizza est une rencontre narrative et un défi d'orientation.
+                  </p>
+                  <p data-i18n="gd.rip.facts" class="text-sm text-peak-muted mt-2 leading-relaxed">
+                    Jeu de conduite arcade et roguelite sous Unreal Engine 5. On livre des pizzas en scooter dans une ville envahie par les zombies, par runs de 20 à 30 minutes, avec des améliorations à acheter entre les runs. Plateforme visée : PC (Steam).
                   </p>
                 </div>
                 <div class="peak-tint px-5 py-4 shrink-0 md:w-72 lg:w-80">
@@ -748,6 +756,8 @@
                   <p data-i18n="gd.rip.deckDesc" class="text-sm text-peak-muted">Document de vision, intentions d'écriture et structure des quartiers de livraison.</p>
                 </div>
                 <div class="slides-container" data-slide-url="https://docs.google.com/presentation/d/1gVT6kNmSUoSjmCv6ssEqTYb6tIhdb5Li536wzPQB0WQ/edit?usp=sharing"></div>
+                <a href="https://docs.google.com/presentation/d/1gVT6kNmSUoSjmCv6ssEqTYb6tIhdb5Li536wzPQB0WQ/edit?usp=sharing" target="_blank" rel="noopener" data-i18n="gd.rip.deckLink"
+                  class="inline-block text-sm text-peak-green font-semibold underline underline-offset-4 hover:opacity-80">Ouvrir le pitch deck de Rest In Pizza ↗</a>
               </div>
             </article>
 
@@ -758,6 +768,9 @@
                   <h2 class="font-display font-bold uppercase tracking-wide text-3xl sm:text-4xl text-peak-green leading-tight">DECLIC'MIMIC</h2>
                   <p data-i18n="gd.mimic.sub" class="text-sm sm:text-base text-peak-ink/85 mt-1.5 leading-relaxed">
                     Une équipe de décliqueurs de Mimics, où chaque carte est un défi de mémoire, une descente dans un donjon où gérer ses finances est primordial.
+                  </p>
+                  <p data-i18n="gd.mimic.facts" class="text-sm text-peak-muted mt-2 leading-relaxed">
+                    Jeu de société de mémoire et de stratégie légère, de 1 à 4 joueurs, dès 10 ans, en 40 à 50 minutes. On retourne les cartes par paires, on affronte les Mimics aux dés et on s'équipe à la boutique pour finir avec le plus d'or.
                   </p>
                 </div>
                 <div class="peak-tint px-5 py-4 shrink-0 md:w-72 lg:w-80">
@@ -783,6 +796,8 @@
                   <p data-i18n="gd.mimic.deckDesc" class="text-sm text-peak-muted">Présentation du concept, des règles, du matériel et de l'équilibrage.</p>
                 </div>
                 <div class="slides-container" data-slide-url="https://docs.google.com/presentation/d/1FT2mTZu_mlcGMdtv1wh-7ba080ENLpIvjlMP7rO7MPk/edit?usp=sharing"></div>
+                <a href="https://docs.google.com/presentation/d/1FT2mTZu_mlcGMdtv1wh-7ba080ENLpIvjlMP7rO7MPk/edit?usp=sharing" target="_blank" rel="noopener" data-i18n="gd.mimic.deckLink"
+                  class="inline-block text-sm text-peak-green font-semibold underline underline-offset-4 hover:opacity-80">Ouvrir le pitch deck de Declic'Mimic ↗</a>
               </div>
             </article>
 
@@ -1072,6 +1087,7 @@
         'gd.intro': `Le <strong class="text-peak-green">Game Design</strong> et le <strong class="text-peak-green">Level Design</strong> sont le point de départ de tous mes projets : définir des 3C solides, des boucles de jeu lisibles et des espaces qui guident le joueur sans surcharger l'interface.`,
         'gd.roleLabel': 'Mon rôle sur le projet',
         'gd.friction.sub': "Jeu de course multijoueur local où frôler les obstacles et ses adversaires génère de la chaleur et du boost.",
+        'gd.friction.facts': "Party game de parkour en multijoueur local pour 4 joueurs, sous Unreal Engine 5. Une partie dure environ 12 minutes, en trois manches de mini-jeux enchaînés sans pause. Plateformes visées : PC (Steam), Switch, PS5 et Xbox.",
         'gd.friction.roleDesc': 'Équilibrage 3C, conception des niveaux, signes & feedbacks, documentation GDD.',
         'gd.friction.p1Title': 'Pitch de Friction',
         'gd.friction.p1Text': 'Friction est un party game où 4 joueurs enchaînent des mini-jeux avec focus sur la vitesse et le mouvement.',
@@ -1080,18 +1096,23 @@
         'gd.friction.p3Title': 'Lisibilité en Split-Screen',
         'gd.friction.p3Text': "Hiérarchie visuelle forte et signaux diégétiques sur le véhicule pour éviter la surcharge d'UI sur un écran divisé en quatre.",
         'gd.friction.deckDesc': 'Présentation interactive des mécaniques 3C, métriques de Level Design et itérations de playtests.',
+        'gd.friction.deckLink': "Ouvrir le pitch deck de Friction ↗",
         'gd.rip.sub': "Une aventure décalée où chaque livraison de pizza est une rencontre narrative et un défi d'orientation.",
+        'gd.rip.facts': "Jeu de conduite arcade et roguelite sous Unreal Engine 5. On livre des pizzas en scooter dans une ville envahie par les zombies, par runs de 20 à 30 minutes, avec des améliorations à acheter entre les runs. Plateforme visée : PC (Steam).",
         'gd.rip.roleDesc': 'Boucle de livraison, pacing narratif, VFX/SFX & coordination.',
         'gd.rip.img1Alt': 'Capture In-Game : Exploration & Dialogues (Rest In Pizza)',
         'gd.rip.img2Alt': 'Schéma : Core Loop & Progression Narrative (Rest In Pizza)',
         'gd.rip.deckDesc': "Document de vision, intentions d'écriture et structure des quartiers de livraison.",
+        'gd.rip.deckLink': "Ouvrir le pitch deck de Rest In Pizza ↗",
         'gd.mimic.sub': "Une équipe de décliqueurs de Mimics, où chaque carte est un défi de mémoire, une descente dans un donjon où gérer ses finances est primordial.",
+        'gd.mimic.facts': "Jeu de société de mémoire et de stratégie légère, de 1 à 4 joueurs, dès 10 ans, en 40 à 50 minutes. On retourne les cartes par paires, on affronte les Mimics aux dés et on s'équipe à la boutique pour finir avec le plus d'or.",
         'gd.mimic.roleTitle': 'Producer, Game Designer, QA Testeur',
         'gd.mimic.roleDesc': "Conception des règles, gestion d'économie de donjon, prototypage matériel et conduite des playtests.",
         'gd.mimic.protoTitle': 'Prototype du jeu',
         'gd.mimic.protoDesc': 'Maquette physique complète : boîte Mimic, cartes Capacité, Shop et dés de résolution.',
         'gd.mimic.imgAlt': "Prototype physique du jeu de société Declic'Mimic",
         'gd.mimic.deckDesc': "Présentation du concept, des règles, du matériel et de l'équilibrage.",
+        'gd.mimic.deckLink': "Ouvrir le pitch deck de Declic'Mimic ↗",
         'prod.intro': `En tant que <strong class="text-peak-green">Producer</strong>, mon regard de Game Designer m'aide à prioriser ce qui sert vraiment l'expérience de jeu, transformer une vision créative en jalons concrets et protéger l'équipe du crunch.`,
         'prod.p1Title': 'Planification',
         'prod.p1Text': `Structuration des backlogs, découpage en User Stories claires et suivi de vélocité sur <strong class="text-peak-ink">Jira</strong>. Animation des rituels agiles (Sprint Planning, Daily, Review, Rétrospective & Chouquettes !).`,
@@ -1164,6 +1185,7 @@
         'gd.intro': `<strong class="text-peak-green">Game Design</strong> and <strong class="text-peak-green">Level Design</strong> are the starting point of all my projects: defining tight 3Cs, readable core loops, and spaces that guide players without cluttering the UI.`,
         'gd.roleLabel': 'My role on the project',
         'gd.friction.sub': 'Local multiplayer racing game where grazing obstacles and rivals builds up heat and boost.',
+        'gd.friction.facts': "Local multiplayer parkour party game for 4 players, made with Unreal Engine 5. A match lasts about 12 minutes, with three rounds of back-to-back mini-games. Target platforms: PC (Steam), Switch, PS5, and Xbox.",
         'gd.friction.roleDesc': '3C tuning, level design, signs & feedback, GDD documentation.',
         'gd.friction.p1Title': 'Friction Pitch',
         'gd.friction.p1Text': 'Friction is a 4-player party game chaining fast-paced mini-games focused on speed and movement.',
@@ -1172,18 +1194,23 @@
         'gd.friction.p3Title': 'Split-Screen Readability',
         'gd.friction.p3Text': 'Strong visual hierarchy and diegetic cues directly on the vehicle to avoid UI clutter across a four-way split screen.',
         'gd.friction.deckDesc': 'Interactive deck covering 3C mechanics, Level Design metrics, and playtest iterations.',
+        'gd.friction.deckLink': "Open the Friction pitch deck ↗",
         'gd.rip.sub': 'An offbeat adventure where every pizza delivery turns into a narrative encounter and a navigation challenge.',
+        'gd.rip.facts': "Arcade driving roguelite made with Unreal Engine 5. You deliver pizzas by scooter in a zombie-infested city, in 20 to 30 minute runs, with upgrades to buy between runs. Target platform: PC (Steam).",
         'gd.rip.roleDesc': 'Delivery core loop, narrative pacing, VFX/SFX & team coordination.',
         'gd.rip.img1Alt': 'In-Game Capture: Exploration & Dialogues (Rest In Pizza)',
         'gd.rip.img2Alt': 'Diagram: Core Loop & Narrative Progression (Rest In Pizza)',
         'gd.rip.deckDesc': 'Vision document, narrative intentions, and delivery district layout.',
+        'gd.rip.deckLink': "Open the Rest In Pizza pitch deck ↗",
         'gd.mimic.sub': 'A squad of Mimic hunters where every card is a memory challenge, descending into a dungeon where managing your budget is key.',
+        'gd.mimic.facts': "Memory and light strategy board game for 1 to 4 players, ages 10 and up, lasting 40 to 50 minutes. Players flip cards in pairs, fight Mimics with dice, and buy gear at the shop to finish with the most gold.",
         'gd.mimic.roleTitle': 'Producer, Game Designer & QA Tester',
         'gd.mimic.roleDesc': 'Rule design, dungeon economy balancing, physical prototyping, and playtest sessions.',
         'gd.mimic.protoTitle': 'Physical Prototype',
         'gd.mimic.protoDesc': 'Full physical mock-up: Mimic box, Ability cards, Shop, and resolution dice.',
         'gd.mimic.imgAlt': "Physical board game prototype of Declic'Mimic",
         'gd.mimic.deckDesc': 'Overview of the concept, rules, components, and balancing.',
+        'gd.mimic.deckLink': "Open the Declic'Mimic pitch deck ↗",
         'prod.intro': `As a <strong class="text-peak-green">Producer</strong>, my Game Designer perspective helps me prioritize what truly serves the player experience, turn a creative vision into concrete milestones, and protect the team from crunch.`,
         'prod.p1Title': 'Planning',
         'prod.p1Text': `Backlog structuring, clear User Stories breakdown, and velocity tracking on <strong class="text-peak-ink">Jira</strong>. Running Agile rituals (Sprint Planning, Daily, Review, Retrospective & pastries!).`,
