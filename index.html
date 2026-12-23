@@ -312,6 +312,44 @@
       transform: translate(-50%, -88%) scale(0.9);
     }
 
+    /* Bulle d'invitation au clic (visible tant que Merldeux dort).
+       z-index sous l'interface (z-10) pour ne jamais recouvrir le contenu sur mobile */
+    #mii-hint {
+      position: fixed;
+      z-index: 5;
+      background: #FAF6EA;
+      border-radius: 999px;
+      padding: 10px 18px;
+      white-space: nowrap;
+      box-shadow: 0 5px 0 rgba(20, 48, 25, 0.35), 0 10px 24px rgba(0, 0, 0, 0.35);
+      transform: translate(-50%, -100%);
+      transition: opacity 0.18s ease, visibility 0.18s;
+      cursor: pointer;
+      animation: mii-hint-bob 1.6s ease-in-out infinite;
+    }
+    #mii-hint::after {
+      content: "";
+      position: absolute;
+      bottom: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 10px 9px 0 9px;
+      border-style: solid;
+      border-color: #FAF6EA transparent transparent transparent;
+    }
+    #mii-hint.hidden-bubble {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    @keyframes mii-hint-bob {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #mii-hint { animation: none; }
+    }
+
     /* Indicateur de maintien (0.6s) pour attraper Merldeux */
     #hold-ring {
       position: fixed;
@@ -359,6 +397,9 @@
     <p id="mii-bubble-text" class="text-sm sm:text-[15px] leading-snug text-peak-ink"></p>
     <span id="mii-bubble-hint" class="block text-[11px] text-peak-green/70 mt-1.5 text-right">cliquer pour continuer ▾</span>
   </div>
+
+  <!-- Bulle d'invitation au clic, affichée par défaut au-dessus de Merldeux endormi -->
+  <button type="button" id="mii-hint" data-i18n="mii.hint" class="hidden-bubble font-display text-sm sm:text-base text-peak-green">Cliquez sur moi !</button>
 
   <!-- Contrôles Langue (FR / EN) & Audio (en bas à droite sur mobile, en haut à droite sur PC) -->
   <div class="fixed bottom-4 right-4 lg:bottom-auto lg:top-4 z-30 flex items-center gap-2 pointer-events-auto">
@@ -1080,6 +1121,7 @@
         'contact.liLabel': 'Réseau professionnel',
         'contact.liDesc': 'Parcours, actualités de nos projets étudiants/indés et recommandations ↗',
         'contact.itchDesc': 'Téléchargez et testez nos builds jouables (Rest In Pizza, Game Jams) ↗',
+        'mii.hint': 'Cliquez sur moi !',
         'mobile.hint': '↓ Touche Merldeux ci-dessous'
       },
       en: {
@@ -1171,6 +1213,7 @@
         'contact.liLabel': 'Professional network',
         'contact.liDesc': 'Background, student & indie project updates, and recommendations ↗',
         'contact.itchDesc': 'Download and play our playable builds (Rest In Pizza, Game Jams) ↗',
+        'mii.hint': 'Click me!',
         'mobile.hint': '↓ Tap Merldeux below'
       }
     };
@@ -2920,6 +2963,7 @@
     const bubbleEl = document.getElementById('mii-bubble');
     const bubbleTextEl = document.getElementById('mii-bubble-text');
     const bubbleHintEl = document.getElementById('mii-bubble-hint');
+    const clickHintEl = document.getElementById('mii-hint');
     let currentDialogueEntry = null;
     let fullLine = '';
     let visibleChars = 0;
@@ -2999,6 +3043,11 @@
       e.stopPropagation();
       if (isTyping) finishTyping();
       else closeDialogue();
+    });
+
+    clickHintEl.addEventListener('click', () => {
+      ensureAudio();
+      if (state === 'SLEEPING') handleShortClickOnMii();
     });
 
     const raycaster = new THREE.Raycaster();
@@ -3572,14 +3621,22 @@
         p.mesh.position.addScaledVector(p.vel, dt);
       }
 
-      if (!bubbleEl.classList.contains('hidden-bubble')) {
-        const topY = rig.headTopY + (rig.root ? rig.root.position.y : 0);
+      const showClickHint = state === 'SLEEPING';
+      clickHintEl.classList.toggle('hidden-bubble', !showClickHint);
+
+      if (showClickHint || !bubbleEl.classList.contains('hidden-bubble')) {
+        // Tête penchée pendant le sommeil : on rapproche la bulle d'invitation
+        const topY = rig.headTopY + (rig.root ? rig.root.position.y : 0) - (showClickHint ? 0.28 : 0);
         headProj.copy(miiGroup.position).add(new THREE.Vector3(0, topY, 0));
         headProj.project(camera);
         const sx = (headProj.x * 0.5 + 0.5) * window.innerWidth;
         const sy = (-headProj.y * 0.5 + 0.5) * window.innerHeight;
         bubbleEl.style.left = `${Math.max(150, Math.min(window.innerWidth - 150, sx))}px`;
         bubbleEl.style.top = `${Math.max(110, Math.min(window.innerHeight - 40, sy))}px`;
+        if (showClickHint) {
+          clickHintEl.style.left = `${sx}px`;
+          clickHintEl.style.top = `${sy - 14}px`;
+        }
       }
 
       renderer.render(scene, camera);
